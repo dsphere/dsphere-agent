@@ -185,6 +185,14 @@
             "type": "string",
             "description": "The recording wizard."
           },
+          "recordingActive": {
+            "type": "boolean",
+            "description": "With recording: false once it stopped; task page actions are refused."
+          },
+          "recordingSaved": {
+            "type": "boolean",
+            "description": "With recording: the draft is saved and the task's page actions ended; end the task with dsagent.agent.work.finish."
+          },
           "wizardToken": {
             "type": "string",
             "description": "The wizard ownership token, when first created."

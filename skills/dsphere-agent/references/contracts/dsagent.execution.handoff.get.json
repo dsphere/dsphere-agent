@@ -355,7 +355,7 @@
       "candidatesUnavailable": {
         "type": "string",
         "maxLength": 80,
-        "description": "Why no candidates were listed: no-run-page, nothing-recorded, or the page owner's refusal code."
+        "description": "Why no candidates were listed: no-run-page, nothing-recorded, timed-out (the page answered too slowly: read it yourself), or the page owner's refusal code."
       },
       "visual": {
         "type": "object",
@@ -364,7 +364,7 @@
       "visualUnavailable": {
         "type": "string",
         "maxLength": 80,
-        "description": "Why no screenshot was added: no-run-page, or the page owner's refusal code."
+        "description": "Why no screenshot was added: no-run-page, timed-out, or the page owner's refusal code."
       }
     },
     "required": [

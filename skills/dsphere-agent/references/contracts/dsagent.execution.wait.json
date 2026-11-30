@@ -473,7 +473,7 @@
               "collectedRecords": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "Records collected."
+                "description": "Records counted in the collection unit: child records for a parent/detail loop, otherwise list records. Not total saved hierarchy rows and not a count of verified network records."
               },
               "unresolvedVisits": {
                 "type": "integer",
@@ -501,12 +501,12 @@
                   "lists": {
                     "type": "integer",
                     "minimum": 0,
-                    "description": "Lists that ran out early."
+                    "description": "Lists naturally exhausted below their configured cap."
                   },
                   "requested": {
                     "type": "integer",
                     "minimum": 0,
-                    "description": "Records they were asked for."
+                    "description": "Sum of configured upper limits, not a minimum requirement."
                   },
                   "collected": {
                     "type": "integer",

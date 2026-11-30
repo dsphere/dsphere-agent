@@ -28,7 +28,7 @@ A task-grounded answer to the pending choice.
 | `expectedRevision` | string (0–16 chars, pattern under Constraints) | yes | revision of the sta… |
 | `choiceId` | enum (29 values, listed under Constraints) | yes | pendingChoice.choic… |
 | `optionIds` | array of string (0–16 chars, pattern under Constraints) (≤ 200) |  | The opaque options… |
-| `values` | object {collectHint, maxRecords, stopBefore, detailUrlSuffix, pageQueryParam, fieldLabels, …} |  | Values listed in pe… |
+| `values` | object {pageScreenshot, collectHint, maxRecords, stopBefore, detailUrlSuffix, pageQueryParam, …} |  | Values listed in pe… |
 | `auto` | object {maxRecords, detailPages, detailReveal, workflowName, workflowDescription, keepWorkflow, …} |  | Auto mode for a lis… |
 
 ## Input constraints
@@ -40,6 +40,8 @@ Complete value lists and id patterns for the fields above (the contract file is 
 - `expectedRevision`: matches `^[a-f0-9]{16}$`
 - `choiceId`: one of `page-changes`, `pagination`, `pick-next-control`, `data-source`, `pick-sample-record`, `fields`, `nested-data`, `detail-pages`, `detail-pagination`, `detail-interactions`, `detail-pick-next-control`, `detail-data-source`, `detail-fields`, `detail-nested-data`, `page-content`, `detail-page-content`, `data-processing`, `after-scrape`, `recording-control`, `form-fields`, `upload-slots`, `repeat-items`, `repeat-item-actions`, `option-panel`, `option-groups`, `option-image`, `option-fields`, `option-preview`, `workflow-details`
 - `optionIds[]`: matches `^opt_[a-f0-9]{12}$`
+- `values.pageScreenshot.area`: one of `full-page`, `viewport`
+- `values.pageScreenshot.frequency`: one of `every-pagination`, `once-per-detail-visit`
 - `values.pageQueryParam`: matches `^[A-Za-z0-9_.\[\]-]{1,64}$`
 - `values.fieldLabels[].optionId`: matches `^opt_[a-f0-9]{12}$`
 - `values.fieldRules[].optionId`: matches `^opt_[a-f0-9]{12}$`
@@ -93,7 +95,7 @@ Complete value lists and id patterns for the fields above (the contract file is 
 - `pendingChoice.options[].optionId`: matches `^opt_[a-f0-9]{12}$`
 - `pendingChoice.options[].kind`: one of `pagination-type`, `data-block`, `data-table`, `form-group`, `option-group`, `form-field`, `upload-slot`, `field`, `link-field`, `nested-scope`, `page-content`, `output-destination`, `action`
 - `pendingChoice.options[].labelSource`: one of `page`, `role`, `shape`, `fallback`, `user`, `api`, `ai`
-- `pendingChoice.values[].name`: one of `maxRecords`, `collectHint`, `stopBefore`, `detailUrlSuffix`, `pageQueryParam`, `fieldLabels`, `fieldRules`, `maxChildrenPerParent`, `maxConcurrency`, `maxItems`, `maxPages`, `swapLabelValue`, `sampleUploads`, `pageMarkdown`, `name`, `description`, `stepIds`
+- `pendingChoice.values[].name`: one of `maxRecords`, `collectHint`, `stopBefore`, `detailUrlSuffix`, `pageQueryParam`, `fieldLabels`, `fieldRules`, `maxChildrenPerParent`, `maxConcurrency`, `maxItems`, `maxPages`, `swapLabelValue`, `sampleUploads`, `pageMarkdown`, `pageScreenshot`, `name`, `description`, `stepIds`
 - `pendingChoice.autoAnswer.optionIds[]`: matches `^opt_[a-f0-9]{12}$`
 - `nextSteps[]`: one of `choose`, `pick`, `back`, `save`, `run`, `cancel`, `wait`
 - `lastEndpoint.endpoint`: one of `page-unreadable`, `content-unavailable`, `wall`, `session-start-refused`, `page-not-scrapable`, `rendering-unavailable`, `structure-none`, `structure-search-empty`, `structure-detection-failed`, `structure-budget-exhausted`, `form-none`, `form-detection-failed`, `ai-model-unavailable`, `ai-detection-failed`, `ai-found-nothing`, `pagination-inconclusive`, `pagination-unavailable`, `url-query-not-advancing`, `nested-detection-timeout`, `nested-detection-failed`, `field-naming-timeout`, `field-review-model-unavailable`, `field-review-failed`, `field-mapping-model-unavailable`, `field-mapping-failed`, `region-unreadable`, `detail-sample-unavailable`, `sample-not-repeating`, `sample-invisible`, `field-pick-not-landed`, `next-control-not-taken`, `next-control-not-advancing`, `option-pick-not-taken`, `pick-not-dispatched`, `compile-rejected`, `save-duplicate`, `save-failed`, `plan-limit`, `step-rejected`, `step-crashed`

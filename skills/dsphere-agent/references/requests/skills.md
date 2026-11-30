@@ -59,3 +59,10 @@ data the person wants as a dataset, or is shared with other people. Record it on
 (`dsagent.wizard.start {kind: "record"}`, [wizard sheet](wizard.md)), save it, and from then on run it with
 `dsagent.workflows.list` → `dsagent.workflow.inputs.get` → `dsagent.execution.run` → `dsagent.execution.wait`. A saved
 workflow has its own retries, monitoring and data output, and shows in the person's workflow list.
+
+On every later run, treat a new search term, keyword, date, prompt or other value for an existing input as run-local
+data, not as a workflow edit. Resolve its writable `fieldId` with `dsagent.workflow.inputs.get` and send it through
+`dsagent.execution.run.fieldValues`. Do not open the designer, use page/Computer Use actions or call
+`dsagent.workflow.step.update` for that substitution. If the value was recorded as a fixed step and no writable input
+matches, report that the workflow was not parameterized and ask whether the person wants to update or re-record it;
+only an explicit request may persist a change to the saved definition.

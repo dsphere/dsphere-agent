@@ -146,6 +146,16 @@
             ],
             "maxLength": 100
           },
+          "userAgent132": {
+            "type": "string",
+            "description": "Exact user agent of the 132 kernel, saved as given: one line of printable ASCII, with Chrome/<version> (CriOS/<version> when the account system is iOS) and the platform token of the account system after this patch (Windows NT, Macintosh, X11/Linux, Android, iPhone/iPad). Applied once; not stored as its own field. Do not combine with userAgentVersion132 or a randomize_user_agent that covers this kernel.",
+            "maxLength": 512
+          },
+          "userAgent120": {
+            "type": "string",
+            "description": "Exact user agent of the 120 kernel, saved as given: one line of printable ASCII, with Chrome/<version> (CriOS/<version> when the account system is iOS) and the platform token of the account system after this patch (Windows NT, Macintosh, X11/Linux, Android, iPhone/iPad). Applied once; not stored as its own field. Do not combine with userAgentVersion120 or a randomize_user_agent that covers this kernel.",
+            "maxLength": 512
+          },
           "port_protect": {
             "type": "string",
             "description": "Port protection: 0 is off; 1-<ports> is on with a comma-separated port list, for example 1-80,81.",

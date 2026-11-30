@@ -29,7 +29,14 @@ The page identifying your task, its verified terminal outcome, and the pages to 
 | `pageContextId` | string (1–128 chars) |  | A page of the task you are finishing. Required whenever the task holds a page; leave it out only when your latest task,… |
 | `status` | enum: succeeded, failed, cancelled, completed | yes | The outcome you verified for this task: succeeded, failed or cancelled (completed is accepted as succeeded). |
 | `keep` | array of string (1–128 chars) (≤ 32) |  | Close the task's other pages now: [] closes them all, listed pages stay open for the person. Omit for the 60-second cou… |
+| `reason` | enum (19 values, listed under Constraints) |  | With status failed: what stopped the task, the closest of these. The failure diagnostics keep it for support; it change… |
 | `compileRun` | boolean |  | Return run: this task's verified page steps compiled into Playwright-style scripts for dsagent.page.script, one per pag… |
+
+## Input constraints
+
+Complete value lists and id patterns for the fields above (the contract file is authoritative).
+
+- `reason`: one of `sign-in-required`, `verification-required`, `site-error`, `site-refused`, `permission-missing`, `control-not-found`, `action-no-effect`, `unexpected-result`, `data-not-found`, `data-incomplete`, `wizard-failed`, `run-failed`, `file-failed`, `call-refused`, `browser-unavailable`, `limit-reached`, `input-missing`, `not-supported`, `other`
 
 ## Result fields (data.data)
 

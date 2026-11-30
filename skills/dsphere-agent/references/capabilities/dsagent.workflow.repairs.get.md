@@ -2,7 +2,7 @@
 
 **Read the repairs a workflow can keep** · risk `read-sensitive` · timeout 20000 ms · inline result ≤ 16384 bytes · concurrency `shared-read`
 
-Read which steps of a saved workflow were repaired on its last runs and can be kept in the workflow. When a page changes, a run repairs a step whose recorded address reaches nothing and remembers the repair on this computer; the workflow itself is never rewritten by a run.
+Read which steps of a saved workflow were repaired on its recent runs and can be kept in the workflow. When a page changes, a run repairs a step whose recorded address reaches nothing and remembers the repair on this computer; the workflow itself is never rewritten by a run.
 
 ## Invocation
 

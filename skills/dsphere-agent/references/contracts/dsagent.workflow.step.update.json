@@ -1,0 +1,121 @@
+{
+  "method": "dsagent.workflow.step.update",
+  "version": 1,
+  "title": "Edit a step of a saved workflow",
+  "description": "Replace named settings of one step of a saved workflow and save it through the normal save (a new definition version), as the person can in the workflow editor.",
+  "guidance": "Read the step first with dsagent.workflow.definition.get; each setting is named by its path in the step's config there, and its value replaces the one there (null removes the setting). A setting the definition view hides as [redacted] cannot be written, nor can a step that fills a password field; values may not be file paths. Use it only when your user asked you to change or maintain the workflow, for example to fix a recorded address or label after a website changed, or to set up a test of a run. Pass definitionVersion from your read so an edit never overwrites a newer save. Off when the person turned off Settings → Agent Workflow Edits (WORKFLOW_STEP_EDITS_DISABLED). Requires an idempotency key.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "The step and the settings to replace.",
+    "required": [
+      "workflowId",
+      "nodeId",
+      "settings"
+    ],
+    "properties": {
+      "workflowId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "Opaque workflow identifier returned by dsagent.workflows.list, dsagent.wizard.save or a run."
+      },
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "The step, as dsagent.workflow.definition.get names its blocks (nodeId)."
+      },
+      "settings": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 20,
+        "description": "The settings to replace, each named once.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "One setting and its new value.",
+          "required": [
+            "path",
+            "value"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A setting inside the step's configuration, as dsagent.workflow.definition.get shows it: keys and list indexes joined by dots (selector, fingerprint.text, selectorCandidates.0), at most 8 parts. Every part but the last must already exist."
+            },
+            "value": {
+              "description": "The new JSON value (text up to 4000 characters, a number, true or false, a list or an object, at most 16384 bytes); null removes the setting."
+            }
+          }
+        }
+      },
+      "definitionVersion": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000000,
+        "description": "The definitionVersion dsagent.workflow.definition.get returned; the edit is refused (STALE_DEFINITION) when the workflow was saved again since."
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "What was changed and saved.",
+    "required": [
+      "workflowId",
+      "nodeId",
+      "blockType",
+      "changed",
+      "saved"
+    ],
+    "properties": {
+      "workflowId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "Opaque workflow identifier returned by dsagent.workflows.list, dsagent.wizard.save or a run."
+      },
+      "nodeId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "The step, as dsagent.workflow.definition.get names its blocks (nodeId)."
+      },
+      "blockType": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "The step's block type (event-click, forms, get-text, ...)."
+      },
+      "changed": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "A setting inside the step's configuration, as dsagent.workflow.definition.get shows it: keys and list indexes joined by dots (selector, fingerprint.text, selectorCandidates.0), at most 8 parts. Every part but the last must already exist."
+        },
+        "description": "The settings whose value changed. An edit that wrote the value already there is not listed."
+      },
+      "saved": {
+        "type": "boolean",
+        "description": "The workflow was saved; false when nothing changed."
+      }
+    }
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "workflow"
+  ],
+  "requiredPermissions": [
+    "workflow.execute"
+  ],
+  "timeoutMs": 20000,
+  "maxInlineResultBytes": 8192,
+  "concurrency": "exclusive-target",
+  "retry": "never",
+  "exposure": "exposed"
+}

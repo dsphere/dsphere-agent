@@ -2,7 +2,7 @@
 
 **Open the extension side panel** · risk `reversible-write` · timeout 15000 ms · inline result ≤ 48000 bytes · concurrency `exclusive-browser`
 
-Open the focused window side panel on a supported view; refuses while a dialog is open. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls.
+Open the focused window side panel on a supported view; refuses while a dialog is open. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls. No selectors, scripts, field values, credentials, account saves or permission changes.
 
 ## Invocation
 
@@ -24,7 +24,7 @@ Closed side-panel verification input.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `view` | enum: accounts | yes | The supported panel view. |
+| `view` | enum: accounts, workflows, running | yes | The supported panel view. |
 
 ## Result fields (data.data)
 

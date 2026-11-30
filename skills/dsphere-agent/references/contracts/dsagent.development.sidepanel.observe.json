@@ -2,8 +2,8 @@
   "method": "dsagent.development.sidepanel.observe",
   "version": 1,
   "title": "Observe the extension side panel",
-  "description": "Read visible registered side-panel regions, control labels, layout bounds and current revision. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls.",
-  "guidance": "No selectors, scripts, field values, credentials, saves, permission changes or confirmation acceptance. Initially supports Accounts quick actions and creation sheets. Use only for UI checks requested by the person; not for the Chat planner.",
+  "description": "Read visible registered side-panel regions, control labels, layout bounds and current revision. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls. No selectors, scripts, field values, credentials, account saves or permission changes.",
+  "guidance": "Supports Accounts, Workflows and Running views, including repair and offer sheets, where Run, Stop, a pick and the save or confirm button of a workflow, its run inputs or its repair may be pressed: that press counts as the person answering. Press one only for a UI check requested by the person; not for the Chat planner.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,

@@ -2,7 +2,7 @@
 
 **Read the browser version verdict** · risk `read-sensitive` · timeout 5000 ms · inline result ≤ 4096 bytes · concurrency `shared-read`
 
-Whether this DSphere browser is new enough to run tasks: it must be newer than 6.6.70.284, which is itself too old.
+Whether this DSphere browser is new enough to run tasks: it must be newer than 6.6.71.286, which is itself too old.
 
 ## Invocation
 

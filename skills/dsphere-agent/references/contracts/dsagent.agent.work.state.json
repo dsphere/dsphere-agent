@@ -397,7 +397,8 @@
                     "run-paused",
                     "run-ended",
                     "idle-near",
-                    "task-ended"
+                    "task-ended",
+                    "recording-saved"
                   ],
                   "description": "The kind of change."
                 },
@@ -458,6 +459,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "description": "With idle-near: the idle time a call gives; your task ends after it without one."
+                },
+                "pagesClosed": {
+                  "type": "boolean",
+                  "description": "With recording-saved: true when the task's pages closed with the save (no taskMode continue). Either way its page actions ended: finish the task."
                 }
               }
             }

@@ -2,8 +2,8 @@
   "method": "dsagent.development.sidepanel.open",
   "version": 1,
   "title": "Open the extension side panel",
-  "description": "Open the focused window side panel on a supported view; refuses while a dialog is open. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls.",
-  "guidance": "No selectors, scripts, field values, credentials, saves, permission changes or confirmation acceptance. Initially supports Accounts quick actions and creation sheets. Use only for UI checks requested by the person; not for the Chat planner.",
+  "description": "Open the focused window side panel on a supported view; refuses while a dialog is open. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls. No selectors, scripts, field values, credentials, account saves or permission changes.",
+  "guidance": "Supports Accounts, Workflows and Running views, including repair and offer sheets, where Run, Stop, a pick and the save or confirm button of a workflow, its run inputs or its repair may be pressed: that press counts as the person answering. Press one only for a UI check requested by the person; not for the Chat planner.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -12,7 +12,9 @@
       "view": {
         "type": "string",
         "enum": [
-          "accounts"
+          "accounts",
+          "workflows",
+          "running"
         ],
         "description": "The supported panel view."
       }

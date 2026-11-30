@@ -68,6 +68,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.development.sidepanel.action` | Click or focus one observed permitted UI control using its current document and… | reversible-write | yes |
 | `dsagent.development.sidepanel.observe` | Read visible registered side-panel regions, control labels, layout bounds and c… | read-sensitive |  |
 | `dsagent.development.sidepanel.open` | Open the focused window side panel on a supported view; refuses while a dialog… | reversible-write | yes |
+| `dsagent.development.sidepanel.pick` | Deliver a click on one observed page target to an element picker armed by the s… | reversible-write | yes |
 | `dsagent.diagnostics.export` | Export current-user retained ActionEpisode, DecisionSpan and TaskRun facts as o… | reversible-write | yes |
 | `dsagent.events.close` | Close one owned browser event channel and release its bounded event buffer. | reversible-write | yes |
 | `dsagent.events.open` | Attach the current MCP control session to a bounded resumable channel for typed… | reversible-write | yes |
@@ -143,5 +144,6 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.workflow.definition.get` | Read one page of a saved workflow definition: its blocks in order (type, label,… | read-sensitive |  |
 | `dsagent.workflow.inputs.get` | List editable run inputs using opaque field IDs. | read-sensitive |  |
 | `dsagent.workflow.repairs.answer` | Answer the offer dsagent.workflow.repairs.get reports, as the person can in the… | reversible-write | yes |
-| `dsagent.workflow.repairs.get` | Read which steps of a saved workflow were repaired on its last runs and can be… | read-sensitive |  |
+| `dsagent.workflow.repairs.get` | Read which steps of a saved workflow were repaired on its recent runs and can b… | read-sensitive |  |
+| `dsagent.workflow.step.update` | Replace named settings of one step of a saved workflow and save it through the… | reversible-write | yes |
 | `dsagent.workflows.list` | List workflows visible to the current extension identity. | read-sensitive |  |

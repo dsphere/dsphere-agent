@@ -2,8 +2,8 @@
   "method": "dsagent.workflow.repairs.get",
   "version": 1,
   "title": "Read the repairs a workflow can keep",
-  "description": "Read which steps of a saved workflow were repaired on its last runs and can be kept in the workflow. When a page changes, a run repairs a step whose recorded address reaches nothing and remembers the repair on this computer; the workflow itself is never rewritten by a run.",
-  "guidance": "A repair that worked on the run that made it and on two further runs is offered here. steps 0 means there is nothing to keep. Call it after replaying a workflow whose run healed or repaired steps (a slower run, a repair handoff you answered), then keep the repairs with dsagent.workflow.repairs.answer. Read-only; no address or page text is returned.",
+  "description": "Read which steps of a saved workflow were repaired on its recent runs and can be kept in the workflow. When a page changes, a run repairs a step whose recorded address reaches nothing and remembers the repair on this computer; the workflow itself is never rewritten by a run.",
+  "guidance": "A repair whose run verified the step effect (a click or a form step repaired by the run or picked by the person) is offered after that run; any other repair after the run that made it and two further runs. steps 0 means there is nothing to keep. Call it after replaying a workflow whose run healed or repaired steps (a slower run, a repair handoff you answered), then keep the repairs with dsagent.workflow.repairs.answer. Read-only; no address or page text is returned.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -68,9 +68,9 @@
             },
             "runs": {
               "type": "integer",
-              "minimum": 3,
+              "minimum": 1,
               "maximum": 5,
-              "description": "How many runs the repair worked on (the last five are counted)."
+              "description": "How many runs the repair worked on (the last five are counted); 1 for a repair offered after the run that verified it."
             }
           }
         }

@@ -42,6 +42,7 @@ Your task state.
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
 - `blockers[].situation`: one of `sign-in-wall`, `challenge`, `dialog-open`, `new-tab-opened`, `target-stale`, `no-effect`, `rate-limited`, `run-paused`, `run-ended-partial`, `run-ended`, `wizard-waiting`, `browser-reloading`, `task-ended`
+- `taskNote.changes[].change`: one of `attention-raised`, `attention-cleared`, `run-paused`, `run-ended`, `idle-near`, `task-ended`, `recording-saved`
 - `taskNote.changes[].situation`: same values as `blockers[].situation`
 
 ## Guidance

@@ -38,6 +38,7 @@ The person's choice (in the sheet, or passed on with recording.choose) and the r
 |---|---|---|---|
 | `status` | enum: pending, starting, recording, not-recording, cancelled, failed |  | Wait while pending or starting; only recording and not-recording permit task actions. Failed means recording could not… |
 | `recordingActive` | boolean |  | False after recording stops; further task page actions are refused. |
+| `recordingSaved` | boolean |  | With recording: the draft is saved. The task's page actions ended with the save: end the task with dsagent.agent.work.f… |
 | `keepWorkflow` | boolean |  | False: collect once (wizard.run once true), never save. |
 | `answeredBy` | enum: person, agent, default |  | Who settled the choice: person (the sheet), agent (you: recording.choose or an up-front answer), default (the 10 s coun… |
 | `endedBy` | enum: declined, session-ended, replaced, asker-cancelled, tab-closed, task-ended |  | With cancelled: why the question ended unanswered. |

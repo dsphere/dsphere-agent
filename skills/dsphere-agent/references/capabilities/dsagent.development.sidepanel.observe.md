@@ -2,7 +2,7 @@
 
 **Observe the extension side panel** · risk `read-sensitive` · timeout 15000 ms · inline result ≤ 48000 bytes · concurrency `shared-read`
 
-Read visible registered side-panel regions, control labels, layout bounds and current revision. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls.
+Read visible registered side-panel regions, control labels, layout bounds and current revision. Development only. Inspect the actual side-panel DOM through owner-declared public labels and opaque controls. No selectors, scripts, field values, credentials, account saves or permission changes.
 
 ## Invocation
 
