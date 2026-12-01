@@ -30,6 +30,7 @@ One page context, the optional revision the sequence starts from, and the ordere
 | `taskDescription` | string (1–2000 chars) |  | The person’s reques… |
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
+| `taskSpeed` | enum: fast, standard |  | fast: this one resu… |
 | `pageContextId` | string (2–128 chars) | yes | Page context from d… |
 | `expectedRevision` | string (1–128 chars) |  | Optional. The revis… |
 | `actions` | array of object {targetId, target, action, clickType, modifiers, offset, …} (≤ 12) | yes | The steps, in order. |
@@ -75,6 +76,7 @@ Receipts of the executed steps and the compact view of the page the sequence end
 | `warnings` | array of object {code, message, nextActions, repeated, count, nextSteps} (≤ 2) |  | REPEATED_RECORDS_US… |
 | `final` | object {pageSurfaces, motion, focusedCaret, framePageSurfaces, pageSurfacesUnchanged, timing, …} |  | Verified action rec… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this c… |
+| `task` | object {speed, speedSetBy, warnings} |  | Present on the call… |
 | `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft} |  | The sign-in monitor… |
 | `situation` | enum (13 values, listed under Constraints) |  | What unexpected hap… |
 | `siteResponsiveness` | object {verdict, reason, host, medianWaitMs, stalledRequests, failedRequests, …} |  | Present only while… |

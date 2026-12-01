@@ -37,6 +37,7 @@
           "agent-workflow-edits",
           "chat-memory",
           "failure-diagnostics",
+          "fast-mode",
           "notification-channels",
           "schedules",
           "llm-models",
@@ -83,6 +84,15 @@
     "required": [
       "section",
       "operation"
+    ],
+    "examples": [
+      {
+        "section": "dom-training-export",
+        "operation": "set",
+        "value": {
+          "enabled": false
+        }
+      }
     ],
     "oneOf": [
       {
@@ -1820,6 +1830,7 @@
           "agent-workflow-edits",
           "chat-memory",
           "failure-diagnostics",
+          "fast-mode",
           "notification-channels",
           "schedules",
           "llm-models",

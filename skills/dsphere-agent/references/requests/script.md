@@ -7,6 +7,9 @@ It can only call the page functions below, each of which goes through the same c
 for. The person can turn scripts off; then the call is refused with `AGENT_SCRIPTS_DISABLED` and you use single
 calls.
 
+In a fast-mode task a script can also read the page as a cleaned copy (`page.dom()`) and save the rows it read
+(`page.saveRows()`), and it may run longer: see the [fast mode sheet](fast.md).
+
 ## When to use a script
 
 Choose by who makes the next decision, not by how many steps there are. A script removes only the turns in which you

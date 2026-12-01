@@ -17,7 +17,7 @@ Call `dsagent_read` with this shape (a read: no idempotencyKey, may run beside o
 
 ## Inputs
 
-No input.
+No input: anything you send is ignored.
 
 ## Result fields (data.data)
 
@@ -26,7 +26,7 @@ Your task state.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `state` | enum: no-task, running, blocked, waiting-on-person, idle-warning, ended |  | Your task now: running, blocked (handle blockers[0]), waiting-on-person, idle-warning, ended, or no-task. |
-| `task` | object {taskId, description, status, endReason, steps} |  | Your latest task; absent with state no-task. |
+| `task` | object {taskId, description, status, endReason, steps, speed, …} |  | Your latest task; absent with state no-task. |
 | `pages` | array of object {pageContextId, attention} (≤ 16) |  | The pages your task holds. |
 | `wizards` | array of object {wizardId, kind, phase, awaitingPerson} (≤ 16) |  | Your task's open wizards. |
 | `runs` | array of object {executionId, status, waitingOn, pageContextId} (≤ 16) |  | Your task's runs still running or paused. |

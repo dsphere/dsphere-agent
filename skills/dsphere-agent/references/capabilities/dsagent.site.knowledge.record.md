@@ -12,10 +12,15 @@ Call `dsagent_invoke` with this shape. Replace every placeholder with a value fr
 {
   "method": "dsagent.site.knowledge.record",
   "args": {
-    "pageContextId": "<pageContextId: supply a value matching the schema>",
+    "pageContextId": "<pageContextId>",
     "entries": [
       {
-        "kind": "control"
+        "kind": "reading",
+        "method": "page-markdown",
+        "fields": [
+          "title",
+          "price"
+        ]
       }
     ]
   },
@@ -30,7 +35,7 @@ The page the entries were learned on, and the entries.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `pageContextId` | string (2–128 chars) | yes | The page from dsagent.page.open or dsagent.pages.list, or a closed one a finish siteKnowledgeAsk named; the site is the… |
-| `expectedRevision` | string (1–128 chars) |  | The revision the target ids belong to; required when an entry names a target. |
+| `expectedRevision` | string (1–128 chars) |  | The revision the target ids belong to; default the newest a reply gave you for this page. |
 | `entries` | array of object {kind, targetId, purpose, needs, signedInOnly, method, …} (≤ 10) | yes | The entries, in order. |
 
 ## Input constraints
@@ -49,7 +54,7 @@ What happened to each entry.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `site` | string (0–259 chars) |  | The site the entries were kept under. |
-| `results` | array of object {index, outcome, entryId, shortened, reason} (≤ 10) |  | One result per entry, by index. |
+| `results` | array of object {index, outcome, entryId, shortened, reason, problem} (≤ 10) |  | One result per entry, by index. |
 
 ## Guidance
 

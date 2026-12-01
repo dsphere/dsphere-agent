@@ -2,10 +2,10 @@
   "method": "dsagent.accounts.fingerprint.update",
   "version": 1,
   "title": "Update Account Fingerprint",
-  "description": "Change any fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents the way Work does. Never pass a cookie value: set replaceCookie and the person enters it in a trusted sheet.",
+  "description": "Change any editable fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents. Supply an authorized cookie in patch.cookie, or set replaceCookie for private input in a trusted sheet.",
   "inputSchema": {
     "type": "object",
-    "description": "Change any fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents the way Work does. Never pass a cookie value: set replaceCookie and the person enters it in a trusted sheet.",
+    "description": "Change any editable fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents. Supply an authorized cookie in patch.cookie, or set replaceCookie for private input in a trusted sheet.",
     "properties": {
       "accountId": {
         "type": "string",
@@ -15,7 +15,7 @@
       },
       "patch": {
         "type": "object",
-        "description": "Fingerprint settings to change; omitted fields retain their current value. Cookie values and device credentials are never accepted.",
+        "description": "Fingerprint settings to change; omitted fields retain their current value. Cookie input is write-only; device credentials are not accepted.",
         "properties": {
           "language": {
             "type": "string",
@@ -325,6 +325,12 @@
               "real"
             ],
             "maxLength": 100
+          },
+          "cookie": {
+            "type": "string",
+            "description": "Cookie supplied with user authorization: name=value pairs separated by semicolons or a JSON array of name/value objects. Empty clears it. Applied to both kernels; never returned. Do not combine with replaceCookie or clearCookie.",
+            "maxLength": 20000,
+            "writeOnly": true
           }
         },
         "required": [],
@@ -350,7 +356,7 @@
     "properties": {
       "autofill": {
         "type": "object",
-        "description": "Separate sign-in receipt: the DSphere account manager signs in on the opened page. Query accounts.operations.get with operationId while running; unknown must not be replayed. succeeded: the sign-in form was sent and the page no longer asks to sign in. skipped with already-signed-in, no-sign-in-form or site-unreachable (the tab shows the browser's error page): nothing was typed.",
+        "description": "Separate sign-in receipt: the DSphere account manager signs in on the opened page. Query accounts.operations.get with operationId while running; unknown must not be replayed. succeeded: the sign-in form was sent and the page no longer asks to sign in; with reason saved-cookie, the account's saved cookie was loaded into its own session and the page shows the account signed in, nothing typed. unknown with saved-cookie-unconfirmed: the cookie was loaded and the page asks for no sign-in but shows no account. skipped with saved-cookie-refused: the cookie was loaded, the page still asks for a sign-in and no password is saved; the saved cookie is out of date, so the person saves a current cookie or a password, or signs in. skipped with already-signed-in, no-sign-in-form or site-unreachable (the tab shows the browser's error page): nothing was typed.",
         "properties": {
           "status": {
             "type": "string",
@@ -448,7 +454,7 @@
     ],
     "additionalProperties": false
   },
-  "guidance": "Send only the setting to change; every other one is kept. Read accepted values from accounts.fingerprint.options.get. For an on/off metric use its _mode field (for example canvas_mode: noise), which generates the value the way Work does.\n\nLinked settings follow Work: a new os redraws the user agents and the screen size, a new webManufacturer picks a renderer, and WebGPU follows WebGL. WebRTC replace needs a network device on the account.\n\nNever ask the person to type a cookie into the conversation and never pass one: set replaceCookie and DSphere asks in its own SidePanel sheet, or set clearCookie to remove it. fingerprint.get reports only hasCookie.",
+  "guidance": "Send only the setting to change; every other one is kept. Read accepted values from accounts.fingerprint.options.get. For an on/off metric use its _mode field (for example canvas_mode: noise), which generates the value the way Work does.\n\nLinked settings follow Work: a new os redraws the user agents and the screen size, a new webManufacturer picks a renderer, and WebGPU follows WebGL. WebRTC replace needs a network device on the account.\n\nFor an authorized cookie value use patch.cookie (name=value pairs or a JSON name/value array; empty clears it). It is write-only and changes both kernels. Without a supplied value, replaceCookie asks in a private SidePanel sheet; clearCookie removes it. Choose only one of these inputs. fingerprint.get reports only hasCookie.",
   "risk": "reversible-write",
   "targetKinds": [
     "managed-account"

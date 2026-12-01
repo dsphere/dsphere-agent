@@ -37,7 +37,7 @@ Whether the notification was shown.
 | `pageContextId` | string (2–128 chars) |  | The task page context returned by page.open; the notification brings this page forward when clicked. |
 | `shown` | boolean |  | True when the notification was shown; false when one for this page was shown less than 30 seconds ago. |
 | `retryAfterMs` | integer (0…30000) |  | When not shown: how long until a notice for this page may be shown again. |
-| `challengeHandedToPerson` | enum: true |  | Present and true when a verification challenge you held on this page was handed to the person by this call: read the pa… |
+| `manualAssistanceRequested` | enum: true |  | Present and true when optional manual assistance was requested for this wall. The agent may keep inspecting and acting,… |
 
 ## Guidance
 

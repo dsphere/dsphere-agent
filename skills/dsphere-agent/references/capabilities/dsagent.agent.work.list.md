@@ -17,7 +17,7 @@ Call `dsagent_read` with this shape (a read: no idempotencyKey, may run beside o
 
 ## Inputs
 
-No input.
+No input: anything you send is ignored.
 
 ## Result fields (data.data)
 

@@ -10,7 +10,8 @@ Call `dsagent_page_find` with this shape: the arguments flat, no method/args wra
 
 ```json
 {
-  "pageContextId": "<pageContextId: supply a value matching the schema>"
+  "pageContextId": "<pageContextId>",
+  "query": "<label>"
 }
 ```
 

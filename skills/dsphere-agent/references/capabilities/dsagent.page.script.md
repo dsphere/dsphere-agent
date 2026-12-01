@@ -1,8 +1,8 @@
 # dsagent.page.script
 
-**Run a short script of page actions** · risk `external-effect` · timeout 130000 ms · inline result ≤ 131072 bytes · concurrency `exclusive-target`
+**Run a short script of page actions** · risk `external-effect` · timeout 290000 ms · inline result ≤ 131072 bytes · concurrency `exclusive-target`
 
-Runs a short JavaScript program in a sandbox in the extension on one page you opened. No page DOM, network, cookies, storage or timers: only page.* functions (each with the single call's checks), input, log and sleep. Returns status, value, logs, step receipts and the ended page.
+Runs a short JavaScript program in a sandbox in the extension on one page you opened; it has no network, cookies, storage or timers: only page.* functions (each with the single call's checks), input, log and sleep. Returns status, value, logs, step receipts and the ended page.
 
 ## Invocation
 
@@ -26,12 +26,13 @@ The page, what the script does in words, its source and optional input and limit
 | `taskDescription` | string (1–2000 chars) |  | The person’s request in detail, as you would tell them: what to do, where, with which data. DSphere shows it as the tas… |
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan of several steps; auto (the default) for a request of one step. With cont… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checkli… |
+| `taskSpeed` | enum: fast, standard |  | fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked… |
 | `pageContextId` | string (2–128 chars) | yes | Opaque page context from dsagent.pages.list or dsagent.page.open. The script works on this page only; it cannot open pa… |
 | `description` | string (1–120 chars) | yes | What the script does, in words the person reads in the activity card and on the page ("Search for the keyword, then tur… |
 | `source` | string (1–16384 chars) | yes | An async function body: t = (await page.find(words, {role})).matches[0], then await page.click(t), page.input(t, value)… |
 | `input` | object |  | Optional JSON object (at most 8192 bytes), available read-only as the global input. |
-| `maxSteps` | integer (1…60) |  | Most page calls the script may make; default 30. One more ends it with step-limit. |
-| `timeoutMs` | integer (1000…120000) |  | Time for the whole script; default 60000. A page call already sent finishes first. |
+| `maxSteps` | integer (1…200) |  | Most page calls: default 30, at most 60, or 200 in a fast-mode task. One more ends it with step-limit; a standard task… |
+| `timeoutMs` | integer (1000…280000) |  | Script time: default 60000, at most 120000, or 280000 in a fast-mode task. A page call already sent finishes first; a s… |
 
 ## Result fields (data.data)
 
@@ -43,17 +44,20 @@ How the script ended, its value, logs, step receipts and the ended page.
 | `pageContextId` | string (0–128 chars) |  | The page the script ran on. |
 | `value` | any |  | On completed: the returned JSON value (at most 32768 bytes). |
 | `logs` | array of string (≤ 100) |  | log() lines in order (at most 100 lines and 8192 bytes; a last line says when more were cut). |
-| `steps` | array of object {index, call, action, targetId, outcome, code, …} (≤ 60) |  | One receipt per page call, in order. |
-| `error` | object {code, businessCode, name, message, line, column, …} |  | Present unless status is completed. |
+| `steps` | array of object {index, call, action, targetId, outcome, code, …} (≤ 200) |  | One receipt per page call, in order. |
+| `error` | object {code, businessCode, reason, name, message, line, …} |  | Present unless status is completed. |
 | `final` | object {revision, url, title, change, semanticText, semanticTextKind, …} |  | The compact view of the page when the script ended; plan the next call from it. |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |
+| `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at. |
 
 ## Result constraints
 
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
 - `status`: one of `completed`, `failed`, `script-error`, `stopped`, `needs-person`, `timed-out`, `step-limit`
-- `steps[].call`: one of `find`, `act`, `actions`, `click`, `input`, `press`, `select`, `scroll`, `hover`, `waitFor`, `observe`, `readText`
+- `steps[].call`: one of `find`, `act`, `actions`, `click`, `input`, `press`, `select`, `scroll`, `hover`, `waitFor`, `observe`, `readText`, `dom`, `saveRows`, `evaluate`
+- `steps[].reason`: one of `not-fast-mode`, `switch-off`, `product-page`, `not-task-page`, `wall`, `dialog`, `browser`, `page-policy`
+- `error.reason`: same values as `steps[].reason`
 - `final.targets.added[].capabilities[]`: one of `click`, `detect-form-fields`, `handle-dialog`, `dismiss`, `drag`, `drag-move`, `drag-press`, `drag-release`, `edit-text`, `fill-form`, `history-back`, `history-forward`, `hover`, `input`, `paste`, `press-key`, `scroll`, `select`, `set-checkbox`, `set-radio`, `reload`, `upload-file`, `load-options`, `detect-marquees`, `detect-videos`, `pause-marquees`, `pause-videos`, `play-videos`, `resume-marquees`, `detect-ads`, `remove-ads`
 - `final.targets.changed[].capabilities[]`: same values as `final.targets.added[].capabilities[]`
 

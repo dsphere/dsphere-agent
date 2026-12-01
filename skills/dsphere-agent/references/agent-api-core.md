@@ -60,7 +60,7 @@ Result preview: `pageContextId`, `revision`, `baseRevision`, `change`; complete 
 Find browser page targets. Tool: `dsagent_page_find` (arguments flat); risk: `read-sensitive`; concurrency: `shared-read`.
 
 ```json
-{"pageContextId":"<pageContextId>"}
+{"pageContextId":"<pageContextId>","query":"<label>"}
 ```
 
 Result preview: `pageContextId`, `revision`, `query`, `surfaceMissing`; complete result in the linked contract.
@@ -108,7 +108,7 @@ Result preview: `pageContextId`, `previousRevision`, `revision`, `executed`; com
 Wait for a page condition. Tool: `dsagent_page_wait` (arguments flat); risk: `read-sensitive`; concurrency: `shared-read`.
 
 ```json
-{"pageContextId":"<pageContextId>","until":"revision-changed"}
+{"pageContextId":"<pageContextId>","until":"settled"}
 ```
 
 Result preview: `pageContextId`, `until`, `outcome`, `waitedMs`; complete result in the linked contract.

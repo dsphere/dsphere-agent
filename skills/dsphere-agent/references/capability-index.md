@@ -28,7 +28,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.accounts.fingerprint.get` | Read the permitted fingerprint configuration without cookie or secret fields. | read-sensitive |  |
 | `dsagent.accounts.fingerprint.options.get` | Read the values each fingerprint setting accepts: systems and versions, browser… | read-sensitive |  |
 | `dsagent.accounts.fingerprint.regenerate` | Regenerate the currently enabled fingerprint items using Work rules and save th… | reversible-write | yes |
-| `dsagent.accounts.fingerprint.update` | Change any fingerprint setting on its own and keep every other one. | reversible-write | yes |
+| `dsagent.accounts.fingerprint.update` | Change any editable fingerprint setting on its own and keep every other one. | reversible-write | yes |
 | `dsagent.accounts.focus` | Focus an existing page of the account without opening a new environment. | reversible-write | yes |
 | `dsagent.accounts.get` | Read a currently visible account without its password or cookies. | read-sensitive |  |
 | `dsagent.accounts.list` | Search the current Work-visible account snapshot. | read-sensitive |  |
@@ -50,7 +50,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.agent.work.step` | For a task that follows your own skill or plan of several steps. | reversible-write | yes |
 | `dsagent.app.accounts.list` | List bounded application-account labels using opaque account IDs. | read-sensitive |  |
 | `dsagent.artifact.read` | Read a listed artifact. | read-sensitive |  |
-| `dsagent.artifacts.list` | List logical execution result and generated binary artifacts; an agent-read cap… | read-sensitive |  |
+| `dsagent.artifacts.list` | List logical execution result and generated binary artifacts; an agent-read or… | read-sensitive |  |
 | `dsagent.bookmarks.import` | Import the bookmarks of the chosen profiles into the DSphere browser, exactly a… | reversible-write | yes |
 | `dsagent.bookmarks.sources` | List the Google Chrome, Microsoft Edge and Safari profiles on this computer who… | read-sensitive |  |
 | `dsagent.browser.sessions.list` | List the browser sessions a task can open pages in, each with the websites it h… | read-sensitive |  |

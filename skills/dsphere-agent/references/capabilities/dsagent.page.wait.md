@@ -2,7 +2,7 @@
 
 **Wait for a page condition** · risk `read-sensitive` · timeout 30000 ms · inline result ≤ 4096 bytes · concurrency `shared-read`
 
-Wait, bounded, for one condition on the page instead of polling dsagent.page.observe: the revision to change (sinceRevision), a target to appear, go, become enabled or become disabled (targetId + expectedRevision), text to show or to go, the address to change, the page to settle, a surface to…
+Wait, bounded, for one condition on the page instead of polling dsagent.page.observe: the revision to change, a target to appear, go, become enabled or become disabled (targetId), text to show or to go, the address to change, the page to settle, a surface to close (surfaceId from pageSurfaces),…
 
 ## Invocation
 
@@ -10,8 +10,8 @@ Call `dsagent_page_wait` with this shape: the arguments flat, no method/args wra
 
 ```json
 {
-  "pageContextId": "<pageContextId: supply a value matching the schema>",
-  "until": "revision-changed"
+  "pageContextId": "<pageContextId>",
+  "until": "settled"
 }
 ```
 
@@ -24,9 +24,9 @@ The page, the condition and its bound.
 | `pageContextId` | string (2–128 chars) | yes | Page context from dsagent.page.open, dsagent.pages.list or a receipt's destinationPageContextId. |
 | `until` | enum (12 values, listed under Constraints) | yes | revision-changed: the page revision differs from sinceRevision. target-present / target-absent: the target (targetId at… |
 | `timeoutMs` | integer (250…25000) |  | How long to wait at most; 10000 by default. |
-| `sinceRevision` | string (1–128 chars) |  | With revision-changed: the revision you hold. |
+| `sinceRevision` | string (1–128 chars) |  | With revision-changed: the revision you hold; default the newest a reply gave you. |
 | `targetId` | string (1–128 chars) |  | With target-present / target-absent / target-enabled / target-disabled: a target id a reply gave you. |
-| `expectedRevision` | string (1–128 chars) |  | With targetId: the revision it was published at. |
+| `expectedRevision` | string (1–128 chars) |  | With targetId: the revision it was published at; default the newest a reply gave you. |
 | `text` | string (1–200 chars) |  | With text-present / text-absent: the words the page should show (or stop showing), as it prints them. |
 | `surfaceId` | string (1–128 chars) |  | With surface-closed: the surface from pageSurfaces. |
 

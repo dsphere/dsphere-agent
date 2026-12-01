@@ -32,11 +32,15 @@ The person's choice (in the sheet, or passed on with recording.choose) and the r
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `status` | enum: pending, starting, recording, not-recording, cancelled, failed |  | Wait while pending or starting; only recording and not-recording permit task actions. Failed means recording could not… |
-| `recordingActive` | boolean |  | False after recording stops; further task page actions are refused. |
+| `status` | enum: pending, starting, recording, not-recording, cancelled, failed |  | Wait while pending or starting; only recording, not-recording and a discarded draft (recordingDiscarded) permit task ac… |
+| `recordingActive` | boolean |  | False after recording stops; further task page actions are refused unless recordingDiscarded. |
+| `recordingDiscarded` | boolean |  | With cancelled: your dsagent.wizard.cancel discarded the draft. Continue the task without recording, and tell the perso… |
+| `notice` | string (0–200 chars) |  | What to tell the person about the recording. |
+| `startRefused` | enum: own-wizard, other-agent-wizard, open-session |  | With failed: what held the page when the recorder was refused its start; nothing began. End it (own-wizard: conflicting… |
+| `conflictingWizardId` | string |  | With startRefused own-wizard: your wizard that holds the page. |
 | `recordingSaved` | boolean |  | With recording: the draft is saved. The task's page actions ended with the save: end the task with dsagent.agent.work.f… |
 | `keepWorkflow` | boolean |  | False: collect once (wizard.run once true), never save. |
-| `answeredBy` | enum: person, agent, default |  | Who settled the choice: person (the sheet), agent (you: recording.choose or an up-front answer), default (the 10 s coun… |
+| `answeredBy` | enum: person, agent, default, fast-mode |  | Who settled the choice: person (the sheet), agent (you: recording.choose or an up-front answer), default (the 10 s coun… |
 | `endedBy` | enum: declined, session-ended, replaced, asker-cancelled, tab-closed, task-ended |  | With cancelled: why the question ended unanswered. |
 | `requestId` | string |  | The pending side panel question. |
 | `wizardId` | string |  | The standard guided recording wizard; finish, clean and save this draft. |

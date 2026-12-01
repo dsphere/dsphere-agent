@@ -34,7 +34,7 @@
 
 `dsagent.wizard.back` 撤销上一个回答；`dsagent.wizard.cancel` 不保存直接结束。`personTookOver=true` 表示用户在 SidePanel 点了**接管**：停止引导，让用户在那里完成。
 
-**登录墙与人机验证。** 向导自身会读取浏览器的登录监测：某一步要检测的页面是登录墙或人机验证时，状态带有 `authentication`（与页面读取结果同一结构），`awaitingPerson` 为 `pass-page-check`，`nextActions` 包含 `wait`，待答选择只提供 `detect-again`，且没有在验证面板上检测任何内容。另外，在选择 `scrape-here` 或 `detect-again` 之前，以及本应有列表的页面上检测不到数据块时，先用 `dsagent.page.find` 或 `dsagent.page.observe` 读取页面。结果带有 `authentication` 时保持向导打开，按[登录墙与人机验证](browser-automation.zh-CN.md#登录墙与人机验证)处理：`waitingOn: agent` 的人机验证先由你在验证页面上用页面动作自行尝试（这不算绕过拾取器）；`waitingOn: person` 的墙交给用户。再次读取不再带 `authentication` 后，回答 `detect-again` 继续。不要在验证面板上点选记录，也不要因为登录墙取消向导或结束任务。
+**登录墙与人机验证。** 向导自身会读取浏览器的登录监测：某一步要检测的页面是登录墙或人机验证时，状态带有 `authentication`（与页面读取结果同一结构），`awaitingPerson` 为 `pass-page-check`，`nextActions` 包含 `wait`，待答选择只提供 `detect-again`，且没有在验证面板上检测任何内容。另外，在选择 `scrape-here` 或 `detect-again` 之前，以及本应有列表的页面上检测不到数据块时，先用 `dsagent.page.find` 或 `dsagent.page.observe` 读取页面。结果带有 `authentication` 时保持向导打开，按[登录墙与人机验证](browser-automation.zh-CN.md#登录墙与人机验证)处理：`waitingOn: agent` 的登录墙或人机验证可由你通过授权的页面动作处理，人工协助始终可选，通知不会锁定你（这不算绕过拾取器）；`waitingOn: person` 的墙交给用户。再次读取确认 `authentication.status: no-wall` 后，回答 `detect-again` 继续。不要在验证面板上点选记录，也不要因为登录墙取消向导或结束任务。
 
 ## 采集向导的选择
 

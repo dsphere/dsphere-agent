@@ -7,7 +7,7 @@
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
-    "description": "No input.",
+    "description": "No input: anything you send is ignored.",
     "properties": {},
     "required": []
   },

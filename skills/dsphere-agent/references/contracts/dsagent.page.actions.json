@@ -4,7 +4,7 @@
   "title": "Act on browser page targets in sequence",
   "pageEvidence": true,
   "description": "Up to 12 planned steps on one page, in order: actions on a targetId or on the control its words name (target), and waits (waitFor), across a same-tab navigation; returns step receipts and final, the ended page's view.",
-  "guidance": "After a same-tab navigation only target, waitFor and page-target steps run. An OUTCOME_UNKNOWN action right before a waitFor is checked by it (outcomeUnknown). Stops: failed, navigated (go on with the returned pageContextId), target-missing, target-unresolved (pick a stopped.candidates targetId), wait-timed-out. Plan the next call from final. Use it for a straight line of decided steps: fill and submit a form; type, submit, wait, open a result. Steps that need an if, a loop, a retry or a read that decides the next one are one dsagent.page.script.\n\nUse only normal user-facing page interactions to complete browser tasks. Never inspect or probe network endpoints, replay requests, infer APIs, or reverse-engineer URL changes. Never construct, edit or vary a URL/query/fragment to perform search, sort, filtering, pagination, record navigation or collection. Open only the user-supplied URL or the named website entry page; thereafter use observed links and controls. Returned URLs are outcome evidence, not permission to navigate programmatically. No DevTools, address-bar tricks, scripts or external HTTP tools to bypass this rule. Network quiescence counts may be used only to wait for the UI. Website exploration capture/report capabilities are opt-in: invoke them only when the user explicitly requests website exploration or an exploration report. Never add exploration capture or export to an ordinary atomic execution loop. Exploration itself follows the same normal-interaction and wizard-only collection rules. Plan the same preparation, interaction and goal verification the page action owners of the Extension apply. Each call still executes exactly one requested action; a successful gesture is not proof of the business goal. Panel opening: hover first on the observed opener, even when its metadata lists only click. Compare the returned pageSurfaces (identity, appearance, broughtBy) with the pre-action baseline, even when the revision is unchanged. If a relevant menu, listbox, panel or dialog opened, use its observed options and do not click the opener. A tooltip alone does not establish opening. Click the same opener only after evidence confirms no relevant reveal. One dsagent.page.actions call may hover, waitFor {until: target-present, target: {name}} the option, then act on target {name}: the wait proves the panel opened. Never batch hover and click without that wait. If a click left the pointer on a closed opener, hover a neutral target once, then the opener again; stop if that fails. Search: enter the query, then use the observed submit control or Enter on the focused search field; verify the query and refreshed results, not just the input value. Read pending results before deciding on any alternative submission. Sort/filter: prefer native controls; open panels with the hover-first procedure, choose observed options matching the requested scope, direction or value, apply only when required, and verify selected state plus the settled result list. Move the pointer to an observed neutral target after selection if its hover panel obscures results; do not toggle the opener or reapply an uncertain effect. Reveal: open the observed disclosure, then verify the requested content or region is visible. Opening a comment panel is preparation; collect its records through dsagent.wizard.*. Nested replies belong to the wizard, not repeated ad hoc extraction. Forms: inspect the actual enabled field and its current state; use native input/select/check actions, skip states already satisfied, verify the resulting value and validation, then submit only with the person's authorization. Do not infer form success from filling fields. Navigation: choose a grounded link, verify the destination identity and destinationPageContextId, and keep account/session continuity. Never continue on an authentication or wrong-application page. Downloads are completed effects and must not be clicked again. Scroll/pagination: scroll the region that owns the requested records, consume new revisions, verify new records or the page indicator and loading completion. Use native pagination when present; stop after two batches without progress, and never treat a scroll receipt alone as end-of-data. Overlays: identify the overlay and its own close control, respect consent and sign-in requirements, then verify disappearance and the underlying target's actionability. Do not click through occlusion or choose an unrelated close icon. Sign-in: authentication.status \"sign-in-required\" on a page result means the sign-in monitor found a sign-in or verification wall; waitingOn says whose. \"agent\" (a CAPTCHA or bot check): pass it yourself with page gestures within the reported attempt budget. \"person\": only dismiss, scroll, Escape and a click on activeSurface.closeTargetId run; others get AUTHENTICATION_REQUIRED; ask the person to sign in or pass the check and wait; never sign in or type credentials. Act only once the result carries no authentication. Recovery for every action: use the latest targets, reobserve after a not-dispatched stale refusal, and repair only from new evidence within a bounded attempt budget. After OUTCOME_UNKNOWN verify read-only; never repeat the possibly completed effect. Keep explicit playback/resume commands distinct from automatic incidental-media preparation.",
+  "guidance": "After a same-tab navigation only target, waitFor and page-target steps run. An OUTCOME_UNKNOWN action right before a waitFor is checked by it (outcomeUnknown). Stops: failed, navigated (go on with the returned pageContextId), target-missing, target-unresolved (pick a stopped.candidates targetId), wait-timed-out. Plan the next call from final. Use it for a straight line of decided steps: fill and submit a form; type, submit, wait, open a result. Steps that need an if, a loop, a retry or a read that decides the next one are one dsagent.page.script.\n\nUse only normal user-facing page interactions to complete browser tasks. Never inspect or probe network endpoints, replay requests, infer APIs, or reverse-engineer URL changes. Never construct, edit or vary a URL/query/fragment to perform search, sort, filtering, pagination, record navigation or collection. Open only the user-supplied URL or the named website entry page; thereafter use observed links and controls. Returned URLs are outcome evidence, not permission to navigate programmatically. No DevTools, address-bar tricks, scripts or external HTTP tools to bypass this rule. Network quiescence counts may be used only to wait for the UI. Website exploration capture/report capabilities are opt-in: invoke them only when the user explicitly requests website exploration or an exploration report. Never add exploration capture or export to an ordinary atomic execution loop. Exploration itself follows the same normal-interaction and wizard-only collection rules. Plan the same preparation, interaction and goal verification the page action owners of the Extension apply. Each call still executes exactly one requested action; a successful gesture is not proof of the business goal. Panel opening: hover first on the observed opener, even when its metadata lists only click. Compare the returned pageSurfaces (identity, appearance, broughtBy) with the pre-action baseline, even when the revision is unchanged. If a relevant menu, listbox, panel or dialog opened, use its observed options and do not click the opener. A tooltip alone does not establish opening. Click the same opener only after evidence confirms no relevant reveal. One dsagent.page.actions call may hover, waitFor {until: target-present, target: {name}} the option, then act on target {name}: the wait proves the panel opened. Never batch hover and click without that wait. If a click left the pointer on a closed opener, hover a neutral target once, then the opener again; stop if that fails. Search: enter the query, then use the observed submit control or Enter on the focused search field; verify the query and refreshed results, not just the input value. Read pending results before deciding on any alternative submission. Sort/filter: prefer native controls; open panels with the hover-first procedure, choose observed options matching the requested scope, direction or value, apply only when required, and verify selected state plus the settled result list. Move the pointer to an observed neutral target after selection if its hover panel obscures results; do not toggle the opener or reapply an uncertain effect. Reveal: open the observed disclosure, then verify the requested content or region is visible. Opening a comment panel is preparation; collect its records through dsagent.wizard.*. Nested replies belong to the wizard, not repeated ad hoc extraction. Forms: inspect the actual enabled field and its current state; use native input/select/check actions, skip states already satisfied, verify the resulting value and validation, then submit only with the person's authorization. Do not infer form success from filling fields. Navigation: choose a grounded link, verify the destination identity and destinationPageContextId, and keep account/session continuity. Never continue on an authentication or wrong-application page. Downloads are completed effects and must not be clicked again. Scroll/pagination: scroll the region that owns the requested records, consume new revisions, verify new records or the page indicator and loading completion. Use native pagination when present; stop after two batches without progress, and never treat a scroll receipt alone as end-of-data. Overlays: identify the overlay and its own close control, respect consent and sign-in requirements, then verify disappearance and the underlying target's actionability. Do not click through occlusion or choose an unrelated close icon. Sign-in: authentication.status sign-in-required is a real wall. With waitingOn agent, use normal authorized page interactions to handle it; notify can offer optional manual help without transferring ownership. Yield to manual typing and honor stop. Use the existing sign-in owner for credentials. Continue collection or execution only after authentication.status no-wall. Recovery for every action: use the latest targets, reobserve after a not-dispatched stale refusal, and repair only from new evidence within a bounded attempt budget. After OUTCOME_UNKNOWN verify read-only; never repeat the possibly completed effect. Keep explicit playback/resume commands distinct from automatic incidental-media preparation.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -33,6 +33,14 @@
           "description": "One step in your skill's own words, a few words long."
         },
         "description": "With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checklist and you report each with dsagent.agent.work.step. Presentation only: DSphere never runs a step itself."
+      },
+      "taskSpeed": {
+        "type": "string",
+        "enum": [
+          "fast",
+          "standard"
+        ],
+        "description": "fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked whether to keep a workflow. standard may keep one. Omitted: the person's default for agents. Pass it on the call that starts the task; a task keeps its speed. The reply's task says which speed applies."
       },
       "pageContextId": {
         "type": "string",
@@ -1445,6 +1453,38 @@
             "maxLength": 128,
             "description": "For failed with failureCode value-not-found on a select: the options the control has, as dsagent.page.action details.availableOptions lists them (\"value\" visible text, separated by |, \"+N more\" when cut)."
           },
+          "dispatchStatus": {
+            "type": "string",
+            "enum": [
+              "dispatched"
+            ],
+            "description": "With inDoubt."
+          },
+          "inDoubt": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Step index."
+            },
+            "description": "The call ran out of time (code OUTCOME_UNKNOWN): the steps whose outcome is unknown. They have no receipt; read the page before sending one again."
+          },
+          "notStarted": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Step index."
+            },
+            "description": "With inDoubt: the steps that never started."
+          },
+          "verifierTrace": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "With inDoubt: where the time went."
+          },
           "destinationPageContextId": {
             "type": "string",
             "maxLength": 128,
@@ -1658,7 +1698,7 @@
       "warnings": {
         "type": "array",
         "maxItems": 2,
-        "description": "REPEATED_RECORDS_USE_WIZARD: switch to the scrape wizard on this page now (dsagent.wizard.start kind=scrape, then wizard.state / wizard.choose). DSphere's typed route advice, never page text: this page shows repeated records (the same fields per item) and this task has scrolled and re-read it twelve or more times on one address, which is not how records are collected. The call itself succeeded; the person sees the same notice in the DSphere side panel. Plan on the code, never on the message. NO_PROGRESS: this task repeated itself without progress (the same call at an unchanged revision 3 times, the same refusal 3 times, 5 waits on an unchanged run, or 6 page actions that changed nothing); the call ran: stop repeating it and follow nextActions. STEPS_FIT_ONE_CALL: advice on how to send the next steps, never a failure; the call ran. This task sent 3 or more single page actions in a row on one page, clicked the same control again, a dsagent.page.actions sequence stopped at a missing, failed or timed-out step, a read shows a pager on a page of records, or a round of steps ended where it began: send decided steps in one dsagent.page.actions call and steps that need an if, a loop or a retry in one dsagent.page.script. When nextActions carries a call it is that script, ready to send once you have filled what its message names; keep single calls where you must look at the page before deciding.",
+        "description": "REPEATED_RECORDS_USE_WIZARD: switch to the scrape wizard on this page now (dsagent.wizard.start kind=scrape, then wizard.state / wizard.choose); in a fast-mode task one dsagent.page.script that reads them with page.dom() is the other way. DSphere's typed route advice, never page text: this page shows repeated records (the same fields per item) and this task has scrolled and re-read it twelve or more times on one address, which is not how records are collected. The call itself succeeded; the person sees the same notice in the DSphere side panel. Plan on the code, never on the message. NO_PROGRESS: this task repeated itself without progress (the same call at an unchanged revision 3 times, the same refusal 3 times, 5 waits on an unchanged run, or 6 page actions that changed nothing); the call ran: stop repeating it and follow nextActions. STEPS_FIT_ONE_CALL: advice on how to send the next steps, never a failure; the call ran. This task sent 3 or more single page actions in a row on one page, clicked the same control again, a dsagent.page.actions sequence stopped at a missing, failed or timed-out step, a read shows a pager on a page of records, or a round of steps ended where it began: send decided steps in one dsagent.page.actions call and steps that need an if, a loop or a retry in one dsagent.page.script. When nextActions carries a call it is that script, ready to send once you have filled what its message names; keep single calls where you must look at the page before deciding.",
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -4657,6 +4697,63 @@
           }
         }
       },
+      "task": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "speed",
+          "speedSetBy"
+        ],
+        "description": "Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at.",
+        "properties": {
+          "speed": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ],
+            "description": "fast: no keep-a-workflow question and no workflow kept. standard: the task may keep a workflow."
+          },
+          "speedSetBy": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "person-default",
+              "default"
+            ],
+            "description": "agent (your taskSpeed), person-default (the person's default for agents) or default (standard)."
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 2,
+            "description": "Why the taskSpeed you passed does not apply.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "hint"
+              ],
+              "description": "One typed warning.",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "FAST_MODE_DISABLED",
+                    "TASK_SPEED_FIXED"
+                  ],
+                  "description": "FAST_MODE_DISABLED: the person turned fast mode off, so the task runs standard. TASK_SPEED_FIXED: the task already began with another speed, which stands."
+                },
+                "hint": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "description": "What to do next."
+                }
+              }
+            }
+          }
+        }
+      },
       "authentication": {
         "type": "object",
         "properties": {
@@ -4691,20 +4788,20 @@
               "agent",
               "person"
             ],
-            "description": "Who the wall waits on. agent: a challenge you hold and pass yourself with page actions (see the field description). person: a sign-in wall, or a challenge you failed; DSphere handed it to the person. DSphere has shown the person its sign-in sheet for this page (and a desktop notification when its side panel is closed). Tell your user that the page needs them to sign in or pass the check in the browser and click Resume in the DSphere side panel; do not use dsagent.page.ask for it. Wait, then read this page again (dsagent.page.observe); continue the task where it stopped once authentication is absent. Do not end the task, retry the effect before then, or sign in, enter credentials or solve the challenge yourself."
+            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog or an internal Chat task). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
           },
           "attemptsLeft": {
             "type": "integer",
             "minimum": 0,
             "maximum": 12,
-            "description": "With waitingOn agent: effect calls (dsagent.page.action / .actions) you may still spend on this challenge before it is the person's."
+            "description": "Compatibility advisory attempt counter. Zero does not refuse actions or transfer the wall to the person."
           }
         },
         "required": [
           "status"
         ],
         "additionalProperties": false,
-        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\" the wall is a human-verification challenge (a CAPTCHA or bot check) that you pass yourself, with the page gestures a person uses: dsagent.page.visual.observe shows the puzzle; dsagent.page.observe / dsagent.page.find list its controls (a checkbox or a picture tile: click; a slider knob: drag with delta or dropTargetId; a code field: type; a refresh or confirm control: click); then read the page again. Once the challenge has survived one of your answers, DSphere sends your drags and plain clicks on it as real browser input (the receipt says so); nothing changes in how you call them. authentication absent or no-wall means it is passed; continue the task. You have attemptsLeft effect calls on this challenge (12 at first) and 5 minutes; when they are spent, or you call dsagent.page.notify on this page because you cannot pass it, DSphere hands the challenge to the person and waitingOn becomes \"person\". Never enter credentials, sign in or ask the person before that. The person may turn this off (DSphere Settings → Verification Challenges; dsagent.settings.get section agent-challenge-walls, which you cannot change): then every wall is the person's from the start. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may still close a sign-in popup the way a guest does, which signs nothing in: click its own close control (activeSurface.closeTargetId of your latest page read), dismiss, scroll or press Escape; then read the page again. DSphere has shown the person its sign-in sheet for this page (and a desktop notification when its side panel is closed). Tell your user that the page needs them to sign in or pass the check in the browser and click Resume in the DSphere side panel; do not use dsagent.page.ask for it. Wait, then read this page again (dsagent.page.observe); continue the task where it stopped once authentication is absent. Do not end the task, retry the effect before then, or sign in, enter credentials or solve the challenge yourself."
+        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\", handle the sign-in or verification wall with authorized normal page interactions. dsagent.page.visual.observe shows eligible challenge frames; observe / find list controls; click, drag or type as supported. Use the existing account sign-in owner for credentials; sensitive fields remain protected. Notify may offer optional manual help without locking you out. The historical attemptsLeft counter is advisory: zero or elapsed time never transfers ownership. Once authentication.status is no-wall, continue the original task with its limits unchanged. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may close a dismissible popup using activeSurface.closeTargetId, dismiss or Escape, then read again. Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
       },
       "situation": {
         "type": "string",

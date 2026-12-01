@@ -12,6 +12,21 @@
       "entries"
     ],
     "description": "The page the entries were learned on, and the entries.",
+    "examples": [
+      {
+        "pageContextId": "<pageContextId>",
+        "entries": [
+          {
+            "kind": "reading",
+            "method": "page-markdown",
+            "fields": [
+              "title",
+              "price"
+            ]
+          }
+        ]
+      }
+    ],
     "properties": {
       "pageContextId": {
         "type": "string",
@@ -23,7 +38,7 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 128,
-        "description": "The revision the target ids belong to; required when an entry names a target."
+        "description": "The revision the target ids belong to; default the newest a reply gave you for this page."
       },
       "entries": {
         "type": "array",
@@ -232,9 +247,15 @@
                 "TARGET_IN_RECORD",
                 "TARGET_NOT_FOUND",
                 "TARGET_NOT_A_CONTROL",
+                "INVALID_ENTRY",
                 "STORE_FULL"
               ],
-              "description": "Why it was rejected: it looks like the person's data; the target is part of a data record; the target is not in the page's last observation; the target is not a control; the store is full."
+              "description": "Why it was rejected: it looks like the person's data; the target is part of a data record; the target is not in the page's last observation; the target is not a control; its fields are wrong (problem says which: record it again, alone); the store is full."
+            },
+            "problem": {
+              "type": "string",
+              "maxLength": 240,
+              "description": "With INVALID_ENTRY: what is wrong with the entry."
             }
           }
         }

@@ -1,25 +1,25 @@
-# Release 2.0.7 - 2026-11-30
+# Release 2.0.8 - 2026-12-01
 
 Production distribution: https://github.com/dsphere/dsphere-agent
 
-Built from Native source commit 2e95af4 (sourceDirty false, built 2026-11-30T12:03:42.225Z) and promoted with the source-owned channel packager (package-channel-release.mjs: test wrapper, then production for this repository's distribution). Gitee and GitHub carry identical Native binaries and identical canonical content; only the installation and update references name their own repository first. The same release is on Aliyun OSS: https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-agent/releases/dsphere-agent-v2.0.7/
+Built from Native source commit 606d279 (sourceDirty false, built 2026-12-01T11:58:58.330Z) and promoted with the source-owned channel packager (package-channel-release.mjs: test wrapper, then production for this repository's distribution). Gitee and GitHub carry identical Native binaries and identical canonical content; only the installation and update references name their own repository first. The same release is on Aliyun OSS: https://dsphere-ai.oss-cn-hangzhou.aliyuncs.com/dsphere-agent/releases/dsphere-agent-v2.0.8/
 
-Changes since 2.0.6:
-- update
+Changes since 2.0.7:
+- support fast mode
 
 Checks for this release:
 - Each Windows program: Authenticode signature Valid, signer 6E3ADA071638A2A1FE6DD7915F601B97B410D2B7 (CN=数影星球（杭州）科技有限公司, O=数影星球（杭州）科技有限公司, L=杭州市, S=浙江省, C=CN), with a timestamp.
-- Each macOS program: certificate signature with the hardened runtime over the whole program (identifier org.dsphere.mac-sign), and an Apple notarization ticket for its cdhash (macos-x64 cdhash 4c804f9a4e923db5eb2271dba67326d482a3bfc2; macos-arm64 cdhash f211fe3fdb38095a1b96c4a3f483ec19958e26a2).
+- Each macOS program: certificate signature with the hardened runtime over the whole program (identifier org.dsphere.mac-sign), and an Apple notarization ticket for its cdhash (macos-x64 cdhash 2c7d4e4a304dc583b0ecd961ae63ea67957f5857; macos-arm64 cdhash 2fd7ffecbd4eee944aa73db25d12f8f13ea99904).
 - verify-package.mjs passes for every platform on the candidate and on both production trees.
 - All five executables and assets/native/manifest.json are byte-identical across the candidate, the test wrapper and both production distributions.
 
 Known limits: no test-channel acceptance, Native Host registration from an installed package or live browser run is claimed for this release.
 
 Native SHA-256:
-- windows-x64/dsphere-native-agent.exe 91e266c0d7e67659498ee2d12c08d6803fed7585fa3d878937cbbcab2a6ccdb3
-- windows-x86/dsphere-native-agent.exe 3cc9344a67943f7576bef4cefb77a6db7477d47bfc42fd575e1e11e420aab937
-- windows-arm64/dsphere-native-agent.exe 9190e85b3589eead7d6b6d07d5008765b4e9f797f32f91d5a893b5a04f48bfbf
-- macos-x64/dsphere-native-agent 4434e76c9cc1c5796f13b7fb41c300ae9e0963873deb702b3d7c15137d30e39e
-- macos-arm64/dsphere-native-agent 41e932d46d8441151ea4fdfa790288a80c97269c3195af8072b66dd0b6e0843b
+- windows-x64/dsphere-native-agent.exe 04c4c7cbd7dae2372f0bd7c628b5ba69c6bf1f56390b2b918498bb5afc046463
+- windows-x86/dsphere-native-agent.exe 8f0fd5a0b8a973fb86a5328c0c5e9796b0163bfd0da6949a10aaeb4131c5fd3d
+- windows-arm64/dsphere-native-agent.exe b574b76f6d1afc1a6f7b2191946a44687173cc65689875a25358cdc136bb3037
+- macos-x64/dsphere-native-agent 1b9528636b533bf102b848a2a30bcd8d021fa9804b8ccb633200d71794652b41
+- macos-arm64/dsphere-native-agent f3e7b5023f2d6c1a2c3601c5c4fd5c79cc9a99f6b103632346ea4bdfa030171a
 
-The immutable tag is dsphere-agent-v2.0.7. The version pointer moves only after remote tag verification. Existing tags are preserved.
+The immutable tag is dsphere-agent-v2.0.8. The version pointer moves only after remote tag verification. Existing tags are preserved.

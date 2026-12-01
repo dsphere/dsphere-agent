@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.0.7"
+  version: "2.0.8"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -15,6 +15,8 @@ Windows: use the verified installer (refused contexts: Windows guide); never wri
 
 **After every install or upgrade:** read all bundled docs, references and nested contracts once and keep a versioned memory cache ([documentation learning](references/documentation-memory.md)) before reporting setup complete.
 
+**Required: the DSphere browser, installed on this Windows or macOS computer, with its extension online.** It normally is: call directly. If the server instructions say `NOT READY`, or you doubt it, check with `dsagent_list_instances` (changes nothing) before the first call. `setup.status` `browser-not-installed`: give the person its `downloadUrl`, wait until they have installed and opened the browser, then run setup (References). `browser-not-running`: `dsagent_launch_browser` once. Until it is online no tool can work: say so, and never do the task with another browser or fetch tool.
+
 ## One-time task: start here
 
 A one-off task (open, act, collect one list) needs only this section and [quick shapes](references/quick-task.md).
@@ -22,6 +24,7 @@ A one-off task (open, act, collect one list) needs only this section and [quick 
 Step tools take flat arguments (an effect adds `idempotencyKey`) and load up front; if `dsagent_page_open` is deferred, fetch every `dsagent_` tool in one search, never a subset.
 
 ```text
+dsagent_launch_browser {} (only when none is online)
 dsagent_page_open {url, taskDescription, idempotencyKey} -> pageContextId, targets
 dsagent_page_find {pageContextId, query, includeText} -> matches[].target.id
 dsagent_page_act_many {pageContextId, actions: [...], idempotencyKey} -> receipts, view
@@ -38,6 +41,10 @@ dsagent_invoke {method: "dsagent.agent.work.finish", args: {pageContextId, statu
 - Name a control by words: `{"target":{"name":"Search"}}`.
 - Hover menu (hover first): hover the opener, `{"waitFor":{"until":"target-present","target":{"name":"<option>"}}}`, click it.
 
+## Fast mode
+
+When the person wants only this one result, quickly: `taskSpeed: "fast"` on the task's first call. No keep-a-workflow question, no workflow kept, and a script reads the page itself: `const doc = await page.dom()` (a cleaned copy, standard DOM calls), then `await page.saveRows(rows, {name})`. Read the [fast sheet](references/requests/fast.md) first.
+
 ## Orientation
 
 Step tools: `dsagent_page_` `open`/`observe`/`find`/`markdown`/`act`/`act_many`/`wait`/`script`, `dsagent_wizard_start`/`_choose`/`_collect`, `dsagent_execution_wait`; each calls its same-named method (`dsagent_page_act` → `dsagent.page.action`). `wait` and setup tools load on demand: search only when a step needs one. Every other method goes through the gateway: `dsagent_read` for read-sensitive methods, `dsagent_invoke` for effects. There `method` is **not** a tool name; `args` follows its contract.
@@ -46,7 +53,7 @@ Read `structuredContent`: replies are `{ok:true,data:{operationId,status,data}}`
 
 Handles: `instanceId` only with several browsers (`INSTANCE_REQUIRED` error.instances); `pageContextId` from `dsagent.page.open` / `dsagent.pages.list`; `revision` → optional `expectedRevision`; `targets[].id` from `targets.added`/`changed` or find's `matches[].target.id` → `targetId`. `page` takes all page-wide actions (listed in page.action `action`); `capabilities`: only `scroll`.
 
-**Route.** Questions and ordinary interactions → page loop below. Saving images/files of a page or area → `dsagent.page.files.detect` (`region`), then `.download`; no wizard. Repeated records with the same fields per item → **always** the scrape wizard, whether 5 or 5,000, even to count, sum, compare or find one: comments, replies, cards, posts, rows and search results. Values on each record's detail page too: `auto.detailPages: true`; never open items one by one. Named fields → `dsagent_wizard_collect` with `region` ([shape 4](references/quick-task.md)), not wizard.start; a count → `maxRecords`, never prose. Never an observe → scroll → read collection loop with `page.action` / `page.markdown`, including after `detect-again`, `pick-sample-record` or `detect-with-ai`. `warnings[].code=REPEATED_RECORDS_USE_WIZARD` means switch now. The only exception, `dsagent.dataset.save-agent-read`, requires the wizard's typed detection failure; it is not an alternative first attempt. Reusable workflow recording → `kind=record`; accounts/fingerprints → [account tools](references/account-management.md), never settings pages or passwords in chat; an unnamed application or several matching accounts → ask the person which one (no task page yet: in your own conversation), never pick.
+**Route.** Questions and ordinary interactions → page loop below. Saving images/files of a page or area → `dsagent.page.files.detect` (`region`), then `.download`; no wizard. Repeated records with the same fields per item → **always** the scrape wizard, whether 5 or 5,000, even to count, sum, compare or find one: comments, replies, cards, posts, rows and search results. (A fast task may read them with a script instead: Fast mode above.) Values on each record's detail page too: `auto.detailPages: true`; never open items one by one. Named fields → `dsagent_wizard_collect` with `region` ([shape 4](references/quick-task.md)), not wizard.start; a count → `maxRecords`, never prose. Never an observe → scroll → read collection loop with `page.action` / `page.markdown`, including after `detect-again`, `pick-sample-record` or `detect-with-ai`. `warnings[].code=REPEATED_RECORDS_USE_WIZARD` means switch now. The only exception, `dsagent.dataset.save-agent-read`, requires the wizard's typed detection failure; it is not an alternative first attempt. Reusable workflow recording → `kind=record`; accounts/fingerprints → [account tools](references/account-management.md), never settings pages or passwords in chat; an unnamed application or several matching accounts → ask the person which one (no task page yet: in your own conversation), never pick.
 
 **Saved workflows, sessions.** Before repeating a browser task, collecting from a site, or using a named saved workflow, read `dsagent.workflows.list`. Reuse one only when its steps and inputs match the task; collections read fresh data on replay. Other input values still match: `dsagent.workflow.inputs.get` → `dsagent.execution.run.fieldValues`, never `taskDescription`; no such input: ask. Never open the designer or edit a step unless asked ([sheet](references/requests/rerun.md)). `dsagent.browser.sessions.list` (site) only when the task names an account, a wall appears, or page.open's `browserSession` is not `signed-in` while `otherSignedInSessions` > 0. Runs and wizards are `concurrency: exclusive-browser` (one at a time per browser).
 
@@ -70,9 +77,9 @@ You plan every browser task yourself. First page.open, page.action(s) on an exis
 {"method":"dsagent.page.action","args":{"pageContextId":"<id>","targetId":"<target.id>","action":"click"},"idempotencyKey":"act-<uuid>"}
 ```
 
-`dsagent_page_act_many` (`dsagent.page.actions`) takes up to 8 decided steps; it stops on failure or navigation (a failed batch's earlier success proves nothing). `OUTCOME_UNKNOWN`: rule (3).
+`dsagent_page_act_many` (`dsagent.page.actions`) takes up to 8 decided steps; it stops on failure or navigation (a failed batch's earlier success proves nothing). `OUTCOME_UNKNOWN`: rule (3); out of time, `stopped.inDoubt` names the steps to verify, only receipts are finished steps.
 
-**Scripts.** 3+ calls with an `if`, loop, retry or deciding read → `dsagent_page_script` ([shapes](references/requests/script.md), [Playwright](references/requests/playwright.md)); straight lines: `act_many`. Not on unread pages, for judgment, before irreversible steps or to collect data.
+**Scripts.** 3+ calls with an `if`, loop, retry or deciding read → `dsagent_page_script` ([shapes](references/requests/script.md), [Playwright](references/requests/playwright.md)); straight lines: `act_many`. Not on unread pages, for judgment, before irreversible steps or to collect data. A fast task collects with `page.dom()` and `page.saveRows()` (Fast mode above).
 
 Open only the exact user-provided URL or their named site's entry page; then use observed controls/links. Never probe network endpoints, infer APIs, replay requests, or construct/edit URL paths, queries or fragments for search, filtering, sorting, pagination or collection.
 
@@ -80,7 +87,7 @@ Feishu rows (lark-cli) → pages: [Feishu sheet](references/feishu-data-sources.
 
 **Wizard.** `dsagent.wizard.start` (`kind=scrape` datasets, `kind=record` recording). Read [owner guidance](references/guidance/dsagent.wizard.md) and the [wizard/dataset request sheet](references/requests/wizard.md) only when a pending choice leaves you unsure.
 
-Pass wizardId + wizardToken every time; changes but cancel add `expectedRevision` = latest `revision`. `dsagent.wizard.back` undoes the last answer. Pass `auto` on start and every `dsagent.wizard.choose`: the wizard answers what is clear; you answer only where it stops. Poll `dsagent.wizard.state` only while busy. `timedOut=true`: heartbeat. Choose and name autonomously from the task; credentials, sign-ins and consents stay the person's. pagePick: find + wizard.pick. At `phase=ready-to-save`, verify summary then `dsagent.wizard.save`. Otherwise `dsagent.wizard.run` only when the user asks for execution/dataset; `dsagent.execution.wait` until `terminal` (`timeoutMs`, not waitMs); `dsagent.artifacts.list` / `dsagent.artifact.read` (large: `jsonl` pages to `eof`). [EN wizard](references/wizard-mode.en.md) / [中文](references/wizard-mode.zh-CN.md).
+Pass wizardId + wizardToken every time; changes but cancel add `expectedRevision` = latest `revision`. `dsagent.wizard.back` undoes the last answer. Pass `auto` on start and every `dsagent.wizard.choose`: the wizard answers what is clear; you answer only where it stops. Poll `dsagent.wizard.state` only while busy. `timedOut=true`: heartbeat. Choose and name autonomously from the task; credential privacy and consent requirements still apply. pagePick: find + wizard.pick. At `phase=ready-to-save`, verify summary then `dsagent.wizard.save`. Otherwise `dsagent.wizard.run` only when the user asks for execution/dataset; `dsagent.execution.wait` until `terminal` (`timeoutMs`, not waitMs); `dsagent.artifacts.list` / `dsagent.artifact.read` (large: `jsonl` pages to `eof`). [EN wizard](references/wizard-mode.en.md) / [中文](references/wizard-mode.zh-CN.md).
 
 Website exploration only on explicit request: [guide](references/website-exploration.md). Never integrate exploration into an ordinary atomic task.
 
@@ -88,7 +95,7 @@ Website exploration only on explicit request: [guide](references/website-explora
 
 External effects need user intent. For ambiguity or confirmation use `dsagent.page.ask` (`kind: clarify` / `confirm`) and `dsagent.page.ask.wait`. Do not ask browser-task questions in the caller chat. Unattended: clarify `defaultOptionIndex` acts after 30 s; no consent. **Hand-off:** person-only steps (payment, browser permission or device prompts, never detected) → page.ask `confirm`, then continue the task. Only accepted answers authorize; never answer for the person. Withdraw one your chat made outdated (`dsagent.page.ask.withdraw`). Notify them if away. Stop after takeover, cancellation or declined consent.
 
-**Sign-in and verification walls pause the task, never end it.** Check authentication.waitingOn. `agent`: attempt the CAPTCHA/challenge yourself first with visual.observe and observed controls, within attemptsLeft. If you cannot pass, page.notify hands it to the person; never close a challenge to bypass it. `person` or `AUTHENTICATION_REQUIRED`: stop effects. First try the saved account the user named or sessions.list found (page.open with accountId, or accounts.open; several found: ask which); never type credentials yourself; read again: opening proves neither autofill nor login. If no account or the wall remains, tell the person once to sign in and click Resume (no page.ask/notify), page.wait `until: authentication-cleared` (timeoutMs ≤ 25000) once; still there: end your turn (Resume continues the same step). Clearly false wall (public home page): `dsagent.page.auth.not-a-wall`; paused runs resume; only that wall, page, tab. Runs and detail: [walls](references/authentication-walls.md).
+**Sign-in and verification walls pause collection/execution, never permanently lock an authorized outside agent out.** With `authentication.waitingOn: agent`, inspect the wall and use normal authorized page interactions, also after a failed attempt, `page.notify`, manual help or Resume. `attemptsLeft` is a legacy advisory counter, not a cutoff. Manual help is optional; yield to `PERSON_ACTIVE_ON_PAGE` while the person types, then read again. A slider puzzle: measure the gap first, drag once. Credentials go through the account sign-in owner: the saved account the user named or sessions.list found (page.open with accountId, or accounts.open; several found: ask which); never type credentials yourself; read again: opening proves neither autofill nor login. Privacy, consent and explicit stop remain enforced. `waitingOn: person` can mean a browser-native prompt or a caller without page authority: stop effects, tell the person once, page.wait `until: authentication-cleared` (timeoutMs ≤ 25000) once; still there: end your turn. Only a fresh monitor result `no-wall` permits the original collection/execution to continue. Keep its wizard, fields and limits; if released, `adoptActive:true` restores it. Never mark a real wall as not-a-wall to regain access. [Wall details](references/authentication-walls.md).
 
 ## Errors and situations
 
@@ -96,8 +103,8 @@ Keep operationId. A `situation` names its row: do it, then `nextActions`. [Examp
 
 | situation or code | Do |
 |---|---|
-| sign-in-wall | User control: the person signs in. |
-| challenge | User control: `agent` tries, `person` waits. |
+| sign-in-wall | Handle authorized page interactions; credential privacy and optional manual help remain. |
+| challenge | Inspect and solve on the task page; notification or unsuccessful attempts do not revoke access. |
 | dialog-open | page.ask the person, wait; never repeat. |
 | new-tab-opened | Go on in destinationPageContextId. |
 | target-stale | Read again; pre-dispatch `STALE_OBSERVATION` (dispatchStatus=not-dispatched): new key. |
@@ -120,6 +127,6 @@ Keep operationId. A `situation` names its row: do it, then `nextActions`. [Examp
 
 ## References
 
-[Method index](references/capability-index.md), [discovery](references/capability-discovery.md); contracts: references/contracts/<method>.json. Use the Skill's stdio MCP, never substitute browser tools. Never log user/business data or send backend URLs, secrets, headers, selectors, SQL, physical paths or sessionGroupId through browser capabilities.
+[Method index](references/capability-index.md), [discovery](references/capability-discovery.md); contracts: references/contracts/<method>.json. Use the Skill's stdio MCP, never substitute browser tools. Never log user/business data or send backend URLs, secrets, headers, selectors, SQL, physical paths or sessionGroupId through browser capabilities. The user-authorized `accounts.fingerprint.update` `patch.cookie` is a write-only exception for the selected account's saved fingerprint; see [account tools](references/account-management.md).
 
 Setup, only your OS/language: [Windows EN](references/setup-windows.en.md) / [中文](references/setup-windows.zh-CN.md), [macOS EN](references/setup-macos.en.md) / [中文](references/setup-macos.zh-CN.md). Install/update: [English](references/skill-install-update.en.md) / [中文](references/skill-install-update.zh-CN.md). Verify with scripts/verify-package.mjs; name must match assets/release-channel.json.

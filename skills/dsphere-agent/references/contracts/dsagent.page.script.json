@@ -3,8 +3,8 @@
   "version": 1,
   "title": "Run a short script of page actions",
   "pageEvidence": true,
-  "description": "Runs a short JavaScript program in a sandbox in the extension on one page you opened. No page DOM, network, cookies, storage or timers: only page.* functions (each with the single call's checks), input, log and sleep. Returns status, value, logs, step receipts and the ended page.",
-  "guidance": "Use it when 3 or more page calls can be written now and they need an if, a loop, a retry or a read that decides the next step, with mechanical choices (text present, target found, how many results): act, wait, check and try again; do the same to each of N rows; close a popup only when it is there; repeat with other input what you just did step by step. A straight line of decided steps is dsagent.page.actions. Stay with single calls on a page you have not read yet (the view dsagent.page.open returns is a read), when the next step needs judgment about the content, for an action that cannot be undone (stop the script before it and do that step as a single call), and to collect data (use the wizard). Await every page call. page.find(query, {role, context, includeText, limit}) returns page.find matches; page.act(target, action, params) takes a match or a targetId and page.action params; page.press(key, target?); page.waitFor({until, text, ...}) takes page.wait conditions; page.readText({focus, profile}) returns page markdown; page.observe() returns page.observe. A page error is a catchable Error named PageError with code, businessCode, hint and step. Stop, a sign-in wall, a page dialog and the limits end the script and cannot be caught: status needs-person names what to do. Playwright-style code runs too: page.getByRole(role, { name }), getByText, getByLabel, getByPlaceholder locators with click, fill, press, check, selectOption, hover, waitFor and textContent, page.waitForURL, page.url() and expect(locator).toBeVisible()/toHaveText(); no page.goto, page.locator(css), first()/nth() or evaluate. page.actions(steps) runs a dsagent.page.actions sequence. Script code may compute at most 250 ms between page calls and 2 s in all; it is for orchestrating page calls, not for heavy work. After a navigation, find targets again. On failed, continue from steps rather than rerunning the whole script. Keep scripts short (about 40 lines, 15 page calls) and return a small summary.",
+  "description": "Runs a short JavaScript program in a sandbox in the extension on one page you opened; it has no network, cookies, storage or timers: only page.* functions (each with the single call's checks), input, log and sleep. Returns status, value, logs, step receipts and the ended page.",
+  "guidance": "Use it when 3 or more page calls can be written now and they need an if, a loop, a retry or a read that decides the next step, with mechanical choices (text present, target found, how many results): act, wait, check and try again; do the same to each of N rows; close a popup only when it is there; repeat with other input what you just did step by step. A straight line of decided steps is dsagent.page.actions. Stay with single calls on a page you have not read yet (the view dsagent.page.open returns is a read), when the next step needs judgment about the content, for an action that cannot be undone (stop the script before it and do that step as a single call), and to collect data in a standard task (use the wizard). Await every page call. page.find(query, {role, context, includeText, limit}) returns page.find matches; page.act(target, action, params) takes a match or a targetId and page.action params; page.press(key, target?); page.waitFor({until, text, ...}) takes page.wait conditions; page.readText({focus, profile}) returns page markdown; page.observe() returns page.observe. A page error is a catchable Error named PageError with code, businessCode, hint and step. Stop, a sign-in wall, a page dialog and the limits end the script and cannot be caught: status needs-person names what to do. Playwright-style code runs too: page.getByRole(role, { name }), getByText, getByLabel, getByPlaceholder locators with click, fill, press, check, selectOption, hover, waitFor and textContent, page.waitForURL, page.url() and expect(locator).toBeVisible()/toHaveText(); no page.goto, page.locator(css) or first()/nth(). page.actions(steps) runs a dsagent.page.actions sequence. In a fast-mode task only: const doc = await page.dom() (or page.dom({ region: target })) returns a cleaned, inert copy of the page as a Document, read synchronously with querySelectorAll, querySelector, closest, children, textContent, innerText, getAttribute, dataset, href and outerHTML, e.g. [...doc.querySelectorAll('.item')].map(el => ({ title: el.querySelector('h3').textContent, link: el.querySelector('a').href })). The copy holds no scripts, input values, cookies or storage, and has no layout or events (NOT_IN_COPY); it does not follow the page, so take a new one after the page changes. A script takes at most 20 copies; a page over 150,000 nodes or 4 MiB is refused with COPY_TOO_LARGE (copy a region), and in a standard task page.dom() throws FAST_MODE_REQUIRED. doc.copyInfo.omitted names what the copy lacks (cross-origin-frame, canvas). After page.dom(), await page.saveRows(rows, { name }) saves the row objects as a local data sheet marked script-read and returns { artifactId, capture, rowCount, columns, rows, rowsTruncated, warnings } (the first 50 rows inline; at most 500 rows a save, pass { capture } to append more); it creates no workflow. Before any page.dom() it throws NO_PAGE_READ. In a fast-mode task only, await page.evaluate(fn, arg) runs fn (a function, or an expression as a string) in the page itself, only on a page this task opened, and returns its JSON result (at most 256 KiB and 15 s; one step; credentials and cards redacted). It is refused with LIVE_SCRIPT_NOT_ALLOWED and a reason (not-fast-mode, switch-off, product-page, not-task-page, wall, dialog, browser, page-policy) before any code runs; EVALUATE_TIMEOUT, EVALUATE_RESULT_TOO_LARGE and EVALUATE_FAILED are catchable; a dialog it raises ends the script needs-person. Prefer page.dom(); use page.evaluate only for data that lives in the page's own JavaScript state. Script code may compute at most 250 ms between page calls and 2 s in all; it is for orchestrating page calls, not for heavy work. After a navigation, find targets again. On failed, continue from steps rather than rerunning the whole script. Keep scripts short (about 40 lines, 15 page calls) and return a small summary.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -34,6 +34,14 @@
         },
         "description": "With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checklist and you report each with dsagent.agent.work.step. Presentation only: DSphere never runs a step itself."
       },
+      "taskSpeed": {
+        "type": "string",
+        "enum": [
+          "fast",
+          "standard"
+        ],
+        "description": "fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked whether to keep a workflow. standard may keep one. Omitted: the person's default for agents. Pass it on the call that starts the task; a task keeps its speed. The reply's task says which speed applies."
+      },
       "pageContextId": {
         "type": "string",
         "minLength": 2,
@@ -59,14 +67,14 @@
       "maxSteps": {
         "type": "integer",
         "minimum": 1,
-        "maximum": 60,
-        "description": "Most page calls the script may make; default 30. One more ends it with step-limit."
+        "maximum": 200,
+        "description": "Most page calls: default 30, at most 60, or 200 in a fast-mode task. One more ends it with step-limit; a standard task refuses a value above 60 with INVALID_REQUEST."
       },
       "timeoutMs": {
         "type": "integer",
         "minimum": 1000,
-        "maximum": 120000,
-        "description": "Time for the whole script; default 60000. A page call already sent finishes first."
+        "maximum": 280000,
+        "description": "Script time: default 60000, at most 120000, or 280000 in a fast-mode task. A page call already sent finishes first; a standard task refuses a value above 120000 with INVALID_REQUEST."
       }
     },
     "required": [
@@ -112,7 +120,7 @@
       },
       "steps": {
         "type": "array",
-        "maxItems": 60,
+        "maxItems": 200,
         "description": "One receipt per page call, in order.",
         "items": {
           "type": "object",
@@ -136,7 +144,10 @@
                 "hover",
                 "waitFor",
                 "observe",
-                "readText"
+                "readText",
+                "dom",
+                "saveRows",
+                "evaluate"
               ],
               "description": "The page function called."
             },
@@ -169,10 +180,44 @@
               "maxLength": 64,
               "description": "On failed or ended: its business code, when it has one."
             },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "not-fast-mode",
+                "switch-off",
+                "product-page",
+                "not-task-page",
+                "wall",
+                "dialog",
+                "browser",
+                "page-policy"
+              ],
+              "description": "For a refused page.evaluate (LIVE_SCRIPT_NOT_ALLOWED): why."
+            },
             "revision": {
               "type": "string",
               "maxLength": 128,
               "description": "The page revision the call answered with, when it named one."
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For saveRows: the rows this save wrote (its rowCount)."
+            },
+            "dataset": {
+              "type": "string",
+              "maxLength": 512,
+              "description": "For saveRows: the artifactId of the dataset the rows went to."
+            },
+            "emptyColumns": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "For saveRows: how many columns were empty in every row (its EMPTY_COLUMN warning)."
+            },
+            "rowsTaken": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For saveRows: the rows taken when the save was cut (its ROWS_TRUNCATED warning)."
             },
             "durationMs": {
               "type": "integer",
@@ -202,6 +247,20 @@
             "type": "string",
             "maxLength": 64,
             "description": "The business code, e.g. AUTHENTICATION_REQUIRED or PAGE_DIALOG_OPEN for needs-person."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "not-fast-mode",
+              "switch-off",
+              "product-page",
+              "not-task-page",
+              "wall",
+              "dialog",
+              "browser",
+              "page-policy"
+            ],
+            "description": "For LIVE_SCRIPT_NOT_ALLOWED: why page.evaluate was refused."
           },
           "name": {
             "type": "string",
@@ -1059,6 +1118,63 @@
             "description": "What to do if the person only adjusted that task: the page belongs to this new task now."
           }
         }
+      },
+      "task": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "speed",
+          "speedSetBy"
+        ],
+        "description": "Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at.",
+        "properties": {
+          "speed": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ],
+            "description": "fast: no keep-a-workflow question and no workflow kept. standard: the task may keep a workflow."
+          },
+          "speedSetBy": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "person-default",
+              "default"
+            ],
+            "description": "agent (your taskSpeed), person-default (the person's default for agents) or default (standard)."
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 2,
+            "description": "Why the taskSpeed you passed does not apply.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "hint"
+              ],
+              "description": "One typed warning.",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "FAST_MODE_DISABLED",
+                    "TASK_SPEED_FIXED"
+                  ],
+                  "description": "FAST_MODE_DISABLED: the person turned fast mode off, so the task runs standard. TASK_SPEED_FIXED: the task already began with another speed, which stands."
+                },
+                "hint": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "description": "What to do next."
+                }
+              }
+            }
+          }
+        }
       }
     },
     "required": [
@@ -1077,7 +1193,7 @@
   "requiredPermissions": [
     "page.control"
   ],
-  "timeoutMs": 130000,
+  "timeoutMs": 290000,
   "maxInlineResultBytes": 131072,
   "concurrency": "exclusive-target",
   "retry": "never",

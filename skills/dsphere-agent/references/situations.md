@@ -10,14 +10,15 @@ copy yours from your own results.
 
 ## sign-in-wall
 
-A click landed on a sign-in page; only the person signs in.
+A click landed on a sign-in page. An authorized outside task can handle normal page interactions; manual help remains available.
 
 ```json
-{"action": "click", "success": true, "authentication": {"status": "sign-in-required", "type": "LOGIN_FORM", "waitingOn": "person"}, "situation": "sign-in-wall"}
+{"action": "click", "success": true, "authentication": {"status": "sign-in-required", "type": "LOGIN_FORM", "waitingOn": "agent"}, "situation": "sign-in-wall"}
 ```
 
-First a saved account the task names (page.open with `accountId`). None: tell the person once to sign in and click
-Resume, then `dsagent_page_wait {pageContextId, until: "authentication-cleared"}` once. Still there: end your turn.
+Use the existing account owner for credentials (for example page.open with an authorized `accountId`).
+Inspect and operate supported controls, or offer manual help. Yield during manual typing and honor explicit stop.
+Notify and Resume do not revoke the agent’s access. Continue collection only after a fresh no-wall verdict.
 
 ## challenge
 
@@ -27,8 +28,8 @@ A verification check you may try yourself (`waitingOn: "agent"`).
 {"authentication": {"status": "sign-in-required", "type": "CAPTCHA", "waitingOn": "agent", "attemptsLeft": 12}, "situation": "challenge"}
 ```
 
-`dsagent.page.visual.observe`, then act on the check's observed controls within `attemptsLeft`. Cannot pass:
-`dsagent.page.notify` hands it to the person.
+Use `dsagent.page.visual.observe`, then act on the check’s observed controls. `attemptsLeft` is advisory.
+`dsagent.page.notify` offers optional manual help without hiding the challenge or blocking agent continuation.
 
 ## dialog-open
 

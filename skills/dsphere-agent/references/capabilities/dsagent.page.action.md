@@ -26,6 +26,7 @@ Opaque target binding, optional revision, and bounded parameters for one externa
 | `taskDescription` | string (1–2000 chars) |  | The person’s reques… |
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
+| `taskSpeed` | enum: fast, standard |  | fast: this one resu… |
 | `pageContextId` | string (2–128 chars) | yes | Page context from d… |
 | `targetId` | string (1–128 chars) |  | A target id a reply… |
 | `expectedRevision` | string (1–128 chars) |  | Optional. The revis… |
@@ -54,8 +55,7 @@ Opaque target binding, optional revision, and bounded parameters for one externa
 | `plainText` | string (1–100000 chars) |  | With paste, optiona… |
 | `key` | enum (65 values, listed under Constraints) |  | Key or modifier cho… |
 | `repeat` | integer (1…20) |  | Press the same key… |
-| `scrollTo` | enum: top, bottom, next-viewport, previous-viewport |  | Bounded destination… |
-| … | 12 more fields in the contract | | |
+| … | 13 more fields in the contract | | |
 
 ## Input constraints
 
@@ -68,6 +68,7 @@ Complete value lists and id patterns for the fields above (the contract file is 
 - `formFields[].fieldId`: matches `^fld-[0-9a-f]{12}$`
 - `uploadId`: matches `^upl_[0-9a-f]{32}$`
 - `key`: one of `Enter`, `Escape`, `Tab`, `Backspace`, `Delete`, `Space`, `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `PageUp`, `PageDown`, `Control+0`, `Control+1`, `Control+2`, `Control+3`, `Control+4`, `Control+5`, `Control+6`, `Control+7`, `Control+8`, `Control+9`, `Meta+0`, `Meta+1`, `Meta+2`, `Meta+3`, `Meta+4`, `Meta+5`, `Meta+6`, `Meta+7`, `Meta+8`, `Meta+9`, `Shift+Tab`, `Control+a`, `Control+c`, `Control+v`, `Control+x`, `Control+z`, `Control+Enter`, `Shift+Enter`, `Shift+ArrowLeft`, `Shift+ArrowRight`, `Shift+ArrowUp`, `Shift+ArrowDown`, `Shift+Home`, `Shift+End`, `Control+ArrowLeft`, `Control+ArrowRight`, `Control+Home`, `Control+End`, `Control+Shift+ArrowLeft`, `Control+Shift+ArrowRight`, `Control+Shift+Home`, `Control+Shift+End`, `Control+Backspace`, `Control+Delete`, `Control+b`, `Control+i`, `Control+u`, `Control+Shift+z`, `Control+y`, `/`, `?`
+- `scrollTo`: one of `top`, `bottom`, `next-viewport`, `previous-viewport`
 - `axis`: one of `y`, `x`
 - `selectBy`: one of `value`, `text`, `index`
 - `uploadIds[]`: matches `^upl_[0-9a-f]{32}$`
@@ -112,7 +113,7 @@ Verified action receipt: a delta of the page the action left in place, or the co
 | `contentVerified` | boolean |  | Optional receipt fl… |
 | `effect` | object {kind, confidence, evidence, surfaceId, closeTargetId, message} |  | What the page did a… |
 | `hover` | object {entered, pointerAlreadyInside, cssHoverRulesApplied} |  | What the pointer di… |
-| … | 33 more fields in the contract | | |
+| … | 34 more fields in the contract | | |
 
 ## Result constraints
 

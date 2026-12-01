@@ -138,7 +138,7 @@
               "perform-steps-on-page",
               "pass-page-check"
             ],
-            "description": "Something to do on the page now: click the next-page control, click one record of the list (after add-sample-record another record of the same list; after pick-tighter-record / pick-looser-record inside one smaller / larger record), click-record-to-exclude a record that does not belong to the list (exclude-record), click-table anywhere in the table to collect (pick-table), click each field of the main or detail page, click the product panel holding its option groups (one of its options, picked, stands for the panel), one option of a group the detection missed, or the product's main picture (collect-option-combinations; pick the large gallery image, an img target from dsagent.page.observe), or perform the steps to record. pass-page-check: the page is a sign-in or verification (CAPTCHA) wall (authentication is present). With authentication.waitingOn agent you pass the challenge yourself with dsagent.page.* and then choose detect-again; with waitingOn person only the person signs in or passes the check, never you: DSphere has shown them its sign-in sheet, so tell your user once, wait, read the page again (dsagent.page.observe) and choose detect-again once authentication is gone; do not use dsagent.page.ask for a wall; the wizard stays open, do not end the task. Use the available pick or recording action when grounded in the task; wait only when the step needs the person. A click-* pick may instead be made by you with dsagent.wizard.pick while pagePick is present; authorized recording steps may be performed with atomic page tools."
+            "description": "Something to do on the page now: click the next-page control, click one record of the list (after add-sample-record another record of the same list; after pick-tighter-record / pick-looser-record inside one smaller / larger record), click-record-to-exclude a record that does not belong to the list (exclude-record), click-table anywhere in the table to collect (pick-table), click each field of the main or detail page, click the product panel holding its option groups (one of its options, picked, stands for the panel), one option of a group the detection missed, or the product's main picture (collect-option-combinations; pick the large gallery image, an img target from dsagent.page.observe), or perform the steps to record. pass-page-check: the page is a sign-in or verification (CAPTCHA) wall (authentication is present). With authentication.waitingOn agent you pass the challenge yourself with dsagent.page.* and then choose detect-again; with waitingOn person the page needs manual help: DSphere has shown them its sign-in sheet, so tell your user once, wait, read the page again (dsagent.page.observe) and choose detect-again once authentication is gone; do not use dsagent.page.ask for a wall; the wizard stays open, do not end the task. Use the available pick or recording action when grounded in the task; wait only when the step needs the person. A click-* pick may instead be made by you with dsagent.wizard.pick while pagePick is present; authorized recording steps may be performed with atomic page tools."
           },
           {
             "type": "null",
@@ -1098,7 +1098,7 @@
       "authentication": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Present only while the page the current step detects on is a sign-in or verification wall: nothing was detected on it (any list there would be the panel of the wall itself), awaitingPerson is pass-page-check and the pending choice offers only detect-again. With waitingOn agent, pass the challenge yourself with dsagent.page.* (see waitingOn), then choose detect-again. With waitingOn person, hand the wall to the person instead of ending the task: DSphere shows them its sign-in sheet (and a desktop notification while the SidePanel is closed), so tell your user once, wait, read the page again with dsagent.page.observe and choose detect-again once authentication is gone; do not use dsagent.page.ask for a wall. Never sign in or enter credentials yourself.",
+        "description": "Present only while the page the current step detects on is a sign-in or verification wall: nothing was detected on it (any list there would be the panel of the wall itself), awaitingPerson is pass-page-check and the pending choice offers only detect-again. With waitingOn agent, pass the challenge yourself with dsagent.page.* (see waitingOn), then choose detect-again. With waitingOn person, hand the wall to the person instead of ending the task: DSphere shows them its sign-in sheet (and a desktop notification while the SidePanel is closed), so tell your user once, wait, read the page again with dsagent.page.observe and choose detect-again once authentication is gone; do not use dsagent.page.ask for a wall. Credential privacy and action authorization still apply.",
         "properties": {
           "status": {
             "type": "string",
@@ -1124,7 +1124,7 @@
               "person",
               "agent"
             ],
-            "description": "person: the wall is the person's; the wizard waits for them, never for you. agent: a human-verification challenge (CAPTCHA, slider, bot check) you pass yourself on pagePick.pageContextId or the wizard's page with dsagent.page.* (visual.observe shows the puzzle; observe / find list its controls; click, drag with delta, type), within the attempt budget its dsagent.page.* results report (attemptsLeft); once authentication is absent on a page read, choose detect-again. When the budget is spent, or you call dsagent.page.notify on that page because you cannot pass it, DSphere hands the wall to the person and waitingOn becomes person."
+            "description": "agent: handle the sign-in or verification wall using authorized dsagent.page.* interactions, yielding to manual input. Manual assistance is optional; notify and elapsed time never revoke access. person: this caller has no page interaction for the wall. After a fresh page read confirms no-wall, choose detect-again with the existing wizard and collection limits. Use the existing account sign-in owner for credentials."
           },
           "sinceMs": {
             "type": "integer",
@@ -1492,7 +1492,7 @@
       },
       "personTookOver": {
         "type": "boolean",
-        "description": "True when the person pressed Take Over in the SidePanel; stop guiding (answers are refused with POLICY_DENIED)."
+        "description": "True when the person pressed Take Over or ended this recording in the SidePanel; stop guiding (answers are refused with POLICY_DENIED)."
       }
     },
     "required": [

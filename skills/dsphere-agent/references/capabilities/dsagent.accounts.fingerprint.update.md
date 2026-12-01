@@ -2,7 +2,7 @@
 
 **Update Account Fingerprint** · risk `reversible-write` · timeout 300000 ms · inline result ≤ 65536 bytes · concurrency `exclusive-target`
 
-Change any fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents the way Work does. Never pass a cookie value: set replaceCookie and the person enters it in a trusted sheet.
+Change any editable fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regenerates the user agents. Supply an authorized cookie in patch.cookie, or set replaceCookie for private input in a trusted sheet.
 
 ## Invocation
 
@@ -20,12 +20,12 @@ Call `dsagent_invoke` with this shape. Replace every placeholder with a value fr
 
 ## Inputs
 
-Change any fingerprint setting on its own and keep every other one. Changing os, os_version or a browser version regene…
+Change any editable fingerprint setting on its own and keep every other one. Changing os, os_version or a browser versi…
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `accountId` | string (1–100 chars) | yes | Opaque account reference returned by accounts.list or accounts.get. |
-| `patch` | object {language, time_zone, dnt, battery, font, bluetooth, …} |  | Fingerprint settings to change; omitted fields retain their current value. Cookie values and device credentials are nev… |
+| `patch` | object {language, time_zone, dnt, battery, font, bluetooth, …} |  | Fingerprint settings to change; omitted fields retain their current value. Cookie input is write-only; device credentia… |
 | `replaceCookie` | boolean |  | Ask the person to enter this account's fingerprint cookie in a trusted sheet. The value never passes through this tool. |
 | `clearCookie` | boolean |  | Remove the cookie saved in this account's fingerprint. |
 

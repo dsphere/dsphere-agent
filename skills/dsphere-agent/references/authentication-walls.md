@@ -4,9 +4,18 @@ Sign-in and verification walls pause the task, never end it. Check `authenticati
 
 ## `waitingOn: agent`
 
-Attempt the CAPTCHA or challenge yourself first, with `dsagent.page.visual.observe` and the observed controls (click,
-drag, input). Obey `attemptsLeft` and the time budget. If you cannot pass, `dsagent.page.notify` hands it to the
-person. Never close a challenge to bypass it.
+Handle the sign-in or CAPTCHA wall with normal authorized page interactions: inspect with `dsagent.page.visual.observe`,
+read controls with observe/find, then click, drag or type where the tool permits. Challenge frames remain visible after
+unsuccessful attempts and optional manual help. Other embedded documents and sensitive inputs keep their privacy masks.
+
+`attemptsLeft` is advisory. Zero, elapsed time, `dsagent.page.notify` or a manual-assistance prompt does not revoke access.
+The notification may return `manualAssistanceRequested:true`; it does not transfer task ownership. Manual operation remains
+available at any time. Yield to `PERSON_ACTIVE_ON_PAGE` and its retry interval while the person is entering data; read again
+after they stop. Explicit stop/cancellation and declined consent still stop the task.
+
+For sign-in credentials, use the existing account sign-in owner; ordinary wall access does not expose passwords, OTPs or
+session secrets or authorize account changes or consent. Continue the original task only after a fresh `no-wall` verdict.
+Absence of an authentication field alone is not proof the monitor checked the page.
 
 ### A slider or puzzle CAPTCHA: measure, then drag once
 
@@ -27,47 +36,37 @@ the gap (live: "操作过快", or a new puzzle).
 
 ## `waitingOn: person`, or `businessCode=AUTHENTICATION_REQUIRED`
 
-This covers LOGIN_FORM, PHONE_LOGIN, SSO, OTP and a failed challenge.
+This is a caller-specific limitation, such as an internal Chat task, a browser-native HTTP authentication dialog,
+or a server restriction. Follow the returned owner guidance. Browser-native prompts are not page controls; keep the tab
+open for manual operation. Do not create another control session to evade a stop or permission refusal.
 
-1. Stop effects there. Guest-style dismissal, scroll and Escape remain allowed.
-2. First try the saved account the user named, or one `dsagent.browser.sessions.list` found, using `dsagent.page.open`
-   with `accountId` or `dsagent.accounts.open`. The account owner fills credentials; never type credentials yourself.
-3. Read again: opening proves neither autofill nor login.
-4. If there is no account or the wall remains, tell the person once to sign in or pass the check and click Resume in the
-   side panel. Do not use `dsagent.page.ask` or `dsagent.page.notify` for a person-held wall: DSphere notifies them.
-5. Wait with `dsagent.page.wait` `until: authentication-cleared` (or observe). Resume the same step when it clears; in a
-   wizard, keep the wizard and choose detect-again.
-6. If they decline, report the task as blocked.
+## Manual assistance and Resume
+
+The person may help in the same browser page while the task remains live. Resume closes the optional assistance sheet
+and returns control to the outside agent even if the wall still stands. It does not declare the wall absent or resume a
+workflow past its authentication checkpoint. Read the page again and continue addressing the actual wall.
 
 ## A workflow run paused on a wall (`pause.kind: auth`)
 
-A run that meets a person-held wall pauses (`status: paused-auth-interrupt`, `pause.waitingOn: person`); it does not
-fail. Signing in stays the person's: never sign in, type credentials or accept terms for them.
+The run pauses at its normal authentication checkpoint. Its starting outside agent can inspect and act on the paused page
+(`pause.pageContextId`), subject to the ordinary ownership, credential and manual-input guards. Other agents do not acquire
+its page. `pause.waitingOn`, page reads and task attention share the wall-access owner.
 
-1. Tell the person once to sign in or pass the check on the paused page (`pause.pageContextId`).
-2. Keep following the run with `dsagent.execution.wait`. It resumes by itself a few seconds after the wall is gone,
-   and the person may also click Resume in the side panel.
-3. If the person says they signed in and the run is still paused, call `dsagent.execution.auth.resume` (your own run
-   only; `nextActions` names it). It resumes only when the paused page shows no wall. `TARGET_BUSY` with
-   `AUTHENTICATION_REQUIRED` means the wall still stands: ask them again. `AUTH_PAUSE_NOT_OPEN` usually means the run
-   already resumed or ended: wait on it.
-4. Nobody signing in ends the pause at `pause.deadline`.
-
-A verification challenge on your own run's page can be yours instead (`pause.waitingOn: agent`, with
-`pause.attemptsLeft`; `nextActions` starts with `dsagent.page.visual.observe`). Pass it on `pause.pageContextId` as in
-`waitingOn: agent` above; the run lends you that page meanwhile. Then wait: the run resumes by itself once the
-challenge is gone. A failed challenge goes to the person, and the pause reads `waitingOn: person` again.
+After a fresh check confirms the wall gone, the normal run watcher resumes it. `dsagent.execution.auth.resume` also verifies
+that it is gone; it never skips the checkpoint. Keep the execution and its original limits. For a wizard, choose `detect-again`
+after the wall clears. If its idle lease was released, adopt the existing wizard with `adoptActive:true`; preserve its main
+and detail record limits (for example 3 records and at most 10 child records per record), fields and options.
 
 ## A wall that is clearly wrong
 
 DSphere can read a wall where none stands, for example a public home page whose box of links leads to separate
 sign-in pages. When the page evidence shows it (`dsagent.page.markdown` or observe show the page's own content) or your
 user tells you so, report it with `dsagent.page.auth.not-a-wall` `{pageContextId}`. Never use it to get past a sign-in
-or check the task needs: signing in stays the person's.
+or check the task needs: normal authorization and credential protections still apply.
 
 - `outcome: reported`: the wall is recorded as none for that page in that tab, until the tab moves to another address.
   A task or run paused there resumes by itself, as after any wall that went away (follow a run with
-  `dsagent.execution.wait`). `cleared: false` means another kind of wall still stands there; that one is the person's.
+  `dsagent.execution.wait`). `cleared: false` means another kind of wall still stands there; handle it according to the new observation.
 - `outcome: no-wall`: no wall stood when the page was read; nothing was recorded.
 - A new page, or a different wall on the same page, is judged as before and still pauses.
 - Refusals record nothing. `TARGET_BUSY` with `AUTHENTICATION_REQUIRED`: the browser's own sign-in dialog holds the

@@ -29,6 +29,7 @@ Workflow launch request. Use an idempotency key and inspect workflow inputs befo
 | `taskDescription` | string (1–2000 chars) |  | The person’s request in detail (what to do, on which site, with which data), as you would tell them; DSphere shows it a… |
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan of several steps; auto (the default) for a request of one step. With cont… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checkli… |
+| `taskSpeed` | enum: fast, standard |  | fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked… |
 | `variables` | object |  | Optional bounded workflow variable object accepted by the workflow runtime. |
 | `fieldValues` | array of object {fieldId, value} (≤ 100) |  | Optional run-time field substitutions obtained from dsagent.workflow.inputs.get. |
 | `accountMode` | enum: default, specified |  | Use default account selection or require the opaque accountId supplied by the caller. |
@@ -60,6 +61,7 @@ Created workflow execution and dispatch status.
 | `sessionName` | string (0–40 chars) |  | The named browser session the run started in (sessionGroup new or previous). |
 | `runToken` | string (0–128 chars) |  | The run's ownership token, shown only here: keep it. On the browser connection that started the run nothing needs it; a… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |
+| `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at. |
 
 ## Contract
 

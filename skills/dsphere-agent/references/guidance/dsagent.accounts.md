@@ -52,7 +52,7 @@ Owner rules for planning with these methods, each paragraph once with the method
 
 - (dsagent.accounts.fingerprint.update) Linked settings follow Work: a new os redraws the user agents and the screen size, a new webManufacturer picks a renderer, and WebGPU follows WebGL. WebRTC replace needs a network device on the account.
 
-- (dsagent.accounts.fingerprint.update) Never ask the person to type a cookie into the conversation and never pass one: set replaceCookie and DSphere asks in its own SidePanel sheet, or set clearCookie to remove it. fingerprint.get reports only hasCookie.
+- (dsagent.accounts.fingerprint.update) For an authorized cookie value use patch.cookie (name=value pairs or a JSON name/value array; empty clears it). It is write-only and changes both kernels. Without a supplied value, replaceCookie asks in a private SidePanel sheet; clearCookie removes it. Choose only one of these inputs. fingerprint.get reports only hasCookie.
 
 - (dsagent.accounts.list, dsagent.accounts.open) Use only the account the person's words identify: its application and, when the application has several accounts, the account name. When either is unnamed or several accounts match, ask the person which one, naming the matching applications and accounts, before opening anything; never pick one yourself (first row, most recent, any) unless they explicitly let you choose any.
 

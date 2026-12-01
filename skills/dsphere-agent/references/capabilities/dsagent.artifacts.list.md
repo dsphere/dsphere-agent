@@ -2,7 +2,7 @@
 
 **List artifacts** · risk `read-sensitive` · timeout 10000 ms · inline result ≤ 262144 bytes · concurrency `shared-read`
 
-List logical execution result and generated binary artifacts; an agent-read capture lists its dataset with its provenance label.
+List logical execution result and generated binary artifacts; an agent-read or script-read capture lists its dataset with its provenance label.
 
 ## Invocation
 

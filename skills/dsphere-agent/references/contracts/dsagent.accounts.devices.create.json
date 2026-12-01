@@ -72,7 +72,7 @@
     "properties": {
       "autofill": {
         "type": "object",
-        "description": "Separate sign-in receipt: the DSphere account manager signs in on the opened page. Query accounts.operations.get with operationId while running; unknown must not be replayed. succeeded: the sign-in form was sent and the page no longer asks to sign in. skipped with already-signed-in, no-sign-in-form or site-unreachable (the tab shows the browser's error page): nothing was typed.",
+        "description": "Separate sign-in receipt: the DSphere account manager signs in on the opened page. Query accounts.operations.get with operationId while running; unknown must not be replayed. succeeded: the sign-in form was sent and the page no longer asks to sign in; with reason saved-cookie, the account's saved cookie was loaded into its own session and the page shows the account signed in, nothing typed. unknown with saved-cookie-unconfirmed: the cookie was loaded and the page asks for no sign-in but shows no account. skipped with saved-cookie-refused: the cookie was loaded, the page still asks for a sign-in and no password is saved; the saved cookie is out of date, so the person saves a current cookie or a password, or signs in. skipped with already-signed-in, no-sign-in-form or site-unreachable (the tab shows the browser's error page): nothing was typed.",
         "properties": {
           "status": {
             "type": "string",

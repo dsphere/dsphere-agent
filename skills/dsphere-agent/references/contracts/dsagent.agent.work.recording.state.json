@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Wait For Task Recording Choice",
   "description": "Wait for the person to choose whether to record this task. Read-only: it never answers the question or starts a new task. With recording, keep wizardId/token and use the ordinary wizard to finish, clean and save at task completion, without running it.",
-  "guidance": "Poll dsagent.agent.work.recording.state while pending, or answer it yourself with dsagent.agent.work.recording.choose (or up front: page.open recording, wizard.start auto.keepWorkflow or auto.once). Unanswered, the sheet counts down 10 s and the task continues without recording (not-recording, keepWorkflow false). Once recording, use wizard.state with wizardId and wizardToken, perform the task, finish-recording, read every page of wizard.recording.steps, clean the draft with wizard.recording.edit, answer workflow-details and wizard.save. Do not call wizard.run: the task has already executed. Then agent.work.finish ends the task. Collections: purpose collection; create-workflow keeps the collection wizard's workflow, else collect once (wizard.run once true). A cancelled choice never permits page actions.",
+  "guidance": "Poll dsagent.agent.work.recording.state while pending, or answer it yourself with dsagent.agent.work.recording.choose (or up front: page.open recording, wizard.start auto.keepWorkflow or auto.once). Unanswered, the sheet counts down 10 s and the task continues without recording (not-recording, keepWorkflow false). Once recording, use wizard.state with wizardId and wizardToken, perform the task, finish-recording, read every page of wizard.recording.steps, clean the draft with wizard.recording.edit, answer workflow-details and wizard.save. Do not call wizard.run: the task has already executed. Then agent.work.finish ends the task. Collections: purpose collection; create-workflow keeps the collection wizard's workflow, else collect once (wizard.run once true). A draft you cancel is discarded and the task goes on unrecorded (recordingDiscarded); no other cancelled choice permits page actions.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -44,11 +44,33 @@
           "cancelled",
           "failed"
         ],
-        "description": "Wait while pending or starting; only recording and not-recording permit task actions. Failed means recording could not be started or its start was interrupted; stop and report it."
+        "description": "Wait while pending or starting; only recording, not-recording and a discarded draft (recordingDiscarded) permit task actions. Failed means recording could not be started or was lost: with startRefused see there, otherwise stop and report it."
       },
       "recordingActive": {
         "type": "boolean",
-        "description": "False after recording stops; further task page actions are refused."
+        "description": "False after recording stops; further task page actions are refused unless recordingDiscarded."
+      },
+      "recordingDiscarded": {
+        "type": "boolean",
+        "description": "With cancelled: your dsagent.wizard.cancel discarded the draft. Continue the task without recording, and tell the person the recording was discarded and no workflow was kept."
+      },
+      "notice": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "What to tell the person about the recording."
+      },
+      "startRefused": {
+        "type": "string",
+        "enum": [
+          "own-wizard",
+          "other-agent-wizard",
+          "open-session"
+        ],
+        "description": "With failed: what held the page when the recorder was refused its start; nothing began. End it (own-wizard: conflictingWizardId) or wait until it is gone, then call dsagent.agent.work.recording again: the answer stands."
+      },
+      "conflictingWizardId": {
+        "type": "string",
+        "description": "With startRefused own-wizard: your wizard that holds the page."
       },
       "recordingSaved": {
         "type": "boolean",
@@ -63,9 +85,10 @@
         "enum": [
           "person",
           "agent",
-          "default"
+          "default",
+          "fast-mode"
         ],
-        "description": "Who settled the choice: person (the sheet), agent (you: recording.choose or an up-front answer), default (the 10 s countdown). Report it as it is: your own choice is not the person's."
+        "description": "Who settled the choice: person (the sheet), agent (you: recording.choose or an up-front answer), default (the 10 s countdown), fast-mode (a fast task is never asked and keeps no workflow). Report it as it is: your own choice is not the person's."
       },
       "endedBy": {
         "type": "string",

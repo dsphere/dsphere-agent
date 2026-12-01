@@ -1,6 +1,6 @@
 # Example 4 — a verification wall mid-task
 
-**Task:** the same search as [example 2](02-search-open-and-read.md), as recorded on 2026-10-21, when the clicked result opened behind a Cloudflare check. Route: the wall pauses the task; it never ends it and you never try to pass it yourself.
+**Task:** the same search as [example 2](02-search-open-and-read.md), as recorded on 2026-10-21, when the clicked result opened behind a Cloudflare check. Route: the wall pauses the task; it never ends it, and you may handle it with normal page interactions.
 **Recorded:** 2026-10-21 on DsWorkspace (Extension 1.1.25.5). Values already held from example 2: Targets re-encoded 2026-10-28 to the compact target contract (one role, no default fields, `page` for the page itself).
 
 ```json context
@@ -17,7 +17,7 @@
 {"ok":true,"data":{"operationId":"op_8f06e18df92e77d86a519e8ccf5a2d0e","status":"succeeded","data":{"pageContextId":"page_05954b3d-d308-4912-b5a2-3be0e5eef927","destinationPageContextId":"page_05954b3d-d308-4912-b5a2-3be0e5eef927","action":"click","success":true,"effect":{"kind":"navigated","confidence":"observed","evidence":["clickOpenedNewTab","urlChanged"]},"revision":"nrax4x","url":"https://medium.com/coding-nexus/local-ds4-agent-for-browser-automation-and-unrestricted-access-9e3e5bde7955","title":"Just a moment...","authentication":{"status":"sign-in-required","type":"BOT_PROTECTION","confidence":80,"waitingOn":"agent","attemptsLeft":12},"targets":{"mode":"full","added":[{"id":"target-4b886f0e-0f44-4701-b000-8ca4683d9dbe-1","role":"link","label":"Cloudflare, opens in a new tab","capabilities":["click","hover"]}],"changed":[],"removedTargetIds":[]}}}}
 ```
 
-Notice: the click itself succeeded; the **page** is the problem. `authentication.status=sign-in-required`, `type=BOT_PROTECTION`, `waitingOn=agent`, `attemptsLeft=12`: a verification challenge **you** hold and try to pass first, as a person would — `dsagent.page.visual.observe` to see it, `dsagent.page.observe` / `dsagent.page.find` for its controls, then click a checkbox or tile, drag a slider, or type a code, and read again after each try. Here the only targets are Cloudflare's own links: a non-interactive check with nothing to act on, so this recording went straight to waiting (step 2) without a `visual.observe`. A sign-in wall is the other case (`waitingOn=person`, LOGIN_FORM / PHONE_LOGIN / SSO): no effects and no `dsagent.page.ask`; open the page through the saved application account first when the user named one (`dsagent.page.open` with its `accountId`), otherwise DSphere shows the wall to the person and you tell the user once to sign in and click Resume in the DSphere side panel.
+Notice: the click succeeded and the page has a real wall. `waitingOn=agent`: inspect the challenge and use authorized page interactions (`attemptsLeft=12` is advisory). Here the only targets are the check's own links, so there is nothing to act on and this run went straight to waiting. Sign-in walls also permit ordinary interactions; credentials remain with the account sign-in owner. Optional manual help never transfers task ownership.
 
 ## 2. Wait read-only for the wall to clear
 
@@ -29,7 +29,7 @@ Notice: the click itself succeeded; the **page** is the problem. `authentication
 {"ok":true,"data":{"operationId":"op_6a23c7132b4c0171a1a0b6d3dfff2611","status":"succeeded","data":{"pageContextId":"page_05954b3d-d308-4912-b5a2-3be0e5eef927","until":"authentication-cleared","outcome":"met","waitedMs":217,"revision":"cp5vxh","url":"https://medium.com/coding-nexus/local-ds4-agent-for-browser-automation-and-unrestricted-access-9e3e5bde7955"}}}
 ```
 
-Notice: here the check passed on its own in 217 ms. Had it stayed, the next tries would spend `attemptsLeft` (12 effect calls, 5 minutes); when they are spent, or you cannot pass it, call `dsagent.page.notify` on this page and the challenge becomes the person's (`waitingOn=person`). From then on, as for a sign-in wall, it takes as long as the person takes: `outcome: timed-out` is an honest answer, so call `dsagent.page.wait` again (or `dsagent.page.observe` every 20–30 s), tell the user once, and report the task as blocked only if they will not do it. Never retry the original click to "get past" a wall, and never close a challenge to skip it.
+Notice: this check cleared automatically. If it remains, inspect and address it on the same page; attemptsLeft is advisory. Optional page.notify assistance does not revoke access. Yield to manual input and honor explicit stop. Do not repeat the original effect or falsely dismiss a real challenge.
 
 ## 3. Continue at the same step: read the page
 

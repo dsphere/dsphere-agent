@@ -27,6 +27,7 @@ Which wizard to start and on which page.
 | `taskDescription` | string (1–2000 chars) |  | The person’s reques… |
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
+| `taskSpeed` | enum: fast, standard |  | fast: this one resu… |
 | `collectHint` | string (1–300 chars) |  | kind=scrape only: W… |
 | `maxRecords` | integer (0…100000) |  | kind=scrape only: t… |
 | `auto` | object {maxRecords, detailPages, detailReveal, workflowName, workflowDescription, keepWorkflow, …} |  | Auto mode for a lis… |
@@ -66,6 +67,7 @@ The started wizard and its first state (with auto, the state where auto ended).
 | `wizardToken` | string (0–128 chars) |  | Ownership token, re… |
 | `auto` | object {outcome, stoppedAt, executionId, reason, answered, preview, …} |  | Present when the ca… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this c… |
+| `task` | object {speed, speedSetBy, warnings} |  | Present on the call… |
 
 ## Result constraints
 

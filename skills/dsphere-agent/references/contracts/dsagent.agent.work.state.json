@@ -7,7 +7,7 @@
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
-    "description": "No input.",
+    "description": "No input: anything you send is ignored.",
     "properties": {},
     "required": []
   },
@@ -87,6 +87,23 @@
                 "state"
               ]
             }
+          },
+          "speed": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ],
+            "description": "The speed it runs at: fast (no keep-a-workflow question, no workflow kept) or standard. Fixed by the call that started it."
+          },
+          "speedSetBy": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "person-default",
+              "default"
+            ],
+            "description": "Who chose the speed: agent (your taskSpeed), person-default (the person's default for agents) or default."
           }
         },
         "required": [

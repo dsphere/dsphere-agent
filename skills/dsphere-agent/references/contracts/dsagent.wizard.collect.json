@@ -124,6 +124,14 @@
           "description": "One step in your skill's own words, a few words long."
         },
         "description": "With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checklist and you report each with dsagent.agent.work.step. Presentation only: DSphere never runs a step itself."
+      },
+      "taskSpeed": {
+        "type": "string",
+        "enum": [
+          "fast",
+          "standard"
+        ],
+        "description": "fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked whether to keep a workflow. standard may keep one. Omitted: the person's default for agents. Pass it on the call that starts the task; a task keeps its speed. The reply's task says which speed applies."
       }
     }
   },
@@ -456,6 +464,63 @@
             "type": "string",
             "maxLength": 256,
             "description": "What to do if the person only adjusted that task: the page belongs to this new task now."
+          }
+        }
+      },
+      "task": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "speed",
+          "speedSetBy"
+        ],
+        "description": "Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at.",
+        "properties": {
+          "speed": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "standard"
+            ],
+            "description": "fast: no keep-a-workflow question and no workflow kept. standard: the task may keep a workflow."
+          },
+          "speedSetBy": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "person-default",
+              "default"
+            ],
+            "description": "agent (your taskSpeed), person-default (the person's default for agents) or default (standard)."
+          },
+          "warnings": {
+            "type": "array",
+            "maxItems": 2,
+            "description": "Why the taskSpeed you passed does not apply.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "hint"
+              ],
+              "description": "One typed warning.",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "FAST_MODE_DISABLED",
+                    "TASK_SPEED_FIXED"
+                  ],
+                  "description": "FAST_MODE_DISABLED: the person turned fast mode off, so the task runs standard. TASK_SPEED_FIXED: the task already began with another speed, which stands."
+                },
+                "hint": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "description": "What to do next."
+                }
+              }
+            }
           }
         }
       }
