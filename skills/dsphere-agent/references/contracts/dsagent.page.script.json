@@ -1088,7 +1088,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "The compact view of the page when the script ended; plan the next call from it."
+        "description": "The compact view of the page when the script ended; plan the next call from it. In a fast-mode task only where the page stands (revision, address, title, counts): read targets with dsagent.page.observe."
       },
       "taskNotice": {
         "type": "object",

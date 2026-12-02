@@ -207,7 +207,8 @@
                     "wizard-start",
                     "page-markdown",
                     "page-find",
-                    "agent-read"
+                    "agent-read",
+                    "script-read"
                   ],
                   "description": "The method that read the data."
                 },

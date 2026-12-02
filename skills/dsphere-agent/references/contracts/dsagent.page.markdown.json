@@ -459,7 +459,7 @@
               "agent",
               "person"
             ],
-            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog or an internal Chat task). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
+            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog, an internal Chat task, or the person turned Settings → Verification Challenges off, settings section agent-challenge-walls, which only the person changes). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
           },
           "attemptsLeft": {
             "type": "integer",

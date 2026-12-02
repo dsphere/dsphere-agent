@@ -91,7 +91,7 @@
             "value": {
               "type": "string",
               "maxLength": 8192,
-              "description": "Replacement text value for the selected editable field."
+              "description": "Replacement text value for the selected editable field; for the start address a full http or https address of at most 2048 characters."
             }
           },
           "required": [
@@ -135,6 +135,35 @@
         "default": true,
         "description": "Whether an unresolved block failure pauses for the calling agent to repair. True by default; false ends the run on that failure. Built-in recovery runs first by default; builtInRecovery false skips it."
       },
+      "agentSteps": {
+        "type": "array",
+        "maxItems": 10,
+        "description": "Steps of your own inside this run, for a request that needs something the recorded steps do not do (another field, another click, a check before the form is sent). Name the boundaries of recorded steps where they belong: the run pauses at each one (pause.kind agent-step; act on pause.pageContextId with dsagent.page.*), and goes on with the recorded steps when you answer dsagent.execution.handoff.resume with continue. Take nodeId from dsagent.workflow.definition.get. Not the trigger, a loop or a step inside a loop. This run only: the saved workflow is not changed. Needs agentRepairHandoff (the default).",
+        "items": {
+          "type": "object",
+          "description": "One boundary of a recorded step where the run pauses for your own steps.",
+          "additionalProperties": false,
+          "required": [
+            "nodeId",
+            "at"
+          ],
+          "properties": {
+            "nodeId": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "The recorded step: its nodeId in dsagent.workflow.definition.get."
+            },
+            "at": {
+              "type": "string",
+              "enum": [
+                "before",
+                "after"
+              ],
+              "description": "before: the run pauses before this step runs. after: it pauses once this step completed; on the last step, that is the end of the run, before its pages close."
+            }
+          }
+        }
+      },
       "builtInRecovery": {
         "type": "boolean",
         "default": true,
@@ -176,12 +205,12 @@
       "status": {
         "type": "string",
         "maxLength": 100,
-        "description": "Initial execution status reported by the runtime."
+        "description": "Initial execution status reported by the runtime; paused while the run waits for the person (dispatch waiting_for_person)."
       },
       "dispatch": {
         "type": "string",
         "maxLength": 100,
-        "description": "Dispatch result such as started, already_running, or backend_pending."
+        "description": "Dispatch result such as started, already_running, or backend_pending. waiting_for_person: the run is created and opened nothing yet; the person must allow its start address in DSphere. Tell them, then follow it with dsagent.execution.wait; do not stop it or start it again."
       },
       "sessionName": {
         "type": "string",

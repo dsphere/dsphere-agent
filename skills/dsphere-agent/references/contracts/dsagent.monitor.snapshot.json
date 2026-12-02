@@ -246,7 +246,7 @@
                   "detail": {
                     "type": "string",
                     "maxLength": 80,
-                    "description": "A typed, value-free detail: the wall type, the run endpoint, the failure code."
+                    "description": "A typed, value-free detail: the wall type, the run endpoint (agent-step for a run paused at a step boundary its own agent named, upload-file for a run whose Upload File step asks for its missing file; nothing failed in either), the failure code."
                   }
                 },
                 "required": [
@@ -333,7 +333,7 @@
             "status": {
               "type": "string",
               "maxLength": 40,
-              "description": "Its owner's status: a Chat or agent task phase (planning, acting, paused-auth, awaiting-user, failed…), a run status (running, paused-auth-interrupt, paused-agent-repair, failed…), or running / ended for an agent connection."
+              "description": "Its owner's status: a Chat or agent task phase (planning, acting, paused-auth, awaiting-user, failed…), a run status (running, paused-auth-interrupt, paused-agent-repair, paused-agent-step, paused-confirmation, failed…), or running / ended for an agent connection."
             },
             "terminal": {
               "type": "boolean",
@@ -429,7 +429,7 @@
                   "detail": {
                     "type": "string",
                     "maxLength": 80,
-                    "description": "A typed, value-free detail: the wall type, the run endpoint, the failure code."
+                    "description": "A typed, value-free detail: the wall type, the run endpoint (agent-step for a run paused at a step boundary its own agent named, upload-file for a run whose Upload File step asks for its missing file; nothing failed in either), the failure code."
                   }
                 },
                 "required": [

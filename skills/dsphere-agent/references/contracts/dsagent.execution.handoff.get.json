@@ -4,7 +4,7 @@
   "version": 1,
   "title": "Get a run's repair handoff",
   "description": "Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop…",
-  "guidance": "Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop item, the in-run recovery's decline, the answers accepted and the deadline. With candidates (default true) it also lists the page targets that read like the recorded element, best first, from the page observation owner (opaque targetId and revision as dsagent.page.find issues them): evidence for your own choice, never the Extension's; a retry retarget is still verified against the recorded identity (for a control renamed on purpose, say identityChangeIntended in dsagent.execution.handoff.resume). With vision true (only when you read images) it adds one redacted screenshot of the run page's viewport. Only the agent that started the run may read or answer it (after a restart of your Connector, pass runToken once and the run follows your new connection); the person may answer the same handoff in the SidePanel, and the first answer wins. While the run waits, its pages (pause.pageContextId) are yours to observe and act on with dsagent.page.* (dismiss an overlay, scroll, bring the target into view; never pass a sign-in or verification wall: that is the person's). Then answer with dsagent.execution.handoff.resume or end it with dsagent.execution.handoff.abort. At most 5 handoffs per run and one per block and loop item; an unanswered handoff ends the run failed after 10 minutes. Read-only.",
+  "guidance": "Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop item, the in-run recovery's decline, the answers accepted and the deadline. With candidates (default true) it also lists the page targets that read like the recorded element, best first, from the page observation owner (opaque targetId and revision as dsagent.page.find issues them): evidence for your own choice, never the Extension's; a retry retarget is still verified against the recorded identity (for a control renamed on purpose, say identityChangeIntended in dsagent.execution.handoff.resume). With vision true (only when you read images) it adds one redacted screenshot of the run page's viewport. Only the agent that started the run may read or answer it (after a restart of your Connector, pass runToken once and the run follows your new connection); the person may answer the same handoff in the SidePanel, and the first answer wins. While the run waits, its pages (pause.pageContextId) are yours to observe and act on with dsagent.page.* (dismiss an overlay, scroll, bring the target into view; never pass a sign-in or verification wall: that is the person's). Then answer with dsagent.execution.handoff.resume or end it with dsagent.execution.handoff.abort. At most 5 handoffs per run and one per block and loop item; an unanswered handoff ends the run failed after 10 minutes. A pause you asked for with agentSteps of dsagent.execution.run (pause.kind agent-step, handoff.stepPoint before or after) is read the same way: nothing failed, recordedTarget is the element of the recorded step the run paused at, the run page is yours for your own steps, and the only answer is continue. Read-only.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -111,9 +111,19 @@
               "recovery-reopen-unavailable",
               "recovery-attempts-exhausted",
               "recovery-snapshot-missing",
-              "unclassified"
+              "unclassified",
+              "confirmation-declined",
+              "confirmation-expired"
             ],
-            "description": "The typed execution endpoint the block failed on."
+            "description": "The typed execution endpoint the block failed on. With stepPoint (no block failed): the endpoint the run ends on if you never continue it."
+          },
+          "stepPoint": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after"
+            ],
+            "description": "Present for a pause you asked for with agentSteps of dsagent.execution.run (pause.kind agent-step): no block failed. before: the run paused before the block nodeId runs; after: once it completed. Do your own steps on the run page, then resume with continue."
           },
           "endpointDetails": {
             "type": "object",
@@ -142,8 +152,8 @@
           "attempt": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 5,
-            "description": "The run's how-many-th handoff."
+            "maximum": 10,
+            "description": "The run's how-many-th handoff; with stepPoint, its how-many-th pause for your own steps."
           },
           "deadline": {
             "type": "string",
@@ -213,6 +223,14 @@
           "retargetable": {
             "type": "boolean",
             "description": "Whether retry may rebind the block to another element (retarget)."
+          },
+          "fileRequest": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "unreadable"
+            ],
+            "description": "Present when an Upload File step asks for its file before it acts on the page (pause.kind upload-file): missing, it has no file; unreadable, the local file it was given cannot be read (moved, renamed, or not a full path). Nothing failed and nothing is to be repaired. Stage the file the task names with dsagent_upload_file, then resume with answer retry and file.uploadId; the step uploads it and keeps it for the rest of the run. Abort stops the run."
           }
         },
         "required": [

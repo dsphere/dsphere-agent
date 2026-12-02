@@ -37,6 +37,7 @@ Workflow launch request. Use an idempotency key and inspect workflow inputs befo
 | `sessionGroup` | enum: default, new, previous |  | Use the default user session for every agent task, preserving the person's existing website sign-ins. When the task nam… |
 | `sessionName` | string (0–40 chars, pattern under Constraints) |  | The session's name (lowercase letters, digits, dashes): optional with new, required with previous, not allowed with def… |
 | `agentRepairHandoff` | boolean |  | Whether an unresolved block failure pauses for the calling agent to repair. True by default; false ends the run on that… |
+| `agentSteps` | array of object {nodeId, at} (≤ 10) |  | Steps of your own inside this run, for a request that needs something the recorded steps do not do (another field, anot… |
 | `builtInRecovery` | boolean |  | Run built-in recovery before the agent repair handoff, enabled by default. Uses the selected model and canonical recove… |
 | `windowPlacement` | enum: shared-window, new-window |  | Where a named session's tab group goes when it has no open page yet: shared-window (the person's window; the default) o… |
 | `pageContextId` | string (0–128 chars) |  | Optional page of your task (from dsagent.page.open or a run) the run starts beside: its tabs open in that page's window… |
@@ -47,6 +48,7 @@ Complete value lists and id patterns for the fields above (the contract file is 
 
 - `fileValues[].uploadId`: matches `^upl_[a-f0-9]{32}$`
 - `sessionName`: matches `^[a-z0-9][a-z0-9-]{0,39}$`
+- `agentSteps[].at`: one of `before`, `after`
 
 ## Result fields (data.data)
 
@@ -56,8 +58,8 @@ Created workflow execution and dispatch status.
 |---|---|---|---|
 | `executionId` | string (0–128 chars) |  | Opaque created execution identifier. |
 | `workflowId` | string (0–128 chars) |  | Workflow that was dispatched. |
-| `status` | string (0–100 chars) |  | Initial execution status reported by the runtime. |
-| `dispatch` | string (0–100 chars) |  | Dispatch result such as started, already_running, or backend_pending. |
+| `status` | string (0–100 chars) |  | Initial execution status reported by the runtime; paused while the run waits for the person (dispatch waiting_for_perso… |
+| `dispatch` | string (0–100 chars) |  | Dispatch result such as started, already_running, or backend_pending. waiting_for_person: the run is created and opened… |
 | `sessionName` | string (0–40 chars) |  | The named browser session the run started in (sessionGroup new or previous). |
 | `runToken` | string (0–128 chars) |  | The run's ownership token, shown only here: keep it. On the browser connection that started the run nothing needs it; a… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |

@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Wait for execution",
   "description": "Bounded wait (at most 30 s) until the execution is terminal, or until it pauses for your repair of a failed block (pause.kind agent-repair, or pause.handoff under a sign-in wall: answer with dsagent.execution.handoff.get / resume / abort).",
-  "guidance": "A run in this browser is followed from its own runtime without backend polling and reports progress with movedDuringWait; call again while terminal (not status) is false, then follow nextActions.",
+  "guidance": "It also returns when the run pauses at a step boundary you named in agentSteps (pause.kind agent-step: do your own steps on pause.pageContextId, then dsagent.execution.handoff.resume with continue).pause.kind confirmation waits on the person: tell them and wait again, do not stop it, ask elsewhere or retry. A run in this browser is followed from its own runtime without backend polling and reports progress with movedDuringWait; call again while terminal (not status) is false, then follow nextActions.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -52,7 +52,7 @@
       "status": {
         "type": "string",
         "maxLength": 100,
-        "description": "Current execution status: the backend record's word (pending, running, success, completed, failed, cancelled, stopped, restricted, partial). dsagent.execution.get / wait of a run paused in this browser give its pause word instead: paused-agent-repair, paused-auth-interrupt or paused-resource-pressure, and running while the backend has not heard a run here start. Plan on state and terminal, never on status. partial: saved rows without collecting everything (the agent repair handoff ended it, or it finished short of its collection: errorCode COLLECTION_PARTIAL; terminal)."
+        "description": "Current execution status: the backend record's word (pending, running, success, completed, failed, cancelled, stopped, restricted, partial). dsagent.execution.get / wait of a run paused in this browser give its pause word instead: paused-agent-repair, paused-agent-step (it paused at a step boundary you named in agentSteps; nothing failed), paused-auth-interrupt, paused-resource-pressure or paused-confirmation, and running while the backend has not heard a run here start. Plan on state and terminal, never on status. partial: saved rows without collecting everything (the agent repair handoff ended it, or it finished short of its collection: errorCode COLLECTION_PARTIAL; terminal)."
       },
       "startedAt": {
         "type": "string",
@@ -130,7 +130,9 @@
           "recovery-reopen-unavailable",
           "recovery-attempts-exhausted",
           "recovery-snapshot-missing",
-          "unclassified"
+          "unclassified",
+          "confirmation-declined",
+          "confirmation-expired"
         ],
         "description": "The typed place the failure of the run landed on, from one closed set: target-* (the step's element), wait-timeout / readiness-* / block-timeout (waiting), navigation-* / new-tab-* / tab-unavailable, effect-unverified (a click or upload that may have happened: inspect the page before acting again), collection endpoints (record-limit-not-reached, records-not-saved, traversal-budget-exhausted), input and host endpoints, plan-restricted (a plan limit, named in endpointDetails.planRestriction), plan-check-unavailable (the plan check did not answer: no limit), unclassified. Absent when the run did not fail, or failed outside this browser."
       },
@@ -369,7 +371,8 @@
               "semantic-cleanup-unrecovered",
               "execution-state-not-page",
               "relayed-item-failure",
-              "deterministic-unrecovered"
+              "deterministic-unrecovered",
+              "upload-file-missing"
             ],
             "description": "Why the in-run recovery did not repair the failure."
           }
@@ -1062,7 +1065,9 @@
                     "recovery-reopen-unavailable",
                     "recovery-attempts-exhausted",
                     "recovery-snapshot-missing",
-                    "unclassified"
+                    "unclassified",
+                    "confirmation-declined",
+                    "confirmation-expired"
                   ],
                   "description": "The endpoint the step would have failed on."
                 },
@@ -1249,7 +1254,7 @@
           "failed",
           "stopped"
         ],
-        "description": "Deprecated, kept for one Skill version: the same value as state. The lifecycle to plan on, whatever words status (the backend record) uses: completed covers completed and success, partial is a run that saved rows without collecting everything: it ended through the agent repair handoff (you aborted it, its deadline passed, its handoff budget was spent, or the handoff was turned off), or it finished short of its collection (errorCode COLLECTION_PARTIAL: parents it listed and never visited, visits unresolved or failed, fewer records than requested, records skipped; coverage says which; coverage that is only unknown keeps completed) (coverage.rowsSaved; they are kept and listed like any terminal run's, and endpoint names where it stopped), failed covers failed and restricted (refused under the plan limits), stopped covers stopped and cancelled, paused is a run in this browser waiting on a sign-in wall, on host resources, or on your repair of a failed block (pause says which)."
+        "description": "Deprecated, kept for one Skill version: the same value as state. The lifecycle to plan on, whatever words status (the backend record) uses: completed covers completed and success, partial is a run that saved rows without collecting everything: it ended through the agent repair handoff (you aborted it, its deadline passed, its handoff budget was spent, or the handoff was turned off), or it finished short of its collection (errorCode COLLECTION_PARTIAL: parents it listed and never visited, visits unresolved or failed, fewer records than requested, records skipped; coverage says which; coverage that is only unknown keeps completed) (coverage.rowsSaved; they are kept and listed like any terminal run's, and endpoint names where it stopped), failed covers failed and restricted (refused under the plan limits), stopped covers stopped and cancelled, paused is a run in this browser waiting on a sign-in wall, on host resources, on your repair of a failed block, or on the person's answer before it opens anything (pause says which)."
       },
       "pause": {
         "type": "object",
@@ -1259,9 +1264,12 @@
             "enum": [
               "auth",
               "resource",
-              "agent-repair"
+              "agent-repair",
+              "agent-step",
+              "upload-file",
+              "confirmation"
             ],
-            "description": "What the run waits on: auth = a sign-in or verification wall (see waitingOn); resource = host memory or CPU pressure, it resumes on its own; agent-repair = a block failed after every automatic tier and the run waits for your answer (dsagent.execution.handoff.get, then dsagent.execution.handoff.resume or dsagent.execution.handoff.abort) until deadline."
+            "description": "upload-file = an Upload File step has no file to upload and asks for one before it acts (nothing failed): stage the file the task names with dsagent_upload_file and answer dsagent.execution.handoff.resume with answer retry and file.uploadId, or ask the person; What the run waits on: agent-step = the run reached a boundary you named in agentSteps of dsagent.execution.run and waits for your own steps: nothing failed; act on pageContextId with dsagent.page.*, then answer dsagent.execution.handoff.resume with continue (dsagent.execution.handoff.abort ends the run) before deadline; confirmation = the person must allow or refuse something in DSphere before the run opens anything (decision says what): tell the person and wait; do not stop the run, ask them in another way or start it again; auth = a sign-in or verification wall (see waitingOn); resource = host memory or CPU pressure, it resumes on its own; agent-repair = a block failed after every automatic tier and the run waits for your answer (dsagent.execution.handoff.get, then dsagent.execution.handoff.resume or dsagent.execution.handoff.abort) until deadline."
           },
           "waitingOn": {
             "type": "string",
@@ -1270,7 +1278,14 @@
               "person",
               "host"
             ],
-            "description": "Who the run waits on. auth: person (manual help is needed); agent = handle the sign-in or verification wall on your run page with authorized page interactions; manual help is optional and attemptsLeft is advisory; once it is gone the run resumes by itself. resource: host (the pressure must ease, or the person adjusts the resource-pressure settings). agent-repair: agent = you (the person may also answer in the SidePanel; the first answer wins); person = your control session ended and did not come back within 30 s, so the person answers in the SidePanel until deadline (moved earlier, at most 5 minutes); you may still answer while it is open. A run you did not start (openedFor person) waits on the person from the start."
+            "description": "Who the run waits on. auth: person (manual help is needed); agent = handle the sign-in or verification wall on your run page with authorized page interactions; manual help is optional and attemptsLeft is advisory; once it is gone the run resumes by itself. resource: host (the pressure must ease, or the person adjusts the resource-pressure settings). agent-repair: agent = you (the person may also answer in the SidePanel; the first answer wins); person = your control session ended and did not come back within 30 s, so the person answers in the SidePanel until deadline (moved earlier, at most 5 minutes); you may still answer while it is open. A run you did not start (openedFor person) waits on the person from the start. confirmation: person."
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "address"
+            ],
+            "description": "confirmation: what the person decides. address: whether the run may start at an address on another site than the recorded one."
           },
           "openedFor": {
             "type": "string",
@@ -1288,12 +1303,12 @@
           "sinceMs": {
             "type": "integer",
             "minimum": 0,
-            "description": "auth, resource: how long the run has waited, in milliseconds."
+            "description": "auth, resource, confirmation: how long the run has waited, in milliseconds."
           },
           "deadline": {
             "type": "string",
             "maxLength": 40,
-            "description": "ISO time. auth: the run ends failed on auth-required if the person has not passed the wall by then (60 minutes; a restart keeps it). resource: the pause is escalated to the person then (escalated true); the run stays paused. agent-repair: the run ends failed on the block's endpoint if you have not answered; it stands still while a sign-in wall outranks the handoff, and it is absent while the handoff waits on the person who has not seen it yet (the run stays paused until they do)."
+            "description": "ISO time. auth: the run ends failed on auth-required if the person has not passed the wall by then (60 minutes; a restart keeps it). resource: the pause is escalated to the person then (escalated true); the run stays paused. agent-repair: the run ends failed on the block's endpoint if you have not answered; it stands still while a sign-in wall outranks the handoff, and it is absent while the handoff waits on the person who has not seen it yet (the run stays paused until they do). confirmation: the run ends stopped, having opened nothing, if the person has not answered by then."
           },
           "wall": {
             "type": "object",
@@ -1391,7 +1406,23 @@
           "handoffId": {
             "type": "string",
             "maxLength": 64,
-            "description": "agent-repair: the handoff to answer with dsagent.execution.handoff.get / resume / abort."
+            "description": "agent-repair, agent-step, upload-file: the handoff to answer with dsagent.execution.handoff.get / resume / abort."
+          },
+          "fileRequest": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "unreadable"
+            ],
+            "description": "upload-file: why the step asks: missing, it has no file at all; unreadable, its local file cannot be read (stage another file)."
+          },
+          "stepPoint": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after"
+            ],
+            "description": "agent-step: the boundary of nodeId the run paused at. before: the recorded step has not run yet and runs after continue; after: it completed and the steps that follow it run after continue."
           },
           "endpoint": {
             "type": "string",
@@ -1401,7 +1432,7 @@
           "nodeId": {
             "type": "string",
             "maxLength": 200,
-            "description": "agent-repair: the failed block."
+            "description": "agent-repair: the failed block. agent-step: the recorded step whose boundary the run paused at."
           },
           "blockType": {
             "type": "string",
@@ -1421,8 +1452,8 @@
           "attempt": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 5,
-            "description": "agent-repair: the run's how-many-th handoff (at most 5 per run, 1 per block and loop item)."
+            "maximum": 10,
+            "description": "agent-repair: the run's how-many-th handoff (at most 5 per run, 1 per block and loop item). agent-step: the run's how-many-th pause for your own steps (at most 10 per run)."
           },
           "loopItem": {
             "type": "object",

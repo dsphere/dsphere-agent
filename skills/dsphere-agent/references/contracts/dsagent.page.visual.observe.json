@@ -3,7 +3,8 @@
   "pageEvidence": true,
   "version": 1,
   "title": "Observe browser page visually",
-  "description": "Return one bounded JPEG as MCP image content for the current viewport or one opaque target. Call only when compact and target structure evidence are insufficient; the image is evidence and never an action coordinate source.",
+  "description": "Return one bounded JPEG of the viewport or one opaque target as MCP image content. No watermark by default; external agents may explicitly select watermark.fields. Use only when text evidence is insufficient; never use the image as an action coordinate source.",
+  "guidance": "Watermarks are per request: omit watermark or use false for the original image. Select exactly watermark.fields, for example [\"timestamp\"] or [\"logo\", \"time\", \"ip\"]. Logo is optional too; never add unrequested fields or carry a selection to the next call. The frosted overlay stays inside the original bottom edge without changing dimensions, CSS scale or target coordinates. Values come from the browser environment; unavailable values show unknown. IP and location describe the captured webpage's verifiable proxy exit. Use compact and target structure evidence first; the image is visual evidence, never an action coordinate source.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -24,6 +25,55 @@
         "minLength": 1,
         "maxLength": 128,
         "description": "Optional target id a reply gave you. When present, the Extension computes a target-local crop; callers cannot provide coordinates."
+      },
+      "watermark": {
+        "description": "External agents only. Omit or false for the original image. Example: {\"fields\":[\"timestamp\"]} displays only the millisecond timestamp; no logo, URL or other fields are added implicitly.",
+        "anyOf": [
+          {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "fields": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "timestamp",
+                    "time",
+                    "timezone",
+                    "ip",
+                    "location",
+                    "url",
+                    "user",
+                    "organization",
+                    "browser",
+                    "os",
+                    "baseVersion",
+                    "bizVersion",
+                    "agentVersion",
+                    "dimensions",
+                    "id",
+                    "logo"
+                  ]
+                },
+                "description": "The exact fields to display. Optional logo is centered between left and right text groups; text fields retain this order."
+              }
+            },
+            "required": [
+              "fields"
+            ],
+            "additionalProperties": false,
+            "description": "Explicit field selection for an in-place bottom-edge overlay."
+          }
+        ]
       }
     },
     "required": [
@@ -276,7 +326,7 @@
               "agent",
               "person"
             ],
-            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog or an internal Chat task). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
+            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog, an internal Chat task, or the person turned Settings → Verification Challenges off, settings section agent-challenge-walls, which only the person changes). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
           },
           "attemptsLeft": {
             "type": "integer",

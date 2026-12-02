@@ -46,7 +46,7 @@ How the script ended, its value, logs, step receipts and the ended page.
 | `logs` | array of string (≤ 100) |  | log() lines in order (at most 100 lines and 8192 bytes; a last line says when more were cut). |
 | `steps` | array of object {index, call, action, targetId, outcome, code, …} (≤ 200) |  | One receipt per page call, in order. |
 | `error` | object {code, businessCode, reason, name, message, line, …} |  | Present unless status is completed. |
-| `final` | object {revision, url, title, change, semanticText, semanticTextKind, …} |  | The compact view of the page when the script ended; plan the next call from it. |
+| `final` | object {revision, url, title, change, semanticText, semanticTextKind, …} |  | The compact view of the page when the script ended; plan the next call from it. In a fast-mode task only where the page… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |
 | `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at. |
 

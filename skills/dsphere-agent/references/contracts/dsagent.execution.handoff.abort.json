@@ -2,7 +2,8 @@
   "method": "dsagent.execution.handoff.abort",
   "version": 1,
   "title": "Abort a run's repair handoff",
-  "description": "End a run paused for your repair without resuming it: the run ends failed on the failed block's typed endpoint, keeping the rows it saved and reporting its coverage (dsagent.execution.get / wait). Use it when the block cannot be repaired on the page. Requires an idempotency key.",
+  "description": "End a run paused for your repair without resuming it: the run ends failed on the failed block's typed endpoint, keeping the rows it saved and reporting its coverage (dsagent.execution.get / wait). Use it when the block cannot be repaired on the page.",
+  "guidance": "At a pause you asked for with agentSteps nothing failed, so it stops the run instead (status stopped, stopSource agent): use it when your own steps cannot be done, so the recorded steps do not go on without them. Requires an idempotency key.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -33,7 +34,7 @@
       "executionId": {
         "type": "string",
         "maxLength": 128,
-        "description": "The run, now ending failed; read its outcome with dsagent.execution.wait."
+        "description": "The run, now ending failed (stopped, at a pause you asked for with agentSteps); read its outcome with dsagent.execution.wait."
       },
       "handoffId": {
         "type": "string",

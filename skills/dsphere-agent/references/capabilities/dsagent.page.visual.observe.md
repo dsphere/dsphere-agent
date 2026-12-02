@@ -2,7 +2,7 @@
 
 **Observe browser page visually** · risk `read-sensitive` · timeout 20000 ms · inline result ≤ 16384 bytes · concurrency `shared-read`
 
-Return one bounded JPEG as MCP image content for the current viewport or one opaque target. Call only when compact and target structure evidence are insufficient; the image is evidence and never an action coordinate source.
+Return one bounded JPEG of the viewport or one opaque target as MCP image content. No watermark by default; external agents may explicitly select watermark.fields. Use only when text evidence is insufficient; never use the image as an action coordinate source.
 
 ## Invocation
 
@@ -26,6 +26,13 @@ Revision-bound request for one owner-controlled viewport or target image.
 | `pageContextId` | string (2–128 chars) | yes | Page context from dsagent.page.open, dsagent.pages.list or a receipt's destinationPageContextId. |
 | `expectedRevision` | string (1–128 chars) |  | Optional revision the image is bound to; omitted, your newest read (listing targetId, if given), else the current page. |
 | `targetId` | string (1–128 chars) |  | Optional target id a reply gave you. When present, the Extension computes a target-local crop; callers cannot provide c… |
+| `watermark` | one of 2: enum: false / object {fields} |  | External agents only. Omit or false for the original image. Example: {"fields":["timestamp"]} displays only the millise… |
+
+## Input constraints
+
+Complete value lists and id patterns for the fields above (the contract file is authoritative).
+
+- `watermark.fields[]`: one of `timestamp`, `time`, `timezone`, `ip`, `location`, `url`, `user`, `organization`, `browser`, `os`, `baseVersion`, `bizVersion`, `agentVersion`, `dimensions`, `id`, `logo`
 
 ## Result fields (data.data)
 
@@ -39,6 +46,10 @@ Structured receipt paired with exactly one MCP ImageContent block.
 | `targetId` | string (0–128 chars) |  | Opaque target ID for a target-scoped image. |
 | `visual` | object {mediaType, sourceVerified, geometryVerified, width, height, sizeBytes, …} |  | Bounded quality receipt for the separately returned MCP image content. |
 | `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft} |  | The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not chec… |
+
+## Guidance
+
+Planning rules for this method: [`guidance/dsagent.page.md`](../guidance/dsagent.page.md).
 
 ## Contract
 

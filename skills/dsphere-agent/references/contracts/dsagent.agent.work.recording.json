@@ -46,7 +46,7 @@
           "cancelled",
           "failed"
         ],
-        "description": "Wait while pending or starting; only recording, not-recording and a discarded draft (recordingDiscarded) permit task actions. Failed means recording could not be started or was lost: with startRefused see there, otherwise stop and report it."
+        "description": "Wait while pending or starting; only recording, not-recording and a discarded draft (recordingDiscarded) permit task actions. Failed means recording could not be started or was lost: with startRefused see there, otherwise finish the task failed with reason wizard-failed and report it."
       },
       "recordingActive": {
         "type": "boolean",

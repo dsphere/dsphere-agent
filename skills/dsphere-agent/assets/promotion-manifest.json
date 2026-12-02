@@ -7,40 +7,40 @@
   },
   "files": {
     "SKILL.md": {
-      "canonical": "8a48ab528608942b8114c433b7718c5bbe5e614b94d8851168a432b55a885c69",
-      "shipped": "8a48ab528608942b8114c433b7718c5bbe5e614b94d8851168a432b55a885c69"
+      "canonical": "4bba043ec59746a7ed03256e5a0daecc074cac94fc5f6f277c60952590adfa19",
+      "shipped": "4bba043ec59746a7ed03256e5a0daecc074cac94fc5f6f277c60952590adfa19"
     },
     "agents/openai.yaml": {
       "canonical": "f6fff9c7b537d15e1ee2a39ce3f50e8a4925539f814637bf26d82b532c189cbf",
       "shipped": "f6fff9c7b537d15e1ee2a39ce3f50e8a4925539f814637bf26d82b532c189cbf"
     },
     "assets/capability-build.json": {
-      "canonical": "c9aa57f0817f9414e1f6e331cc3806cd5efab744aa82d61dc5521d7ae76afd89",
-      "shipped": "c9aa57f0817f9414e1f6e331cc3806cd5efab744aa82d61dc5521d7ae76afd89"
+      "canonical": "f8a79b1aa77dc5502d081b0779dbdf789f76a8066474ae784b0758f32a96f231",
+      "shipped": "f8a79b1aa77dc5502d081b0779dbdf789f76a8066474ae784b0758f32a96f231"
     },
     "assets/native/macos-arm64/dsphere-native-agent": {
-      "canonical": "f3e7b5023f2d6c1a2c3601c5c4fd5c79cc9a99f6b103632346ea4bdfa030171a",
-      "shipped": "f3e7b5023f2d6c1a2c3601c5c4fd5c79cc9a99f6b103632346ea4bdfa030171a"
+      "canonical": "86cd1dce5ea8f6d55d474846123ac15ddd9dfa0e5afb1a4664288a38612e0d17",
+      "shipped": "86cd1dce5ea8f6d55d474846123ac15ddd9dfa0e5afb1a4664288a38612e0d17"
     },
     "assets/native/macos-x64/dsphere-native-agent": {
-      "canonical": "1b9528636b533bf102b848a2a30bcd8d021fa9804b8ccb633200d71794652b41",
-      "shipped": "1b9528636b533bf102b848a2a30bcd8d021fa9804b8ccb633200d71794652b41"
+      "canonical": "4135a78fda1919acafc75e49276198d085c23bb58a3475fe87d542269cc8c8c0",
+      "shipped": "4135a78fda1919acafc75e49276198d085c23bb58a3475fe87d542269cc8c8c0"
     },
     "assets/native/manifest.json": {
-      "canonical": "f29e2c8cf0b0448aa50d745b511632b167af13543b962e6b474de4b3449325fe",
-      "shipped": "f29e2c8cf0b0448aa50d745b511632b167af13543b962e6b474de4b3449325fe"
+      "canonical": "7b4015ed7936976c64753047e607aca9d3424b3367459800b380feccbc473151",
+      "shipped": "7b4015ed7936976c64753047e607aca9d3424b3367459800b380feccbc473151"
     },
     "assets/native/windows-arm64/dsphere-native-agent.exe": {
-      "canonical": "b574b76f6d1afc1a6f7b2191946a44687173cc65689875a25358cdc136bb3037",
-      "shipped": "b574b76f6d1afc1a6f7b2191946a44687173cc65689875a25358cdc136bb3037"
+      "canonical": "2540dfa3aec3c581f8db6c9406b4a57f739a3f910432ea5fc040de0d9d9921e0",
+      "shipped": "2540dfa3aec3c581f8db6c9406b4a57f739a3f910432ea5fc040de0d9d9921e0"
     },
     "assets/native/windows-x64/dsphere-native-agent.exe": {
-      "canonical": "04c4c7cbd7dae2372f0bd7c628b5ba69c6bf1f56390b2b918498bb5afc046463",
-      "shipped": "04c4c7cbd7dae2372f0bd7c628b5ba69c6bf1f56390b2b918498bb5afc046463"
+      "canonical": "3179e1c990e4731321820085bb91c404b2f3292883f08bbffd10dac3fb3396b3",
+      "shipped": "3179e1c990e4731321820085bb91c404b2f3292883f08bbffd10dac3fb3396b3"
     },
     "assets/native/windows-x86/dsphere-native-agent.exe": {
-      "canonical": "8f0fd5a0b8a973fb86a5328c0c5e9796b0163bfd0da6949a10aaeb4131c5fd3d",
-      "shipped": "8f0fd5a0b8a973fb86a5328c0c5e9796b0163bfd0da6949a10aaeb4131c5fd3d"
+      "canonical": "dbbad3f8fc938f505d98560e5e36526a5feff6980ffcba85263b95e12d62e86d",
+      "shipped": "dbbad3f8fc938f505d98560e5e36526a5feff6980ffcba85263b95e12d62e86d"
     },
     "references/account-management.md": {
       "canonical": "f6afa074fc3c7d2d02e2fd98a0cc762ae50d315897e96557dfc008e3fff7895b",
@@ -199,8 +199,8 @@
       "shipped": "3212d3295b90b86ba5fcde4a1d3da053fe8e6c33492b466ef001db79fed75aeb"
     },
     "references/capabilities/dsagent.agent.work.finish.md": {
-      "canonical": "574a824f4a2f073519a7de59bc5530c9e1f9cd6abbcf3cc763085da707db8d67",
-      "shipped": "574a824f4a2f073519a7de59bc5530c9e1f9cd6abbcf3cc763085da707db8d67"
+      "canonical": "15c62c627248bad0678bde09c562305cfce23ebc4129095f6b28c3972865e227",
+      "shipped": "15c62c627248bad0678bde09c562305cfce23ebc4129095f6b28c3972865e227"
     },
     "references/capabilities/dsagent.agent.work.list.md": {
       "canonical": "653b30ad4c5dac3d892cf24c2601cc630989a0cfc25d245c7f6f437bb3595e88",
@@ -339,32 +339,32 @@
       "shipped": "8bf790cc80fc5cca5e8af1313b3b58c68babfaf93de4685e86c799dc96a439f7"
     },
     "references/capabilities/dsagent.execution.get.md": {
-      "canonical": "f90c6e415601607b6063a73d954fff27d37fc98b642dc714076ef89c1a3a7801",
-      "shipped": "f90c6e415601607b6063a73d954fff27d37fc98b642dc714076ef89c1a3a7801"
+      "canonical": "8a41963d3d1a6775b4a79ed1fa6d26849ab3bd2a62ef214f78ad2dad152a0a04",
+      "shipped": "8a41963d3d1a6775b4a79ed1fa6d26849ab3bd2a62ef214f78ad2dad152a0a04"
     },
     "references/capabilities/dsagent.execution.handoff.abort.md": {
-      "canonical": "74ca025d1adef3b7393d20a32bac89335629f31aa5b3dcc76ccb60f8422b818a",
-      "shipped": "74ca025d1adef3b7393d20a32bac89335629f31aa5b3dcc76ccb60f8422b818a"
+      "canonical": "70156a63f56ae8a6bd074a2f127cf5db93d1453bf34c88f6b0806472a4cf6c21",
+      "shipped": "70156a63f56ae8a6bd074a2f127cf5db93d1453bf34c88f6b0806472a4cf6c21"
     },
     "references/capabilities/dsagent.execution.handoff.get.md": {
-      "canonical": "3e98c35db1bb4244f95221c5bcf7c1d9702f7faaf63dc3cf22110c0f5eb4c297",
-      "shipped": "3e98c35db1bb4244f95221c5bcf7c1d9702f7faaf63dc3cf22110c0f5eb4c297"
+      "canonical": "54628277fd0bc3b6899726afa2d66c8bd5e518ec704bd659206eb7c97bcbe032",
+      "shipped": "54628277fd0bc3b6899726afa2d66c8bd5e518ec704bd659206eb7c97bcbe032"
     },
     "references/capabilities/dsagent.execution.handoff.resume.md": {
-      "canonical": "2f2d901ff9a87db815f5c04e9e9313327eba775087df4ee5dd6ff9f4f5c34e10",
-      "shipped": "2f2d901ff9a87db815f5c04e9e9313327eba775087df4ee5dd6ff9f4f5c34e10"
+      "canonical": "3a1695ccaa45027832490186684bccdbbc9ad03dfb8a12ae2a5e8ea7e2fa397d",
+      "shipped": "3a1695ccaa45027832490186684bccdbbc9ad03dfb8a12ae2a5e8ea7e2fa397d"
     },
     "references/capabilities/dsagent.execution.run.md": {
-      "canonical": "92a246c8cd0d272b0e5b766c8073a912123724523618331e03928a0c3cae4ebd",
-      "shipped": "92a246c8cd0d272b0e5b766c8073a912123724523618331e03928a0c3cae4ebd"
+      "canonical": "d710c9f2805576cb70f0fb2f1769a733e4b3dc95649d75a1cff603358ef06df9",
+      "shipped": "d710c9f2805576cb70f0fb2f1769a733e4b3dc95649d75a1cff603358ef06df9"
     },
     "references/capabilities/dsagent.execution.stop.md": {
       "canonical": "609d20660f5c6ae449d1dfea88cc550c7f3c223562bb3042253fe6325cd9ffb3",
       "shipped": "609d20660f5c6ae449d1dfea88cc550c7f3c223562bb3042253fe6325cd9ffb3"
     },
     "references/capabilities/dsagent.execution.wait.md": {
-      "canonical": "af23aff49b38edaf83b81bcd48aec9a9ac7d8f4bb01d0cb06e5b7b28fb5a85c6",
-      "shipped": "af23aff49b38edaf83b81bcd48aec9a9ac7d8f4bb01d0cb06e5b7b28fb5a85c6"
+      "canonical": "6201edbd0c06137616878e7cf96ec046998ce52be3a8ead0b097affa2771b6e2",
+      "shipped": "6201edbd0c06137616878e7cf96ec046998ce52be3a8ead0b097affa2771b6e2"
     },
     "references/capabilities/dsagent.executions.list.md": {
       "canonical": "fbf830645d13b1ab693c3e5518b9fbbbbca32d89b2865f78fe68a4ad6e1d8d3e",
@@ -491,8 +491,8 @@
       "shipped": "eba5e419012990ac1cb6818e2460f89226f0d3deeeff3f16dbb06c6b167521cc"
     },
     "references/capabilities/dsagent.page.script.md": {
-      "canonical": "e8d48849def6a15f0d7d4f0c7fc05c3ccd05dc167301f6b0f83689a0d501dc9b",
-      "shipped": "e8d48849def6a15f0d7d4f0c7fc05c3ccd05dc167301f6b0f83689a0d501dc9b"
+      "canonical": "23d7db8f9c26994f8ad04d809240efd952215c1838e962362aea0394d9954755",
+      "shipped": "23d7db8f9c26994f8ad04d809240efd952215c1838e962362aea0394d9954755"
     },
     "references/capabilities/dsagent.page.target.inspect.md": {
       "canonical": "630fb7a313edf79c2f0f521e614deae287396d48638f2a2901e09a59ad43be2b",
@@ -503,8 +503,8 @@
       "shipped": "d17131f68ca4af1f782fcc786b72fda7a29d1a1068ae092faf3eaf6cc19896b9"
     },
     "references/capabilities/dsagent.page.visual.observe.md": {
-      "canonical": "136f8eb1fd03ba33edc10c138b87d99c00c8a1d0ecfc0200f5fb4f003190f3cc",
-      "shipped": "136f8eb1fd03ba33edc10c138b87d99c00c8a1d0ecfc0200f5fb4f003190f3cc"
+      "canonical": "b0bb51fe8d38ea0fbb4df6fb8ccc161593ba484c27f95fea86d888c8d6f6d38e",
+      "shipped": "b0bb51fe8d38ea0fbb4df6fb8ccc161593ba484c27f95fea86d888c8d6f6d38e"
     },
     "references/capabilities/dsagent.page.wait.md": {
       "canonical": "e789bdef70739d640439cdc33cc4884224e8674dcf69a7390f935143023bc3db",
@@ -519,12 +519,12 @@
       "shipped": "38cfbbf9f74abc1e9d5e9c23ffa1fe544d39c1f830c2f48e7991412581097e02"
     },
     "references/capabilities/dsagent.settings.get.md": {
-      "canonical": "fda61bc9c0118b21e4d50c699d5b62e8f45fb353a766a2a93f6db8b785b1a958",
-      "shipped": "fda61bc9c0118b21e4d50c699d5b62e8f45fb353a766a2a93f6db8b785b1a958"
+      "canonical": "a455d9d5055ea5a13ed1d7acaab192d987bc9b3fb4ae76e7750a07829807865d",
+      "shipped": "a455d9d5055ea5a13ed1d7acaab192d987bc9b3fb4ae76e7750a07829807865d"
     },
     "references/capabilities/dsagent.settings.update.md": {
-      "canonical": "16567f201d51b01bf5913305af2b78aa472939e041695a0e0b49579fb65fcd04",
-      "shipped": "16567f201d51b01bf5913305af2b78aa472939e041695a0e0b49579fb65fcd04"
+      "canonical": "cffed9230a791b3f30faf5a338cd07ca1b34b876ba22c6bc375ddc7e5612240b",
+      "shipped": "cffed9230a791b3f30faf5a338cd07ca1b34b876ba22c6bc375ddc7e5612240b"
     },
     "references/capabilities/dsagent.sign-in.check.md": {
       "canonical": "e8766cedd89e4a5f3bd57f10ec0f75fa311f8c573bcc42d147ad12c0dad385df",
@@ -539,8 +539,8 @@
       "shipped": "520358fea5c573fae4d15a78f57c32ac5c383f04965776204aa9a877e6124889"
     },
     "references/capabilities/dsagent.site.knowledge.record.md": {
-      "canonical": "53617d730ade9eb52e8dd6a75ec671cf8aee93f9e588ca96d7c4433098e075e3",
-      "shipped": "53617d730ade9eb52e8dd6a75ec671cf8aee93f9e588ca96d7c4433098e075e3"
+      "canonical": "0a95cb4e3529476152e1ad455fcb5e0fb9c9c8488de72a1bd256f1561688a325",
+      "shipped": "0a95cb4e3529476152e1ad455fcb5e0fb9c9c8488de72a1bd256f1561688a325"
     },
     "references/capabilities/dsagent.website.explore.capture.md": {
       "canonical": "2bc030c2f7977afc50b774620fff9fa4064a0d0eb9cfff9b5a34c004fd2e5ead",
@@ -551,28 +551,28 @@
       "shipped": "3d6e78809751333e2493a5693c813a2efef36112136e6242ad6a97d976927cbe"
     },
     "references/capabilities/dsagent.wizard.back.md": {
-      "canonical": "463af89ebe6e85cae4f15939b09f4d8a932b7cf4d689c19f72d95008c6f22b5f",
-      "shipped": "463af89ebe6e85cae4f15939b09f4d8a932b7cf4d689c19f72d95008c6f22b5f"
+      "canonical": "bac573f51013cc4f2c8325076b4c52be93e7cb6e5884b5e3a30bbacf78b0c217",
+      "shipped": "bac573f51013cc4f2c8325076b4c52be93e7cb6e5884b5e3a30bbacf78b0c217"
     },
     "references/capabilities/dsagent.wizard.cancel.md": {
-      "canonical": "77bc841687bd95f22ba62f43cd9d0633af0392d97d089334f668fd2635bc85dd",
-      "shipped": "77bc841687bd95f22ba62f43cd9d0633af0392d97d089334f668fd2635bc85dd"
+      "canonical": "bc33cf6b850ed3435d78c8725a17263626e6dc2723c43e624474d0dba3c21c90",
+      "shipped": "bc33cf6b850ed3435d78c8725a17263626e6dc2723c43e624474d0dba3c21c90"
     },
     "references/capabilities/dsagent.wizard.choose.md": {
-      "canonical": "35e0f31fd1c71d8d4c2017b319cdefa1cdd34b22b61a17d43fd856bd31dd06c0",
-      "shipped": "35e0f31fd1c71d8d4c2017b319cdefa1cdd34b22b61a17d43fd856bd31dd06c0"
+      "canonical": "f33c4e63200c82672ddef6b35bda6af38211553cf1afdf5ab67918c37c6d72ff",
+      "shipped": "f33c4e63200c82672ddef6b35bda6af38211553cf1afdf5ab67918c37c6d72ff"
     },
     "references/capabilities/dsagent.wizard.collect.md": {
       "canonical": "bf0bdd1c7ea3e3d425b01faf3f0b7399e18626a8c4dd6d19c39d8360a825a809",
       "shipped": "bf0bdd1c7ea3e3d425b01faf3f0b7399e18626a8c4dd6d19c39d8360a825a809"
     },
     "references/capabilities/dsagent.wizard.highlight.md": {
-      "canonical": "cf82fbd35793aeb03b4ecd69b05bb2dc7b522c8f7aed9c895efa83ca6a5d40c0",
-      "shipped": "cf82fbd35793aeb03b4ecd69b05bb2dc7b522c8f7aed9c895efa83ca6a5d40c0"
+      "canonical": "89d697046df47ac4b124b9232f68db18964deb8ad908db04e1f96e6b0b482e2c",
+      "shipped": "89d697046df47ac4b124b9232f68db18964deb8ad908db04e1f96e6b0b482e2c"
     },
     "references/capabilities/dsagent.wizard.pick.md": {
-      "canonical": "c1bd72fadb1331212d3b1cc47899b5f5e5872fd695524d34adbf9c00cf0ec364",
-      "shipped": "c1bd72fadb1331212d3b1cc47899b5f5e5872fd695524d34adbf9c00cf0ec364"
+      "canonical": "d4e69d6d8c569f5204d66601dfaa656e3a4eb9615823255b5777e808d8d560a5",
+      "shipped": "d4e69d6d8c569f5204d66601dfaa656e3a4eb9615823255b5777e808d8d560a5"
     },
     "references/capabilities/dsagent.wizard.recording.edit.md": {
       "canonical": "c9a265e737cfb02e77f187b55cdd1b451b24bb4ec037980a89cd9b92fa96e251",
@@ -583,28 +583,28 @@
       "shipped": "455ed2fb03a91ce215916ae008584b0c0f6531085528e4f6b8200f17769b8eba"
     },
     "references/capabilities/dsagent.wizard.run.md": {
-      "canonical": "0e69fae8867e9e2d6729dd341901b893a8ae72d5d9eda47f718da38d315eb9d9",
-      "shipped": "0e69fae8867e9e2d6729dd341901b893a8ae72d5d9eda47f718da38d315eb9d9"
+      "canonical": "e6974f9e9e746f6ca0969e5eb1b622170c4eee36e5b67eaab195c11638e915fa",
+      "shipped": "e6974f9e9e746f6ca0969e5eb1b622170c4eee36e5b67eaab195c11638e915fa"
     },
     "references/capabilities/dsagent.wizard.save.md": {
-      "canonical": "7cca1ce121da51a57c35d3b0d1936adb39ba53de990b9942c51aab8a124ad2f4",
-      "shipped": "7cca1ce121da51a57c35d3b0d1936adb39ba53de990b9942c51aab8a124ad2f4"
+      "canonical": "3e413e3ebcaeac60130aeaafb2828a030b118c68a850f5a22a9ff97726f922b0",
+      "shipped": "3e413e3ebcaeac60130aeaafb2828a030b118c68a850f5a22a9ff97726f922b0"
     },
     "references/capabilities/dsagent.wizard.start.md": {
-      "canonical": "3d2594df99d6fbf18e84bfba68277e445fb79bc3415f1f7e81410b4d969b25ba",
-      "shipped": "3d2594df99d6fbf18e84bfba68277e445fb79bc3415f1f7e81410b4d969b25ba"
+      "canonical": "8e3f0ae6b68eed42e875b79c0cb8b6a21ba5b5fb5e643a8620bdc59609b58759",
+      "shipped": "8e3f0ae6b68eed42e875b79c0cb8b6a21ba5b5fb5e643a8620bdc59609b58759"
     },
     "references/capabilities/dsagent.wizard.state.md": {
-      "canonical": "2e99ac6d5ead728e2bb5f5dc29f2d2ea7080ce3505d2bab9ca6aaa21a4585d63",
-      "shipped": "2e99ac6d5ead728e2bb5f5dc29f2d2ea7080ce3505d2bab9ca6aaa21a4585d63"
+      "canonical": "06721060fb94a11a7aaaa42ba57b68d57312491cce4fa39b3aae1ad30bc31124",
+      "shipped": "06721060fb94a11a7aaaa42ba57b68d57312491cce4fa39b3aae1ad30bc31124"
     },
     "references/capabilities/dsagent.workflow.definition.get.md": {
       "canonical": "72380747c8ee96d9206953e05375c63b85947513bc90b57bb21314e3eb7f8143",
       "shipped": "72380747c8ee96d9206953e05375c63b85947513bc90b57bb21314e3eb7f8143"
     },
     "references/capabilities/dsagent.workflow.inputs.get.md": {
-      "canonical": "fbda64cf1950dde8a21b89230c611b51aff5815ffb1fa7f062eed68a844efd90",
-      "shipped": "fbda64cf1950dde8a21b89230c611b51aff5815ffb1fa7f062eed68a844efd90"
+      "canonical": "857749f6fe47da1e411c7ab5ab3676315ace912ebbc8137e500048491b59d479",
+      "shipped": "857749f6fe47da1e411c7ab5ab3676315ace912ebbc8137e500048491b59d479"
     },
     "references/capabilities/dsagent.workflow.repairs.answer.md": {
       "canonical": "194ae4ce8ed4c17c2e3ccbdc6383f8e6c241f0ce481ec3f3241252a034c14499",
@@ -627,8 +627,8 @@
       "shipped": "8536a8d2c8a52a4d4acd8a4a62c4dd317a4a19ed680d3d23499cc1bfdd8c628a"
     },
     "references/capability-index.md": {
-      "canonical": "be699e150d740750ac3838419b99e346ccfce656685ea11e3535ed3711312c08",
-      "shipped": "be699e150d740750ac3838419b99e346ccfce656685ea11e3535ed3711312c08"
+      "canonical": "2204a303603677678fb538f14e9e3053d4ab8f55784f8a552a55b7d64fe5a52b",
+      "shipped": "2204a303603677678fb538f14e9e3053d4ab8f55784f8a552a55b7d64fe5a52b"
     },
     "references/client-setup.en.md": {
       "canonical": "5a035d0e4ca5f140a356c575ffc38451e9738a906fe7469824632621bb833671",
@@ -771,24 +771,24 @@
       "shipped": "94f3b6cb5b30e8f02f52b8ff634d099745108931d8aa8bbb12867032d7b9e333"
     },
     "references/contracts/dsagent.agent.work.finish.json": {
-      "canonical": "2c57fd63a2b2a1a7964e9ced6d943c040ea5d5e00664786519ef5fc63e2bb16f",
-      "shipped": "2c57fd63a2b2a1a7964e9ced6d943c040ea5d5e00664786519ef5fc63e2bb16f"
+      "canonical": "161e59d973d15ca904d7f5f6c0c8751272ba5d901f032007eec3a90a4f022adc",
+      "shipped": "161e59d973d15ca904d7f5f6c0c8751272ba5d901f032007eec3a90a4f022adc"
     },
     "references/contracts/dsagent.agent.work.list.json": {
-      "canonical": "312e711b33b813b1c4a2901054c04f5f4f1a4ce86fd5351e377cd8b2e84a7e54",
-      "shipped": "312e711b33b813b1c4a2901054c04f5f4f1a4ce86fd5351e377cd8b2e84a7e54"
+      "canonical": "4fe2773d6dd6ac0f3e8994d399a307827ce77a2eebde4d956659dd03dd3fc140",
+      "shipped": "4fe2773d6dd6ac0f3e8994d399a307827ce77a2eebde4d956659dd03dd3fc140"
     },
     "references/contracts/dsagent.agent.work.recording.choose.json": {
-      "canonical": "22cbc16de1cd1e93a2159ab3038dd4f4239aef8fdc12b8e84caf602f3cbab288",
-      "shipped": "22cbc16de1cd1e93a2159ab3038dd4f4239aef8fdc12b8e84caf602f3cbab288"
+      "canonical": "36ac99586143dd2634cf036450bda0181aa816ec233cf799c74d2bd2520d00f5",
+      "shipped": "36ac99586143dd2634cf036450bda0181aa816ec233cf799c74d2bd2520d00f5"
     },
     "references/contracts/dsagent.agent.work.recording.json": {
-      "canonical": "e6925f4648af654ea734bf26917efcb616d25417f2367d7d737084676d57ee6c",
-      "shipped": "e6925f4648af654ea734bf26917efcb616d25417f2367d7d737084676d57ee6c"
+      "canonical": "8c16c02c963a7ea37e45fca213d605ed7894c9429543d3e5df23db4d2e85609e",
+      "shipped": "8c16c02c963a7ea37e45fca213d605ed7894c9429543d3e5df23db4d2e85609e"
     },
     "references/contracts/dsagent.agent.work.recording.state.json": {
-      "canonical": "bbb187e2cdf1a4dfaf2e35b92985f4133ddfc9b7bcd63278abafd8c27f61a0d1",
-      "shipped": "bbb187e2cdf1a4dfaf2e35b92985f4133ddfc9b7bcd63278abafd8c27f61a0d1"
+      "canonical": "f4e4021c8e8b2af6dd0874a7805c57c858164e4d9e24e00bb4dc7e58e2a4b64d",
+      "shipped": "f4e4021c8e8b2af6dd0874a7805c57c858164e4d9e24e00bb4dc7e58e2a4b64d"
     },
     "references/contracts/dsagent.agent.work.state.json": {
       "canonical": "ddcde0aadc8890225428a30a1af3d1a89915673c749c94805b99f5422342a604",
@@ -911,40 +911,40 @@
       "shipped": "4706341d20612b32390d8389adc903dac72244b90d8cbdb9fc36184ce05ccd1b"
     },
     "references/contracts/dsagent.execution.get.json": {
-      "canonical": "d6f0aba970422ee3e79bf7306c426decc744cc8e71a79f92d7053b4ad57d1151",
-      "shipped": "d6f0aba970422ee3e79bf7306c426decc744cc8e71a79f92d7053b4ad57d1151"
+      "canonical": "2a3db9daa43e07d5be6079fb361c0e05c791b85d732ee4dac36139d1fbfb535e",
+      "shipped": "2a3db9daa43e07d5be6079fb361c0e05c791b85d732ee4dac36139d1fbfb535e"
     },
     "references/contracts/dsagent.execution.handoff.abort.json": {
-      "canonical": "ff82b26f442d61b4aae9b52aa5a7882f9d97e4d5ce59d45c77df36f454b8fe18",
-      "shipped": "ff82b26f442d61b4aae9b52aa5a7882f9d97e4d5ce59d45c77df36f454b8fe18"
+      "canonical": "1e0b5f7c2443c0d0deadb8006808cbb9a511b29603e32f1079bdcf771d5429c3",
+      "shipped": "1e0b5f7c2443c0d0deadb8006808cbb9a511b29603e32f1079bdcf771d5429c3"
     },
     "references/contracts/dsagent.execution.handoff.get.json": {
-      "canonical": "d23b55509b2cb5a24a05d056c5c349542cefc12e0a4402e8a4e0808aba4cb5f3",
-      "shipped": "d23b55509b2cb5a24a05d056c5c349542cefc12e0a4402e8a4e0808aba4cb5f3"
+      "canonical": "532113bd879c809f3dbcb5bf227922ac79849e5004441ef3af2bd5afe451f4b4",
+      "shipped": "532113bd879c809f3dbcb5bf227922ac79849e5004441ef3af2bd5afe451f4b4"
     },
     "references/contracts/dsagent.execution.handoff.resume.json": {
-      "canonical": "771d38cfa5e72f863782fd717eac43d3c938f6a172b265c5efb805282fec1944",
-      "shipped": "771d38cfa5e72f863782fd717eac43d3c938f6a172b265c5efb805282fec1944"
+      "canonical": "49338ba6b8f07877673e5040bd376b90cfc8903af9ba97a659929ead72379262",
+      "shipped": "49338ba6b8f07877673e5040bd376b90cfc8903af9ba97a659929ead72379262"
     },
     "references/contracts/dsagent.execution.run.json": {
-      "canonical": "28beb92693b8efc3aa688f209d5b024f197211adbdd3fd57cd4fcf861b3e51c5",
-      "shipped": "28beb92693b8efc3aa688f209d5b024f197211adbdd3fd57cd4fcf861b3e51c5"
+      "canonical": "639cffc7c01aba601e1ff6f3d3c46dfbb7d3288f654f52278bb55798271f0b6d",
+      "shipped": "639cffc7c01aba601e1ff6f3d3c46dfbb7d3288f654f52278bb55798271f0b6d"
     },
     "references/contracts/dsagent.execution.stop.json": {
       "canonical": "3eacea538499c555b1c852f9e2c3ca67cbd83a63a1705d42eb77675de0a6d170",
       "shipped": "3eacea538499c555b1c852f9e2c3ca67cbd83a63a1705d42eb77675de0a6d170"
     },
     "references/contracts/dsagent.execution.wait.json": {
-      "canonical": "739c902870c323a890f704f31c10c67b0ddd2618975a62d9fb6cf8def6c3fc55",
-      "shipped": "739c902870c323a890f704f31c10c67b0ddd2618975a62d9fb6cf8def6c3fc55"
+      "canonical": "0aadeb6c8868c53f0f40a3193166e444495f464bc4d2d33035062f6cb5600d14",
+      "shipped": "0aadeb6c8868c53f0f40a3193166e444495f464bc4d2d33035062f6cb5600d14"
     },
     "references/contracts/dsagent.executions.list.json": {
-      "canonical": "2d238d381e4c580d6c1b66fbd4c05e0b4b208e5f34de6335fc58c9c0a1b5c5e6",
-      "shipped": "2d238d381e4c580d6c1b66fbd4c05e0b4b208e5f34de6335fc58c9c0a1b5c5e6"
+      "canonical": "9df005bbdfcd8b62e548d6f585ef73fd6c0dbf93169213d51876faea9d491bbf",
+      "shipped": "9df005bbdfcd8b62e548d6f585ef73fd6c0dbf93169213d51876faea9d491bbf"
     },
     "references/contracts/dsagent.executions.running.list.json": {
-      "canonical": "6dc1324966dd00df8db180c4a78693b9eb437e776180984c4c45256d86bb05a2",
-      "shipped": "6dc1324966dd00df8db180c4a78693b9eb437e776180984c4c45256d86bb05a2"
+      "canonical": "b307b96828afd71e3dd3c919aac925fb25d8cb98e12a7f344474d7992d3a2b81",
+      "shipped": "b307b96828afd71e3dd3c919aac925fb25d8cb98e12a7f344474d7992d3a2b81"
     },
     "references/contracts/dsagent.live-tasks.window.open.json": {
       "canonical": "2fe533e0f61507301f439c2d75f82141b63ce548c164b08241550cc9b32217c8",
@@ -975,24 +975,24 @@
       "shipped": "7796f51b8374e1c038524c4a2d9229fc300e64ef7f0a1a9fec3a65cad27e3986"
     },
     "references/contracts/dsagent.monitor.assist.json": {
-      "canonical": "b93c0dc80b439ddf536c790e35732eac4376650fdeee6fffe217002e93b64932",
-      "shipped": "b93c0dc80b439ddf536c790e35732eac4376650fdeee6fffe217002e93b64932"
+      "canonical": "ae2f24941c3b3348cbbbf73fd482b92aa16393f25006fbdf8c27aeb33e5c9de9",
+      "shipped": "ae2f24941c3b3348cbbbf73fd482b92aa16393f25006fbdf8c27aeb33e5c9de9"
     },
     "references/contracts/dsagent.monitor.snapshot.json": {
-      "canonical": "ccdc246f1ff356328f9976101ac270ebc4e0b6c46181fc2cdfa1ad4ae906755f",
-      "shipped": "ccdc246f1ff356328f9976101ac270ebc4e0b6c46181fc2cdfa1ad4ae906755f"
+      "canonical": "e17514a73dd6f072140e61259bf37ec81f1b737d4b5187c5ef2dc4a6b7236913",
+      "shipped": "e17514a73dd6f072140e61259bf37ec81f1b737d4b5187c5ef2dc4a6b7236913"
     },
     "references/contracts/dsagent.page.account.detect.json": {
       "canonical": "cbc384f8fe5969b6c3a8bd508f164bf40c90a1081c7f1c988357d635f1052016",
       "shipped": "cbc384f8fe5969b6c3a8bd508f164bf40c90a1081c7f1c988357d635f1052016"
     },
     "references/contracts/dsagent.page.action.json": {
-      "canonical": "0048f2e9c2a99ea31c6facaca67efef1b80cef82d99f18df3535e2500c211011",
-      "shipped": "0048f2e9c2a99ea31c6facaca67efef1b80cef82d99f18df3535e2500c211011"
+      "canonical": "a56d128d9f5216c4d00f610cdca64c8f86d71673a6495a02789f8c53300d3d59",
+      "shipped": "a56d128d9f5216c4d00f610cdca64c8f86d71673a6495a02789f8c53300d3d59"
     },
     "references/contracts/dsagent.page.actions.json": {
-      "canonical": "ec4d21349c9de6aa3350c749c449132a101ade75c28739a4d8c8e2319c3d824c",
-      "shipped": "ec4d21349c9de6aa3350c749c449132a101ade75c28739a4d8c8e2319c3d824c"
+      "canonical": "ff3ce9cda98f958272f86be4a8e69158eece4c667298c6d192d553bbe2ac738c",
+      "shipped": "ff3ce9cda98f958272f86be4a8e69158eece4c667298c6d192d553bbe2ac738c"
     },
     "references/contracts/dsagent.page.ask.json": {
       "canonical": "17f5b9b55d151bc94a35b5bf10ceebb2b6185dcb2ba784b094516c4d46023c99",
@@ -1035,48 +1035,48 @@
       "shipped": "fda92e2e16b0c066971408c37e941d686f9b1e2ee69495d614944b628022dea2"
     },
     "references/contracts/dsagent.page.find.json": {
-      "canonical": "5e24ef34dcbc7f16dea9a538f56bf372cb8014cb3ca0998e0a13fac27374e469",
-      "shipped": "5e24ef34dcbc7f16dea9a538f56bf372cb8014cb3ca0998e0a13fac27374e469"
+      "canonical": "37ce5033595bf071b31aad4debe743e8d1f0d0e69efd6b65384fccf5b266f801",
+      "shipped": "37ce5033595bf071b31aad4debe743e8d1f0d0e69efd6b65384fccf5b266f801"
     },
     "references/contracts/dsagent.page.focus.json": {
       "canonical": "1c8fdd3b30a36365221958358549e737bfeb6290fd848bbbbe1f8aeb6a2ff45c",
       "shipped": "1c8fdd3b30a36365221958358549e737bfeb6290fd848bbbbe1f8aeb6a2ff45c"
     },
     "references/contracts/dsagent.page.markdown.json": {
-      "canonical": "fda57b7c380069457a27b413f7ccbde992dcf6a3afb35e4a51cdf11fee53cefe",
-      "shipped": "fda57b7c380069457a27b413f7ccbde992dcf6a3afb35e4a51cdf11fee53cefe"
+      "canonical": "1b38c602e6ec84455b507528a05e6ea1dbb19c46ba7447b5af62d21e79644c19",
+      "shipped": "1b38c602e6ec84455b507528a05e6ea1dbb19c46ba7447b5af62d21e79644c19"
     },
     "references/contracts/dsagent.page.notify.json": {
       "canonical": "089a887d7451afe21e5c6b5f0328fb546e029c7f8b13e1f09c828b5d636a2130",
       "shipped": "089a887d7451afe21e5c6b5f0328fb546e029c7f8b13e1f09c828b5d636a2130"
     },
     "references/contracts/dsagent.page.observe.json": {
-      "canonical": "6917c37c81c78fde34316724dab5f6db991b98a9bd60dcf1a8320c23116947e5",
-      "shipped": "6917c37c81c78fde34316724dab5f6db991b98a9bd60dcf1a8320c23116947e5"
+      "canonical": "8e5f374763281d37ade95cff6ba0b206765c35377cdd01811198a57a88281b48",
+      "shipped": "8e5f374763281d37ade95cff6ba0b206765c35377cdd01811198a57a88281b48"
     },
     "references/contracts/dsagent.page.open.json": {
-      "canonical": "9f19a8701b33c9082d8e832ec6598684c19046401d378f03c4b58b966e455491",
-      "shipped": "9f19a8701b33c9082d8e832ec6598684c19046401d378f03c4b58b966e455491"
+      "canonical": "e2e074654b5b5d7949755c896ecaa2db4bce1f56745a19bba8b41ef2bb8884ca",
+      "shipped": "e2e074654b5b5d7949755c896ecaa2db4bce1f56745a19bba8b41ef2bb8884ca"
     },
     "references/contracts/dsagent.page.presentation.get.json": {
       "canonical": "19484045ee6be097d7bace6cb9ba13ff40aa649957d341d1cc596f3d0abc3a53",
       "shipped": "19484045ee6be097d7bace6cb9ba13ff40aa649957d341d1cc596f3d0abc3a53"
     },
     "references/contracts/dsagent.page.script.json": {
-      "canonical": "0378325aa78531be60609363c94e3b6ef6f58eaf90e551f6b74528153bb6ec29",
-      "shipped": "0378325aa78531be60609363c94e3b6ef6f58eaf90e551f6b74528153bb6ec29"
+      "canonical": "bff59fb5e0bdbb346f14b32654f46bc299269247ccde5f1a06c6eafb3f9fb00d",
+      "shipped": "bff59fb5e0bdbb346f14b32654f46bc299269247ccde5f1a06c6eafb3f9fb00d"
     },
     "references/contracts/dsagent.page.target.inspect.json": {
-      "canonical": "6c501801e02585d9a7ec138703ef0ee899d0df02bc8213e9dd9ffa28fa9279f9",
-      "shipped": "6c501801e02585d9a7ec138703ef0ee899d0df02bc8213e9dd9ffa28fa9279f9"
+      "canonical": "bdf8a954e7cbd8b3d3b89acd607e01e432a51e97917a0a7004cddc16befe280a",
+      "shipped": "bdf8a954e7cbd8b3d3b89acd607e01e432a51e97917a0a7004cddc16befe280a"
     },
     "references/contracts/dsagent.page.viewport.set.json": {
       "canonical": "7a54a38e83b4e0226ff26a920eddcd6274c31cdadc0d2466de53b588a2c667f3",
       "shipped": "7a54a38e83b4e0226ff26a920eddcd6274c31cdadc0d2466de53b588a2c667f3"
     },
     "references/contracts/dsagent.page.visual.observe.json": {
-      "canonical": "499b44f5e440003539014a325bf0a636bf747c7f1d58fdb57b666a17fae4e8f3",
-      "shipped": "499b44f5e440003539014a325bf0a636bf747c7f1d58fdb57b666a17fae4e8f3"
+      "canonical": "9656df53e45876be9cd7bec981155d89d91bcc4234c66992ca851ac07e290897",
+      "shipped": "9656df53e45876be9cd7bec981155d89d91bcc4234c66992ca851ac07e290897"
     },
     "references/contracts/dsagent.page.wait.json": {
       "canonical": "9963a1cf4409baad9b26e658edded1f8f175af4725488f39e1dddda43f2c9aaf",
@@ -1091,12 +1091,12 @@
       "shipped": "a51bdabbdb58a1d5ab18afbf288e58d241c057b77d92dabf8d9c6e36da6bec39"
     },
     "references/contracts/dsagent.settings.get.json": {
-      "canonical": "7338dfe78cf32894c3c1f5b726471c8da35e4355a1366c7787e8474c5124b434",
-      "shipped": "7338dfe78cf32894c3c1f5b726471c8da35e4355a1366c7787e8474c5124b434"
+      "canonical": "7a4d7461e8e3b7a0736fa912165d24f562b10faec56d354c4548182fd22de2d2",
+      "shipped": "7a4d7461e8e3b7a0736fa912165d24f562b10faec56d354c4548182fd22de2d2"
     },
     "references/contracts/dsagent.settings.update.json": {
-      "canonical": "cc22323c5bbd15fdce442f66212301df85befb3beeb78f6862f8aa6dc8020716",
-      "shipped": "cc22323c5bbd15fdce442f66212301df85befb3beeb78f6862f8aa6dc8020716"
+      "canonical": "53ba1976175ea0599ebb5bf1a77b2e4e6f080e0cec016a26136e84a5401967cb",
+      "shipped": "53ba1976175ea0599ebb5bf1a77b2e4e6f080e0cec016a26136e84a5401967cb"
     },
     "references/contracts/dsagent.sign-in.check.json": {
       "canonical": "53bc445d2763ec776a45b8159e3c95f82565de7beb0fb05b1b2b4898ef55c227",
@@ -1107,12 +1107,12 @@
       "shipped": "0fc0858f965a98dcf953614a298dff7e9a75b8f3c71c493dd9fb10e40a0b555e"
     },
     "references/contracts/dsagent.site.knowledge.get.json": {
-      "canonical": "3967d8dd85fbd9ecc62cb27931ea37118760ed98877bcb0f79c5413f9b572655",
-      "shipped": "3967d8dd85fbd9ecc62cb27931ea37118760ed98877bcb0f79c5413f9b572655"
+      "canonical": "b48a4954afa562ca31c8f2c6034b199a0df2c4185d1aa73b0a66a7f28f091593",
+      "shipped": "b48a4954afa562ca31c8f2c6034b199a0df2c4185d1aa73b0a66a7f28f091593"
     },
     "references/contracts/dsagent.site.knowledge.record.json": {
-      "canonical": "651143d99653743e8be970c294e9e0cc3e66d91e03c5796033fd6e4270b8bcd8",
-      "shipped": "651143d99653743e8be970c294e9e0cc3e66d91e03c5796033fd6e4270b8bcd8"
+      "canonical": "344d3367ec6ab1d9ef7981d6e46b8ac69801d9c0b34f6c357ce5fa121c8e3506",
+      "shipped": "344d3367ec6ab1d9ef7981d6e46b8ac69801d9c0b34f6c357ce5fa121c8e3506"
     },
     "references/contracts/dsagent.website.explore.capture.json": {
       "canonical": "1dc9cae883a9711c9d91e75ca40d92b9c6c76611d832f333377329416245b53b",
@@ -1123,28 +1123,28 @@
       "shipped": "3abf6ff8338d00ebb59d05be902cfcf21c0fd8df057861a62aad71a1f02d06ca"
     },
     "references/contracts/dsagent.wizard.back.json": {
-      "canonical": "470df6433bb5fb9197668767a6752c5d52a30c4fd1e6764452d02b0dd8e7f35b",
-      "shipped": "470df6433bb5fb9197668767a6752c5d52a30c4fd1e6764452d02b0dd8e7f35b"
+      "canonical": "ff69d0d18e077157730f39a1b0073e745f0b821b72cc6a14630b2026f3a31313",
+      "shipped": "ff69d0d18e077157730f39a1b0073e745f0b821b72cc6a14630b2026f3a31313"
     },
     "references/contracts/dsagent.wizard.cancel.json": {
-      "canonical": "14ebe2d885a24aff80d76e36558ca37d48c615ae27f4b9b7d784c5722b769655",
-      "shipped": "14ebe2d885a24aff80d76e36558ca37d48c615ae27f4b9b7d784c5722b769655"
+      "canonical": "7ce713aad3fcfc17d19864b08f8d38d5e3c955c130b2a6378c64b0c8321e2cf5",
+      "shipped": "7ce713aad3fcfc17d19864b08f8d38d5e3c955c130b2a6378c64b0c8321e2cf5"
     },
     "references/contracts/dsagent.wizard.choose.json": {
-      "canonical": "4bad6f611351b7147d0f974195d143388bb3ee85b7271ceeb9c4e105fcf1cb5e",
-      "shipped": "4bad6f611351b7147d0f974195d143388bb3ee85b7271ceeb9c4e105fcf1cb5e"
+      "canonical": "ae869d867f95701d12337da3bffca807666009bc137b40e054580690e83d72a6",
+      "shipped": "ae869d867f95701d12337da3bffca807666009bc137b40e054580690e83d72a6"
     },
     "references/contracts/dsagent.wizard.collect.json": {
       "canonical": "65a514b7093e22588cd2dc41edbf03ccf42e63b20d843585da8e94331e5004a2",
       "shipped": "65a514b7093e22588cd2dc41edbf03ccf42e63b20d843585da8e94331e5004a2"
     },
     "references/contracts/dsagent.wizard.highlight.json": {
-      "canonical": "4b4ba6c756d9eeb5f6877121920adca5c65a97c3003ce18edb53a56cb200e910",
-      "shipped": "4b4ba6c756d9eeb5f6877121920adca5c65a97c3003ce18edb53a56cb200e910"
+      "canonical": "fb9b19214b1f6049dd1edebea8cb90819644e330bfc4e47017fc12edbabaa2a6",
+      "shipped": "fb9b19214b1f6049dd1edebea8cb90819644e330bfc4e47017fc12edbabaa2a6"
     },
     "references/contracts/dsagent.wizard.pick.json": {
-      "canonical": "151c20d4c362315076b60599b990146c20a3e77ec061850f94a3bec34c9061c5",
-      "shipped": "151c20d4c362315076b60599b990146c20a3e77ec061850f94a3bec34c9061c5"
+      "canonical": "3b86c5a16dd6d25599e6242c9c7e9c292a25060aaf7e4c77ede77db24cf4feb3",
+      "shipped": "3b86c5a16dd6d25599e6242c9c7e9c292a25060aaf7e4c77ede77db24cf4feb3"
     },
     "references/contracts/dsagent.wizard.recording.edit.json": {
       "canonical": "0fed9f102f6faee1ae538649556df2d27c1efaac59294c9c996e07d99798581c",
@@ -1155,28 +1155,28 @@
       "shipped": "d151e4a3207663cf4647f1d6321e574d68d811cacf10bbf5ee7a460d0a92a1b3"
     },
     "references/contracts/dsagent.wizard.run.json": {
-      "canonical": "905b2f906a9a135cc08a3e955d0b644a0d01571661b1261ff3f4730421cfb612",
-      "shipped": "905b2f906a9a135cc08a3e955d0b644a0d01571661b1261ff3f4730421cfb612"
+      "canonical": "718cab6df98dd70d871c533222377a31f198c2fd0a28789b779508606b2e1a7c",
+      "shipped": "718cab6df98dd70d871c533222377a31f198c2fd0a28789b779508606b2e1a7c"
     },
     "references/contracts/dsagent.wizard.save.json": {
-      "canonical": "d18ed31a11f41d3b1d8ded23ab061b79cc46f527e69925f994c097928304b8bd",
-      "shipped": "d18ed31a11f41d3b1d8ded23ab061b79cc46f527e69925f994c097928304b8bd"
+      "canonical": "8d55c22a9d7bc9725d5ff49068e93b2c0bca6d87467a4bcea9591aa7404d8315",
+      "shipped": "8d55c22a9d7bc9725d5ff49068e93b2c0bca6d87467a4bcea9591aa7404d8315"
     },
     "references/contracts/dsagent.wizard.start.json": {
-      "canonical": "b800bf656e0fb534ee1f4a221c88ae4d26bebd507789aedb3887379e25f248b1",
-      "shipped": "b800bf656e0fb534ee1f4a221c88ae4d26bebd507789aedb3887379e25f248b1"
+      "canonical": "ceac711cc4aac11c3c0caae84aaf26f1d13a28fcd93b63876f3b78af3feb85e6",
+      "shipped": "ceac711cc4aac11c3c0caae84aaf26f1d13a28fcd93b63876f3b78af3feb85e6"
     },
     "references/contracts/dsagent.wizard.state.json": {
-      "canonical": "4d3035a5d54bc10d57a74b572986f866dd221810cbd0a94fe8e1a9a261e19fdf",
-      "shipped": "4d3035a5d54bc10d57a74b572986f866dd221810cbd0a94fe8e1a9a261e19fdf"
+      "canonical": "19ef3f5e89e1ad53be7c70d0c5cc3a5858c10ce2488bb24764a657f5642c6e07",
+      "shipped": "19ef3f5e89e1ad53be7c70d0c5cc3a5858c10ce2488bb24764a657f5642c6e07"
     },
     "references/contracts/dsagent.workflow.definition.get.json": {
       "canonical": "56ea2322dac3180f6ef6da730f8256b48f482895d841b0555cae45326049d106",
       "shipped": "56ea2322dac3180f6ef6da730f8256b48f482895d841b0555cae45326049d106"
     },
     "references/contracts/dsagent.workflow.inputs.get.json": {
-      "canonical": "f81608d6264f4d818d40ee9ca27ede419fa8960b3972360e72ffaf8f919cc800",
-      "shipped": "f81608d6264f4d818d40ee9ca27ede419fa8960b3972360e72ffaf8f919cc800"
+      "canonical": "72c701ca8e71b2c5823057396725813f982ebdca4367ff3879113338cb865753",
+      "shipped": "72c701ca8e71b2c5823057396725813f982ebdca4367ff3879113338cb865753"
     },
     "references/contracts/dsagent.workflow.repairs.answer.json": {
       "canonical": "c68f8d81143e5c15e375e7e246ebc01399c88b3a72610dd13f97a7fcf215a0e9",
@@ -1187,8 +1187,8 @@
       "shipped": "39f20f4ca6f4aa444a5307a6d20da4a0c66423bcc9fb3aed75c69769b2d39279"
     },
     "references/contracts/dsagent.workflow.step.update.json": {
-      "canonical": "33079b832a59430c6c9f3047086b54e0a6740a02738a411766b958d72f698c5b",
-      "shipped": "33079b832a59430c6c9f3047086b54e0a6740a02738a411766b958d72f698c5b"
+      "canonical": "cc35e88c4b1cca932831b751baa27474b4347c4b80e073717e5a9643ffc0064e",
+      "shipped": "cc35e88c4b1cca932831b751baa27474b4347c4b80e073717e5a9643ffc0064e"
     },
     "references/contracts/dsagent.workflows.list.json": {
       "canonical": "8c7d770175f76d474dbb8796cba41e3773e680362076b01fc0599be55d5e683a",
@@ -1231,8 +1231,8 @@
       "shipped": "48402e12a1e8feb82d07d7baf658dbebb01ba8c50225bdb4f67fa7cf77919d1f"
     },
     "references/guidance/dsagent.agent.md": {
-      "canonical": "d0db55023d5392e6bc62a04ff5e3b53ea6fbee70670ee4e838a47b38ea43839c",
-      "shipped": "d0db55023d5392e6bc62a04ff5e3b53ea6fbee70670ee4e838a47b38ea43839c"
+      "canonical": "debc21f8ab917d6310170a9d6b8dceeac9a9238865501ba2e6e558ee548efd6e",
+      "shipped": "debc21f8ab917d6310170a9d6b8dceeac9a9238865501ba2e6e558ee548efd6e"
     },
     "references/guidance/dsagent.artifact.md": {
       "canonical": "9eb4e9a64604383659ce4c4816d02e48229da45fb835fb1432fb3b3179fff101",
@@ -1259,8 +1259,8 @@
       "shipped": "6c489a60d70779973c33f6a571e36aa9eebe0bd0e54567f398fea3e279f22149"
     },
     "references/guidance/dsagent.execution.md": {
-      "canonical": "3613fc157c33aae7ee11748994bade8ebee1c3e76e3c92cafe9ec80a2dbb28d3",
-      "shipped": "3613fc157c33aae7ee11748994bade8ebee1c3e76e3c92cafe9ec80a2dbb28d3"
+      "canonical": "fe80174ea0829bd8788615620d22d66915f353e950364372245be1f0200f00fe",
+      "shipped": "fe80174ea0829bd8788615620d22d66915f353e950364372245be1f0200f00fe"
     },
     "references/guidance/dsagent.live-tasks.md": {
       "canonical": "4dc2f784ed01d1a66c26a734e0ef6a60a51a2b488061c9a5ed392c04f8bac332",
@@ -1279,12 +1279,12 @@
       "shipped": "245e739056ea926f2074c0de87633bdae84e94afe75551be0f9f2e8e64f45102"
     },
     "references/guidance/dsagent.page.md": {
-      "canonical": "f38663dfa1c2d65a5a17ba032d4bba8e008d36c64dbae56ee378c23edcb08fb0",
-      "shipped": "f38663dfa1c2d65a5a17ba032d4bba8e008d36c64dbae56ee378c23edcb08fb0"
+      "canonical": "897498c7adfb33bd4d8a642203141f004a6c64c1e0c75d15353cd317cb33a65f",
+      "shipped": "897498c7adfb33bd4d8a642203141f004a6c64c1e0c75d15353cd317cb33a65f"
     },
     "references/guidance/dsagent.settings.md": {
-      "canonical": "34b6828f31ea188c33468198fc3eaa834fbe95e0951f7d626280bd12fea03460",
-      "shipped": "34b6828f31ea188c33468198fc3eaa834fbe95e0951f7d626280bd12fea03460"
+      "canonical": "fe238a41aded760df4e738ff6aba2bc8a8613efe3268f88917bf6dcab0504fac",
+      "shipped": "fe238a41aded760df4e738ff6aba2bc8a8613efe3268f88917bf6dcab0504fac"
     },
     "references/guidance/dsagent.sign-in.md": {
       "canonical": "4ab2c5fccc7f376e44f945cd1b17bc6b861fb570d91220bf4f10d6ff9741f8da",
@@ -1303,8 +1303,8 @@
       "shipped": "a5cb190d88c9883e7f7081604d4671ce7862f0cdae650ccf4d375bb0114d016a"
     },
     "references/guidance/dsagent.workflow.md": {
-      "canonical": "73d1313a1e5b9d0bacfd519e1b9d0ef8d39ebee511c6ee87eefe5e734ee80c4a",
-      "shipped": "73d1313a1e5b9d0bacfd519e1b9d0ef8d39ebee511c6ee87eefe5e734ee80c4a"
+      "canonical": "ff2cf7da642042bee80e78fa6a13820f08cdf3d54f3fa0c58d1b99beab026feb",
+      "shipped": "ff2cf7da642042bee80e78fa6a13820f08cdf3d54f3fa0c58d1b99beab026feb"
     },
     "references/guide.en.md": {
       "canonical": "5045a7e16849675887b6fdd27212b218ab51dd14f616b08aa504211b8540230a",
@@ -1327,8 +1327,8 @@
       "shipped": "b8c2c57f5045834a293cfb9eba6c70d6babf20fb3d11f2dc95bd9c899e71f493"
     },
     "references/requests/fast.md": {
-      "canonical": "790f36be1a3ddb760b664a4dc8691ff9a81e707d319ce2cfe86a1e4b53399cb2",
-      "shipped": "790f36be1a3ddb760b664a4dc8691ff9a81e707d319ce2cfe86a1e4b53399cb2"
+      "canonical": "a3c0fe8043763133f69d3e4f6a0d08e44a457d240e855bdf713e53f619f2ca4e",
+      "shipped": "a3c0fe8043763133f69d3e4f6a0d08e44a457d240e855bdf713e53f619f2ca4e"
     },
     "references/requests/form.md": {
       "canonical": "faa7a546cddbc6a268f06229243759ac8b963e06b8e512961fb9db80fb5f657d",
@@ -1339,20 +1339,24 @@
       "shipped": "e98adf88a96ec56f05a14c5e8689e2d973a047d07f43f0ca0d91878c6daa117c"
     },
     "references/requests/rerun.md": {
-      "canonical": "8367c002fef0e77c7dec1e4337b896615c5b8cbe23d36d3a0183597c864019d2",
-      "shipped": "8367c002fef0e77c7dec1e4337b896615c5b8cbe23d36d3a0183597c864019d2"
+      "canonical": "05d14ce456eca08cda80e0c0ffe1b0b2ecd6568937a2dc9d431f6acf1ce25c86",
+      "shipped": "05d14ce456eca08cda80e0c0ffe1b0b2ecd6568937a2dc9d431f6acf1ce25c86"
     },
     "references/requests/script.md": {
       "canonical": "00a52fddd7245530b6fd38d811dfe9a938a8eb9a9b832ee73741740c18a27632",
       "shipped": "00a52fddd7245530b6fd38d811dfe9a938a8eb9a9b832ee73741740c18a27632"
     },
     "references/requests/skills.md": {
-      "canonical": "e723c1bf02c7bdb266a46462d50ff845b4d6e6e2495263069e018bc70055d70e",
-      "shipped": "e723c1bf02c7bdb266a46462d50ff845b4d6e6e2495263069e018bc70055d70e"
+      "canonical": "a08e3826582720be4454af4ed09ac992649f2d5ab20d71cb6ca9e64bacc6b006",
+      "shipped": "a08e3826582720be4454af4ed09ac992649f2d5ab20d71cb6ca9e64bacc6b006"
     },
     "references/requests/wizard.md": {
-      "canonical": "e59904844e5c019f9bdaa72513d9c43379d033c989e0f62b81127fe00683954d",
-      "shipped": "e59904844e5c019f9bdaa72513d9c43379d033c989e0f62b81127fe00683954d"
+      "canonical": "984f2705f410c34b3ca555d5b8dccf35220e3c20b73db4d1553d40b77c7871e7",
+      "shipped": "984f2705f410c34b3ca555d5b8dccf35220e3c20b73db4d1553d40b77c7871e7"
+    },
+    "references/screenshot-watermarks.md": {
+      "canonical": "0323f92129136febfcf2bccab58e639cf47ec93f12bbee876d5923f95f52c5f3",
+      "shipped": "0323f92129136febfcf2bccab58e639cf47ec93f12bbee876d5923f95f52c5f3"
     },
     "references/setup-macos.en.md": {
       "canonical": "7f715991ca3883bd9a4742ba095619d65af2b137708c8cfa8444ff38e41f3ec9",
@@ -1383,8 +1387,8 @@
       "shipped": "eeb286a55af0b42f55e7d40bd7949114401637adc207a4e64f404cfa5272bfba"
     },
     "references/task-recording.md": {
-      "canonical": "2441f6162cdebc126ddf2d2bb10543583fd9bc8786396a78fc031495fb8740b6",
-      "shipped": "2441f6162cdebc126ddf2d2bb10543583fd9bc8786396a78fc031495fb8740b6"
+      "canonical": "7118d9f187476053a7262ddb9031e83972f6a2a4a97c59ee5da687676d395060",
+      "shipped": "7118d9f187476053a7262ddb9031e83972f6a2a4a97c59ee5da687676d395060"
     },
     "references/website-exploration.md": {
       "canonical": "6d965460886614f22562b2439cd9212d0d9760631f53ab2feefe037cdd04a0e8",

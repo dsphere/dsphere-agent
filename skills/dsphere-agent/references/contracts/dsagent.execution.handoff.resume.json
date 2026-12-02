@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Resume a run after your repair",
   "description": "Answer a run's repair handoff and resume it. retry: run the failed block once more (after you repaired the page, for example dismissed a dialog covering the target).",
-  "guidance": "With retarget, retry rebinds the block to the element you choose by its page target (targetId and targetRevision of a dsagent.page.observe / find of pageContextId): the Extension derives the address and verifies the element against the block's recorded identity, and the run uses it for the rest of this run only (never the saved workflow); a refused retarget (RETARGET_REFUSED) leaves the handoff open. retarget.remember true confirms it may be filed in healing memory for later runs once the retried block completes; otherwise it stays a proposal. When the control was renamed on purpose (its label or identity changed, so the retarget is refused with reason identity-unverified), retarget again with identityChangeIntended true: the Extension still derives and checks the address from your target, accepts the changed identity for this run only and records it (in the run log, in identityChange of this answer and in the answer record of the handoff); it never rewrites the saved workflow. skip-item: leave the loop item (only inside a loop item): it is not collected, so the run writes no row for it and takes back any row the item already saved; coverage counts it in itemsSkipped. continue: go on to the next blocks because the block's effect did happen (you checked the page; for an unverified click or upload the Runner never repeats it by itself); the run records that it continued past an unverified block. A block that fails again after retry ends the run (one handoff per block and loop item). Requires an idempotency key.",
+  "guidance": "With retarget, retry rebinds the block to the element you choose by its page target (targetId and targetRevision of a dsagent.page.observe / find of pageContextId): the Extension derives the address and verifies the element against the block's recorded identity, and the run uses it for the rest of this run only (never the saved workflow); a refused retarget (RETARGET_REFUSED) leaves the handoff open. retarget.remember true confirms it may be filed in healing memory for later runs once the retried block completes; otherwise it stays a proposal. When the control was renamed on purpose (its label or identity changed, so the retarget is refused with reason identity-unverified), retarget again with identityChangeIntended true: the Extension still derives and checks the address from your target, accepts the changed identity for this run only and records it (in the run log, in identityChange of this answer and in the answer record of the handoff); it never rewrites the saved workflow. skip-item: leave the loop item (only inside a loop item): it is not collected, so the run writes no row for it and takes back any row the item already saved; coverage counts it in itemsSkipped. continue: go on to the next blocks because the block's effect did happen (you checked the page; for an unverified click or upload the Runner never repeats it by itself); the run records that it continued past an unverified block. A block that fails again after retry ends the run (one handoff per block and loop item). At a pause you asked for with agentSteps (pause.kind agent-step) the only answer is continue, once your own steps on the run page are done: before runs the recorded step next, after goes on to the steps that follow it. At an Upload File step that has no file (pause.kind upload-file, handoff.fileRequest) the only answer is retry with file.uploadId: the file you staged with dsagent_upload_file, never a path. Requires an idempotency key.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -66,6 +66,22 @@
           "pageContextId",
           "targetId",
           "targetRevision"
+        ]
+      },
+      "file": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "retry only, for an Upload File step that asks for its file (handoff.fileRequest): the file to upload.",
+        "properties": {
+          "uploadId": {
+            "type": "string",
+            "maxLength": 36,
+            "description": "The staged file: the uploadId dsagent_upload_file returned for the file the task names.",
+            "pattern": "^upl_[a-f0-9]{32}$"
+          }
+        },
+        "required": [
+          "uploadId"
         ]
       }
     },

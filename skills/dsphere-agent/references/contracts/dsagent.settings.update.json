@@ -28,6 +28,7 @@
           "background-rendering",
           "agent-challenge-walls",
           "network-data",
+          "side-panel-auto-open",
           "browser-monitor",
           "sign-in-consent-dialogs",
           "agent-account-confirmations",
@@ -39,6 +40,7 @@
           "failure-diagnostics",
           "fast-mode",
           "notification-channels",
+          "browsing-diagnostics",
           "schedules",
           "llm-models",
           "chat-model",
@@ -49,7 +51,8 @@
           "workflow-name",
           "workflow-sheet-binding",
           "workflow-record-limits",
-          "workflow-monitors"
+          "workflow-monitors",
+          "workflow-run-inputs"
         ],
         "description": "Section to change; list them with dsagent.settings.get."
       },
@@ -579,6 +582,40 @@
       {
         "type": "object",
         "additionalProperties": false,
+        "description": "side-panel-auto-open set: Turn opening the panel on task tabs on or off; it applies to the next tab activation. Refused with UNSUPPORTED (not retryable) outside the DSphere browser.",
+        "properties": {
+          "section": {
+            "const": "side-panel-auto-open",
+            "description": "Section side-panel-auto-open: Open Panel On Task Tabs."
+          },
+          "operation": {
+            "const": "set",
+            "description": "Turn opening the panel on task tabs on or off; it applies to the next tab activation. Refused with UNSUPPORTED (not retryable) outside the DSphere browser."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The wanted state.",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "Whether the SidePanel opens by itself when a tab that a DSphere task uses (a workflow run, a Chat or agent task, a guided wizard, a recording, or a tab with a question waiting for the person) comes to the front while the panel is closed in that window, whoever brought the tab to the front (default true). Ordinary tabs never open it; it never activates a tab or focuses a window. Needs the DSphere browser."
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "operation",
+          "value"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
         "description": "sign-in-consent-dialogs set: Change how consent dialogs over a sign-in form are answered.",
         "properties": {
           "section": {
@@ -814,12 +851,12 @@
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 256,
-                      "description": "Opaque field id from dsagent.workflow.inputs.get (a text-field input of this workflow)."
+                      "description": "Opaque field id from dsagent.workflow.inputs.get (a text-field or address input of this workflow)."
                     },
                     "value": {
                       "type": "string",
                       "maxLength": 8192,
-                      "description": "The text the scheduled runs enter."
+                      "description": "The text the scheduled runs enter, or the address they open first."
                     }
                   },
                   "required": [
@@ -828,7 +865,7 @@
                   ]
                 },
                 "maxItems": 100,
-                "description": "Values the scheduled runs fill the workflow's text inputs with, as the schedule editor's Required Fields does. The workflow's text inputs that no sheet binding fills are its schedule inputs; each needs a non-blank value. An omitted input keeps the schedule's value, or for a new schedule the workflow's saved value (the value dsagent.workflow.inputs.get shows). Select, checkbox and upload inputs are not saved with a schedule."
+                "description": "Values the scheduled runs fill the workflow's text inputs with, as the schedule editor's Required Fields does. The workflow's text inputs that no sheet binding fills are its schedule inputs; each needs a non-blank value. An omitted input keeps the schedule's value, or for a new schedule the workflow's saved value (the value dsagent.workflow.inputs.get shows). Select, checkbox and upload inputs are not saved with a schedule. The start address (fieldType address) may be given too: an agent may only give one of the recorded site (RUN_ADDRESS_OTHER_SITE), a blank one opens the recorded address, and it is needed when inputs.get lists it as required."
               }
             },
             "required": [
@@ -929,12 +966,12 @@
                       "type": "string",
                       "minLength": 1,
                       "maxLength": 256,
-                      "description": "Opaque field id from dsagent.workflow.inputs.get (a text-field input of this workflow)."
+                      "description": "Opaque field id from dsagent.workflow.inputs.get (a text-field or address input of this workflow)."
                     },
                     "value": {
                       "type": "string",
                       "maxLength": 8192,
-                      "description": "The text the scheduled runs enter."
+                      "description": "The text the scheduled runs enter, or the address they open first."
                     }
                   },
                   "required": [
@@ -943,7 +980,7 @@
                   ]
                 },
                 "maxItems": 100,
-                "description": "Values the scheduled runs fill the workflow's text inputs with, as the schedule editor's Required Fields does. The workflow's text inputs that no sheet binding fills are its schedule inputs; each needs a non-blank value. An omitted input keeps the schedule's value, or for a new schedule the workflow's saved value (the value dsagent.workflow.inputs.get shows). Select, checkbox and upload inputs are not saved with a schedule."
+                "description": "Values the scheduled runs fill the workflow's text inputs with, as the schedule editor's Required Fields does. The workflow's text inputs that no sheet binding fills are its schedule inputs; each needs a non-blank value. An omitted input keeps the schedule's value, or for a new schedule the workflow's saved value (the value dsagent.workflow.inputs.get shows). Select, checkbox and upload inputs are not saved with a schedule. The start address (fieldType address) may be given too: an agent may only give one of the recorded site (RUN_ADDRESS_OTHER_SITE), a blank one opens the recorded address, and it is needed when inputs.get lists it as required."
               }
             }
           }
@@ -1794,6 +1831,53 @@
           "workflowId",
           "itemId"
         ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "workflow-run-inputs set: Ask, or stop asking, for the start address on each run, as saving the Run Inputs sheet does. Refused with WORKFLOW_STEP_EDITS_DISABLED while the person keeps Agent Workflow Edits off.",
+        "properties": {
+          "section": {
+            "const": "workflow-run-inputs",
+            "description": "Section workflow-run-inputs: Run inputs."
+          },
+          "operation": {
+            "const": "set",
+            "description": "Ask, or stop asking, for the start address on each run, as saving the Run Inputs sheet does. Refused with WORKFLOW_STEP_EDITS_DISABLED while the person keeps Agent Workflow Edits off."
+          },
+          "workflowId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Opaque workflow id from dsagent.workflows.list; required for workflow-* sections and refused for the others."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "What to change.",
+            "properties": {
+              "askAddress": {
+                "type": "boolean",
+                "description": "True: each run must bring its own start address. False: a run without one opens the saved address; refused with PERSON_ONLY while the saved address is only a site (a workflow saved to ask), because only the person enters the address that replaces it, in the Run Inputs sheet."
+              },
+              "definitionVersion": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "description": "The definitionVersion dsagent.workflow.definition.get returned; the change is refused (STALE_DEFINITION) when the workflow was saved again since."
+              }
+            },
+            "required": [
+              "askAddress"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "operation",
+          "workflowId",
+          "value"
+        ]
       }
     ]
   },
@@ -1821,6 +1905,7 @@
           "background-rendering",
           "agent-challenge-walls",
           "network-data",
+          "side-panel-auto-open",
           "browser-monitor",
           "sign-in-consent-dialogs",
           "agent-account-confirmations",
@@ -1832,6 +1917,7 @@
           "failure-diagnostics",
           "fast-mode",
           "notification-channels",
+          "browsing-diagnostics",
           "schedules",
           "llm-models",
           "chat-model",
@@ -1842,7 +1928,8 @@
           "workflow-name",
           "workflow-sheet-binding",
           "workflow-record-limits",
-          "workflow-monitors"
+          "workflow-monitors",
+          "workflow-run-inputs"
         ],
         "description": "Section that changed."
       },

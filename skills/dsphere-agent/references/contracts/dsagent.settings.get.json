@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Read Extension settings",
   "description": "Read the settings a person can change in the SidePanel and Options page, with their current values.",
-  "guidance": "Without workflowId: the Extension settings (export-directory, dom-training-export, trace-logs, intent-interpreter, ad-blocker-default, fallback-model, execution-memory, site-memory, site-notes, resource-pressure, site-knowledge, professional-mode, identity-providers, background-rendering, agent-challenge-walls, network-data, browser-monitor, sign-in-consent-dialogs, agent-account-confirmations, agent-scripts, chat-plan-approval, file-release-consent, agent-workflow-edits, chat-memory, failure-diagnostics, fast-mode, notification-channels, schedules, llm-models, chat-model, mail, dashboard-url). With workflowId from dsagent.workflows.list: that workflow's card settings (workflow-favorite, workflow-run-environment, workflow-name, workflow-sheet-binding, workflow-record-limits, workflow-monitors). Each section lists the operations dsagent.settings.update accepts and the parts only the person may change; a section the person lacks the SidePanel permission for, or whose owner is unreachable, reports unavailable instead of a value. API keys, secrets and account tags are never returned.",
+  "guidance": "Without workflowId: the Extension settings (export-directory, dom-training-export, trace-logs, intent-interpreter, ad-blocker-default, fallback-model, execution-memory, site-memory, site-notes, resource-pressure, site-knowledge, professional-mode, identity-providers, background-rendering, agent-challenge-walls, network-data, side-panel-auto-open, browser-monitor, sign-in-consent-dialogs, agent-account-confirmations, agent-scripts, chat-plan-approval, file-release-consent, agent-workflow-edits, chat-memory, failure-diagnostics, fast-mode, notification-channels, browsing-diagnostics, schedules, llm-models, chat-model, mail, dashboard-url). With workflowId from dsagent.workflows.list: that workflow's card settings (workflow-favorite, workflow-run-environment, workflow-name, workflow-sheet-binding, workflow-record-limits, workflow-monitors, workflow-run-inputs). Each section lists the operations dsagent.settings.update accepts and the parts only the person may change; a section the person lacks the SidePanel permission for, or whose owner is unreachable, reports unavailable instead of a value. API keys, secrets and account tags are never returned.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -36,6 +36,7 @@
             "background-rendering",
             "agent-challenge-walls",
             "network-data",
+            "side-panel-auto-open",
             "browser-monitor",
             "sign-in-consent-dialogs",
             "agent-account-confirmations",
@@ -47,6 +48,7 @@
             "failure-diagnostics",
             "fast-mode",
             "notification-channels",
+            "browsing-diagnostics",
             "schedules",
             "llm-models",
             "chat-model",
@@ -57,12 +59,13 @@
             "workflow-name",
             "workflow-sheet-binding",
             "workflow-record-limits",
-            "workflow-monitors"
+            "workflow-monitors",
+            "workflow-run-inputs"
           ],
           "description": "One section id."
         },
         "minItems": 1,
-        "maxItems": 38,
+        "maxItems": 41,
         "uniqueItems": true,
         "description": "Only these sections, all of the same scope; every section of the scope when absent."
       }
@@ -112,6 +115,7 @@
                 "background-rendering",
                 "agent-challenge-walls",
                 "network-data",
+                "side-panel-auto-open",
                 "browser-monitor",
                 "sign-in-consent-dialogs",
                 "agent-account-confirmations",
@@ -123,6 +127,7 @@
                 "failure-diagnostics",
                 "fast-mode",
                 "notification-channels",
+                "browsing-diagnostics",
                 "schedules",
                 "llm-models",
                 "chat-model",
@@ -133,7 +138,8 @@
                 "workflow-name",
                 "workflow-sheet-binding",
                 "workflow-record-limits",
-                "workflow-monitors"
+                "workflow-monitors",
+                "workflow-run-inputs"
               ],
               "description": "Section id; pass it to dsagent.settings.update."
             },
@@ -962,11 +968,11 @@
                 "value": {
                   "type": "object",
                   "additionalProperties": false,
-                  "description": "The live-task wall interaction policy.",
+                  "description": "The wall-handling switch.",
                   "properties": {
                     "enabled": {
                       "type": "boolean",
-                      "description": "Always true for authorized outside-agent live tasks. Sign-in and verification walls permit normal page interactions; manual assistance remains optional. Credential, consent, ownership and stop protections still apply."
+                      "description": "Whether a connected agent (an MCP client of dsphere-agent) may handle sign-in and verification walls (a CAPTCHA, a slider, a bot check, a sign-in form) on its own page during an authorized live task with ordinary page actions; manual assistance stays available and the person's input takes priority. Off, every such wall is the person's from the start, reads report waitingOn \"person\" and your effects on it are refused with AUTHENTICATION_REQUIRED (default true). Credential privacy, consent and explicit stop apply either way; the SidePanel Chat never solves a challenge."
                     }
                   },
                   "required": [
@@ -994,6 +1000,33 @@
                     "enabled": {
                       "type": "boolean",
                       "description": "Whether DSphere may read the data responses a page itself receives: in collection to check and fill values read from the page and to offer fields the page does not show, and elsewhere to tell whether an action or a sign-in worked, whether a collection is complete and whether the site is limiting access; off, collection reads only what the page shows and fields that come from network data stay empty (default true)."
+                    }
+                  },
+                  "required": [
+                    "enabled"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
+              "description": "Value shape of section side-panel-auto-open.",
+              "properties": {
+                "section": {
+                  "const": "side-panel-auto-open",
+                  "description": "Section side-panel-auto-open."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The open-the-panel-on-task-tabs switch.",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Whether the SidePanel opens by itself when a tab that a DSphere task uses (a workflow run, a Chat or agent task, a guided wizard, a recording, or a tab with a question waiting for the person) comes to the front while the panel is closed in that window, whoever brought the tab to the front (default true). Ordinary tabs never open it; it never activates a tab or focuses a window. Needs the DSphere browser."
                     }
                   },
                   "required": [
@@ -1415,6 +1448,43 @@
             },
             {
               "type": "object",
+              "description": "Value shape of section browsing-diagnostics.",
+              "properties": {
+                "section": {
+                  "const": "browsing-diagnostics",
+                  "description": "Section browsing-diagnostics."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The browsing diagnostics choices of this browser and its signed-in member.",
+                  "properties": {
+                    "recordingEnabled": {
+                      "type": "boolean",
+                      "description": "Whether this browser keeps the account session records: what happens to the browser sessions of the signed-in member's application accounts (tabs, page addresses as host and path pattern, cookie names with their attributes, account opens and sign-outs). On by default. The records stay on this computer; they never hold a cookie value, page text, a login name or a full address."
+                    },
+                    "autoSendSignOut": {
+                      "type": "boolean",
+                      "description": "Whether an unexpected sign-out of one of the signed-in member's application accounts sends its diagnostics package to DSphere's private storage without asking the person first. Off (the default), the side panel asks about each sign-out. The package is the same either way: the account session records, never a cookie value, page text or a login name."
+                    },
+                    "available": {
+                      "type": "boolean",
+                      "description": "Whether the choices can be made right now: false when nobody is signed in to DSphere Workspace, because the records and the standing yes belong to the signed-in member."
+                    }
+                  },
+                  "required": [
+                    "recordingEnabled",
+                    "autoSendSignOut",
+                    "available"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
               "description": "Value shape of section schedules.",
               "properties": {
                 "section": {
@@ -1566,7 +1636,7 @@
                                 "value": {
                                   "type": "string",
                                   "maxLength": 8192,
-                                  "description": "The text the scheduled runs enter."
+                                  "description": "The text the scheduled runs enter, or the address they open first."
                                 }
                               },
                               "required": [
@@ -1575,7 +1645,7 @@
                               ]
                             },
                             "maxItems": 100,
-                            "description": "The values the scheduled runs fill the workflow's text inputs with, by the field ids dsagent.workflow.inputs.get publishes; empty when the workflow has none."
+                            "description": "The values the scheduled runs fill the workflow's text inputs with and the start address given to this schedule, by the field ids dsagent.workflow.inputs.get publishes; empty when the workflow has none."
                           }
                         },
                         "required": [
@@ -2520,10 +2590,58 @@
               "required": [
                 "section"
               ]
+            },
+            {
+              "type": "object",
+              "description": "Value shape of section workflow-run-inputs.",
+              "properties": {
+                "section": {
+                  "const": "workflow-run-inputs",
+                  "description": "Section workflow-run-inputs."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The run inputs of the workflow.",
+                  "properties": {
+                    "supported": {
+                      "type": "boolean",
+                      "description": "Whether the workflow starts by opening an address; when false it has no start address to ask for and set is refused with RUN_ADDRESS_NOT_SUPPORTED."
+                    },
+                    "askAddress": {
+                      "type": "boolean",
+                      "description": "Whether each run must bring its own start address."
+                    },
+                    "recordedAddress": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 2048,
+                      "description": "The address recorded in the workflow; null when there is none, when variables fill it, or when it may not be shown."
+                    },
+                    "schedulesMissingAddress": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000,
+                      "description": "How many schedules of this workflow carry no address of their own; each of them fails while askAddress is on."
+                    }
+                  },
+                  "required": [
+                    "supported",
+                    "askAddress",
+                    "recordedAddress",
+                    "schedulesMissingAddress"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
             }
           ]
         },
-        "maxItems": 38,
+        "maxItems": 41,
         "description": "Sections in the order the person meets them in the SidePanel."
       }
     },

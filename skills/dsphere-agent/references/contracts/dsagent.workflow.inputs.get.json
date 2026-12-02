@@ -2,7 +2,7 @@
   "method": "dsagent.workflow.inputs.get",
   "version": 1,
   "title": "Get workflow inputs",
-  "description": "List editable run inputs using opaque field IDs. Call before execution when a workflow may require form values.",
+  "description": "List editable run inputs using opaque field IDs. Call before execution when a workflow may require form values. A workflow that starts by opening an address lists it last (fieldType address): run it on another page by passing that field, never by editing the step.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -28,7 +28,7 @@
       },
       "fields": {
         "type": "array",
-        "maxItems": 100,
+        "maxItems": 101,
         "description": "Editable workflow fields; use writable field IDs in dsagent.execution.run.fieldValues.",
         "items": {
           "type": "object",
@@ -51,7 +51,7 @@
             "fieldType": {
               "type": "string",
               "maxLength": 100,
-              "description": "Workflow field type; upload-file fields are not writable through MCP."
+              "description": "Workflow field type; upload-file fields are not writable through MCP. address: the page the run opens first; another site than the recorded one starts only after the person allows it."
             },
             "value": {
               "type": [
@@ -60,7 +60,7 @@
                 "boolean",
                 "null"
               ],
-              "description": "Current bounded field value, or an empty value for unsupported upload-file inputs."
+              "description": "Current bounded field value, or an empty value for unsupported upload-file inputs. address: empty when nothing is recorded, when the address is filled from the variables of the run (give none to keep that), or when each run must bring its own."
             },
             "writable": {
               "type": "boolean",
@@ -69,6 +69,15 @@
             "fileBindable": {
               "type": "boolean",
               "description": "Bind a staged uploadId with execution.run fileValues; text fieldValues remain forbidden for files."
+            },
+            "required": {
+              "type": "boolean",
+              "description": "address: whether each run must bring its own; a run without it is refused (RUN_ADDRESS_REQUIRED). When false, a run without it opens the recorded address or the one its variables fill."
+            },
+            "site": {
+              "type": "string",
+              "maxLength": 300,
+              "description": "address: the recorded site (example.com, or host:port). Absent when there is none, or variables fill it."
             }
           },
           "required": [

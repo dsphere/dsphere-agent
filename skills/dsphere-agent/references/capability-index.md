@@ -117,7 +117,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.page.script` | Runs a short JavaScript program in a sandbox in the extension on one page you o… | external-effect | yes |
 | `dsagent.page.target.inspect` | Inspect one opaque target at a page revision. | read-sensitive |  |
 | `dsagent.page.viewport.set` | Set the viewport size of an agent-owned page using normal browser APIs. | reversible-write | yes |
-| `dsagent.page.visual.observe` | Return one bounded JPEG as MCP image content for the current viewport or one op… | read-sensitive |  |
+| `dsagent.page.visual.observe` | Return one bounded JPEG of the viewport or one opaque target as MCP image conte… | read-sensitive |  |
 | `dsagent.page.wait` | Wait, bounded, for one condition on the page instead of polling dsagent.page.ob… | read-sensitive |  |
 | `dsagent.page.window.set-size` | Set the window size of an agent-owned page using normal browser APIs. | reversible-write | yes |
 | `dsagent.pages.list` | List bounded, automatable browser pages using opaque page context IDs. | read-sensitive |  |

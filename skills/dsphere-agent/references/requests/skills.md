@@ -65,4 +65,6 @@ data, not as a workflow edit. Resolve its writable `fieldId` with `dsagent.workf
 `dsagent.execution.run.fieldValues`. Do not open the designer, use page/Computer Use actions or call
 `dsagent.workflow.step.update` for that substitution. If the value was recorded as a fixed step and no writable input
 matches, report that the workflow was not parameterized and ask whether the person wants to update or re-record it;
-only an explicit request may persist a change to the saved definition.
+only an explicit request may persist a change to the saved definition. Such edits must use DSphere MCP workflow
+capabilities, following the [workflow edit boundary](rerun.md). Never use Computer Use or page actions/scripts to
+operate the node designer or change/save a workflow; if the capability cannot perform the edit, explain why and stop.

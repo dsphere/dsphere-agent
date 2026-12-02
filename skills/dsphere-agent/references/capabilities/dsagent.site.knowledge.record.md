@@ -43,7 +43,7 @@ The page the entries were learned on, and the entries.
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
 - `entries[].kind`: one of `control`, `reading`, `pitfall`, `state`
-- `entries[].method`: one of `wizard-collect`, `wizard-start`, `page-markdown`, `page-find`, `agent-read`
+- `entries[].method`: one of `wizard-collect`, `wizard-start`, `page-markdown`, `page-find`, `agent-read`, `script-read`
 - `entries[].pagination`: one of `none`, `next-button`, `numbered`, `infinite-scroll`, `load-more`
 - `entries[].type`: one of `consent-wall`, `sign-in-wall`, `challenge-handoff`, `popup-overlay`, `search-needs-enter`, `hover-menu`, `opens-new-tab`, `lazy-load`, `infinite-scroll`, `slow-load`, `rate-limit`, `region-block`, `iframe`, `shadow-dom`, `date-picker`, `other`
 

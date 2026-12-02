@@ -29,6 +29,7 @@ Your answer to the handoff.
 | `runToken` | string (0–128 chars, pattern under Constraints) |  | The run's ownership token, as dsagent.execution.run or dsagent.wizard.run returned it (shown once). Pass it when your b… |
 | `answer` | enum: retry, skip-item, continue | yes | retry, skip-item or continue; one of the handoff's answers. |
 | `retarget` | object {pageContextId, targetId, targetRevision, remember, identityChangeIntended} |  | retry only, for a retargetable handoff: the element the block should act on or read instead. |
+| `file` | object {uploadId} |  | retry only, for an Upload File step that asks for its file (handoff.fileRequest): the file to upload. |
 
 ## Input constraints
 
@@ -39,6 +40,7 @@ Complete value lists and id patterns for the fields above (the contract file is 
 - `retarget.pageContextId`: matches `^[A-Za-z0-9_.:-]{2,128}$`
 - `retarget.targetId`: matches `^[A-Za-z0-9_.:-]{1,128}$`
 - `retarget.targetRevision`: matches `^[A-Za-z0-9_.:-]{1,128}$`
+- `file.uploadId`: matches `^upl_[a-f0-9]{32}$`
 
 ## Result fields (data.data)
 

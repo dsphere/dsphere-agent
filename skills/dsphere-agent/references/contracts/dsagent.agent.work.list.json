@@ -169,7 +169,7 @@
             "status": {
               "type": "string",
               "maxLength": 40,
-              "description": "Its runtime status: paused-auth-interrupt, paused-resource-pressure or paused-agent-repair."
+              "description": "Its runtime status: paused-auth-interrupt, paused-resource-pressure, paused-agent-repair, paused-agent-step (at a step boundary you named in agentSteps), paused-upload-file (an Upload File step asks for its missing file) or paused-confirmation."
             },
             "pause": {
               "type": "object",

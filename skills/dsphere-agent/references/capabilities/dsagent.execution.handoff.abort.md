@@ -2,7 +2,7 @@
 
 **Abort a run's repair handoff** · risk `reversible-write` · timeout 10000 ms · inline result ≤ 1024 bytes · concurrency `exclusive-browser`
 
-End a run paused for your repair without resuming it: the run ends failed on the failed block's typed endpoint, keeping the rows it saved and reporting its coverage (dsagent.execution.get / wait). Use it when the block cannot be repaired on the page. Requires an idempotency key.
+End a run paused for your repair without resuming it: the run ends failed on the failed block's typed endpoint, keeping the rows it saved and reporting its coverage (dsagent.execution.get / wait). Use it when the block cannot be repaired on the page.
 
 ## Invocation
 
@@ -40,8 +40,12 @@ The ended handoff.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `executionId` | string (0–128 chars) |  | The run, now ending failed; read its outcome with dsagent.execution.wait. |
+| `executionId` | string (0–128 chars) |  | The run, now ending failed (stopped, at a pause you asked for with agentSteps); read its outcome with dsagent.execution… |
 | `handoffId` | string (0–64 chars) |  | The ended handoff. |
+
+## Guidance
+
+Planning rules for this method: [`guidance/dsagent.execution.md`](../guidance/dsagent.execution.md).
 
 ## Contract
 

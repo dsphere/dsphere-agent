@@ -2,7 +2,7 @@
 
 **Get workflow inputs** · risk `read-sensitive` · timeout 10000 ms · inline result ≤ 262144 bytes · concurrency `shared-read`
 
-List editable run inputs using opaque field IDs. Call before execution when a workflow may require form values.
+List editable run inputs using opaque field IDs. Call before execution when a workflow may require form values. A workflow that starts by opening an address lists it last (fieldType address): run it on another page by passing that field, never by editing the step.
 
 ## Invocation
 
@@ -32,7 +32,7 @@ Editable run-time fields for one workflow.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `workflowId` | string (0–128 chars) |  | Workflow whose run-time fields were inspected. |
-| `fields` | array of object {fieldId, label, alias, fieldType, value, writable, …} (≤ 100) |  | Editable workflow fields; use writable field IDs in dsagent.execution.run.fieldValues. |
+| `fields` | array of object {fieldId, label, alias, fieldType, value, writable, …} (≤ 101) |  | Editable workflow fields; use writable field IDs in dsagent.execution.run.fieldValues. |
 
 ## Contract
 

@@ -23,6 +23,9 @@ the task then starts as a standard one and its reply carries the warning `FAST_M
   `FAST_MODE_REQUIRED`.
 - A fast task's script may make up to 200 page calls (`maxSteps`) and run up to 280,000 ms (`timeoutMs`); a
   standard task's bounds stay 60 and 120,000.
+- A script's reply carries a brief `final`: where the page stands (revision, address, title, counts), not its
+  targets. Take the result from the script's `value`; call `dsagent_page_observe` when the next step needs targets.
+- Site knowledge on `dsagent_page_open` leaves out a wizard reading method: a fast task reads with its script.
 
 ## Reading a page with a script
 
@@ -74,7 +77,9 @@ for (let i = 0; i < 20; i++) {
 return await page.saveRows(all, { name: 'Items' })
 ```
 
-Act on the page with the page functions (`page.find`, `page.click`, `page.waitFor`). An element of the newest copy is
+Act on the page with the page functions (`page.find`, `page.click`, `page.waitFor`). In a fast task a click that
+loads another page answers as soon as the new page is read, before it has gone quiet: wait for what you need
+(`page.waitFor`) and take a new copy before reading. An element of the newest copy is
 a target too: `await page.click(el)`, and `page.act`, `page.hover`, `page.select`, `page.input`, `page.press` and
 `page.scroll` take one. The copy must still match the page: after a navigation, a scroll or a change, or for an
 older copy, the call throws `STALE_OBSERVATION`; take a new copy and find the element again.
@@ -101,10 +106,13 @@ const prices = await page.evaluate(sel => [...document.querySelectorAll(sel)].ma
   sign-in or verification wall: see User control), `dialog` (a page dialog is open), `browser` and `page-policy`
   (this browser or this page cannot run it; read with `page.dom()`).
 - In a fast task `dsagent_page_open` answers `liveScript: "allowed"` or `"not-allowed"` with `liveScriptReason`.
+  `allowed` says the gate admits it; a page's own policy shows only when a call meets it. After a `page-policy`
+  refusal the answer for that page is `not-allowed`, and a further call there is refused without being sent.
 - `EVALUATE_TIMEOUT`, `EVALUATE_RESULT_TOO_LARGE` (return less) and `EVALUATE_FAILED` (the function threw) end
   that call only.
 
 ## Finish
 
-End the task as always with `dsagent.agent.work.finish`. Tell the person the rows were read by your script, where
-the data sheet is, and that no workflow was kept.
+Before finishing, record what worked with `dsagent.site.knowledge.record`: a `reading` entry with method
+`script-read` and the fields you read. End the task as always with `dsagent.agent.work.finish`. Tell the person the
+rows were read by your script, where the data sheet is, and that no workflow was kept.

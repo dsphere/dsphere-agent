@@ -1231,7 +1231,7 @@
               "method",
               "status"
             ],
-            "description": "The reading method that worked here; the wizard still reads the data.",
+            "description": "The reading method that worked here; in a standard task the wizard still reads the data. A fast-mode task is not shown a wizard method.",
             "properties": {
               "entryId": {
                 "type": "string",
@@ -1245,7 +1245,8 @@
                   "wizard-start",
                   "page-markdown",
                   "page-find",
-                  "agent-read"
+                  "agent-read",
+                  "script-read"
                 ],
                 "description": "The method that read the data."
               },
@@ -2514,7 +2515,7 @@
               "agent",
               "person"
             ],
-            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog or an internal Chat task). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
+            "description": "Who can address the wall. agent: the authorized outside agent may continue normal page interactions; manual assistance remains available. person: no outside-agent page interaction is available (for example a browser HTTP authentication dialog, an internal Chat task, or the person turned Settings → Verification Challenges off, settings section agent-challenge-walls, which only the person changes). Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
           },
           "attemptsLeft": {
             "type": "integer",
@@ -2535,7 +2536,7 @@
           "allowed",
           "not-allowed"
         ],
-        "description": "Fast-mode tasks only: whether page.evaluate() in dsagent.page.script would run on this page now. Absent in a standard task."
+        "description": "Fast-mode tasks only: whether page.evaluate() in dsagent.page.script is admitted on this page now; the policy of the page itself is known only after a call. Absent in a standard task."
       },
       "liveScriptReason": {
         "type": "string",
@@ -2549,7 +2550,7 @@
           "browser",
           "page-policy"
         ],
-        "description": "With liveScript not-allowed: why. switch-off: the person turned page scripts off; wall: a sign-in or verification wall; dialog: a page dialog waits for the person; product-page: a DSphere page; not-task-page: a page this task did not open (the person's own tab, another agent's page); browser: this browser cannot run page scripts now. Read the page with page.dom() instead."
+        "description": "With liveScript not-allowed: why. switch-off: the person turned page scripts off; wall: a sign-in or verification wall; dialog: a page dialog waits for the person; product-page: a DSphere page; not-task-page: a page this task did not open (the person's own tab, another agent's page); browser: this browser cannot run page scripts now; page-policy: the policy of this page refused an earlier call. Read the page with page.dom() instead."
       },
       "siteResponsiveness": {
         "type": "object",
