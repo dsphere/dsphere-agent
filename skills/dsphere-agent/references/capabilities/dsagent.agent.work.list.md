@@ -2,7 +2,7 @@
 
 **List my open wizards and runs** · risk `read-sensitive` · timeout 10000 ms · inline result ≤ 32768 bytes · concurrency `shared-read`
 
-What this browser still holds for you between calls (decision F4, failure-endpoint fallback §11): the guided wizards you started that are still open (dsagent.wizard.*), with how long each has waited for you and when it is released unless you address it (idle for 30 minutes of silence from your…
+What this browser still holds for you between calls (decision F4, failure-endpoint fallback §11): the guided wizards you started that are still open (dsagent.wizard.*; one the person took over in the SidePanel is theirs and not listed), with how long each has waited for you and when it is released…
 
 ## Invocation
 

@@ -21,16 +21,22 @@ Absence of an authentication field alone is not proof the monitor checked the pa
 
 A bot check scores the whole drag from press to release. A person drags a slider in one stroke of 1–2 seconds; a
 knob nudged with `drag-press` / `drag-move` and looks in between is rejected even when the piece sits exactly over
-the gap (live: "操作过快", or a new puzzle).
+the gap (live: "操作过快", or a new puzzle). Every answer on a challenge you hold goes as real browser input, the first
+one too, so the first drag counts: measure before you answer.
 
-1. Measure before touching it. `dsagent.page.visual.observe` the puzzle (the picture's or the challenge's `targetId`);
-   find the piece's left edge and the gap's left edge in the image. Convert image pixels to the page's CSS pixels:
-   multiply by the target's rect width ÷ `visual.width` (a viewport image: `pageMetrics.viewportWidth` ÷
-   `visual.width`). The distance in CSS pixels is the knob's `delta.dx`; the knob usually moves the piece 1:1.
-2. Drag once: `dsagent.page.action` `drag` on the knob with `delta {dx, dy: 0}`. DSphere draws the hand: an approach,
-   one stroke, a small overshoot and settle; after the first answer it goes as real browser input.
-3. Read the page. A new puzzle means a wrong place or a rejected drag: measure the new one and drag once again. Do not
-   correct the same answer with more moves, and do not answer faster than a person would read the new puzzle.
+1. Measure before touching it. The read that showed the wall usually names the puzzle's parts in `challenge`
+   (`handleTargetId` the knob, `pictureTargetId` the picture); without it, `dsagent.page.find` them. Take
+   `dsagent.page.visual.observe` of the picture's `targetId` with `ruler: true`: a crop is sharper than the viewport, and
+   the ruler along its top counts CSS pixels from the picture's left edge. Read the piece's left edge and the gap's
+   left edge on the ruler; the difference is the knob's `delta.dx` (the knob usually moves the piece 1:1). Without a
+   ruler, convert image pixels to CSS pixels: multiply by the target's rect width ÷ `visual.width` (a viewport image:
+   `pageMetrics.viewportWidth` ÷ `visual.width`).
+2. Drag once, and wait for the verdict in the same call: `dsagent.page.action` `drag` on the knob with
+   `delta {dx, dy: 0}` and `waitAfter {until: "authentication-cleared", timeoutMs: 3000}`. DSphere draws the hand: an
+   approach, one stroke, a small overshoot and settle.
+3. Read the receipt. `authentication` `no-wall` (or the wait met): continue the task. A new puzzle means a wrong place
+   or a rejected drag: measure the new one and drag once again. Do not correct the same answer with more moves, and
+   do not answer faster than a person would read the new puzzle.
 4. Keep `drag-press` / `drag-move` / `drag-release` for a drop area that only shows where to go while something is
    dragged. Then use one or two moves with short looks: the button stays down the whole time and counts against you.
 

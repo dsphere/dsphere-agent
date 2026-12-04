@@ -31,16 +31,20 @@
           "side-panel-auto-open",
           "browser-monitor",
           "sign-in-consent-dialogs",
+          "work-portal-add-offer",
+          "account-sign-in-cookie",
           "agent-account-confirmations",
           "agent-scripts",
           "chat-plan-approval",
           "file-release-consent",
+          "account-last-page",
           "agent-workflow-edits",
           "chat-memory",
           "failure-diagnostics",
           "fast-mode",
           "notification-channels",
           "browsing-diagnostics",
+          "account-sign-in-sites",
           "schedules",
           "llm-models",
           "chat-model",
@@ -61,10 +65,10 @@
         "enum": [
           "set",
           "delete",
+          "reset",
           "update",
           "test",
-          "create",
-          "reset"
+          "create"
         ],
         "description": "What to do; the operations a section accepts are listed by dsagent.settings.get."
       },
@@ -643,6 +647,93 @@
             },
             "required": [
               "choice"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "operation",
+          "value"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "work-portal-add-offer set: Turn the add-to-Work offer on or off; it applies to the next page the person opens.",
+        "properties": {
+          "section": {
+            "const": "work-portal-add-offer",
+            "description": "Section work-portal-add-offer: Offer To Add Signed-In Sites."
+          },
+          "operation": {
+            "const": "set",
+            "description": "Turn the add-to-Work offer on or off; it applies to the next page the person opens."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The wanted state.",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "Whether a page of the person's own browser session that shows a signed-in account, on a site the person has no Work account for, offers at its top to add the site and that account to Work (default true). Tabs of a session group (a Work account open, a group session, an agent's named session) are never offered. Nothing is added before the person's own click."
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          }
+        },
+        "required": [
+          "section",
+          "operation",
+          "value"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "work-portal-add-offer reset: Ask again on every site: forget the sites the person answered \"Don't ask for this site\" for, as the Settings page's \"Ask Again On All Sites\" does. The switch keeps its state.",
+        "properties": {
+          "section": {
+            "const": "work-portal-add-offer",
+            "description": "Section work-portal-add-offer: Offer To Add Signed-In Sites."
+          },
+          "operation": {
+            "const": "reset",
+            "description": "Ask again on every site: forget the sites the person answered \"Don't ask for this site\" for, as the Settings page's \"Ask Again On All Sites\" does. The switch keeps its state."
+          }
+        },
+        "required": [
+          "section",
+          "operation"
+        ]
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "account-last-page set: Turn opening accounts at their last signed-in page on or off; it applies to the next account sign-in. Turning it off forgets the kept pages.",
+        "properties": {
+          "section": {
+            "const": "account-last-page",
+            "description": "Section account-last-page: Open Accounts At Their Last Signed-In Page."
+          },
+          "operation": {
+            "const": "set",
+            "description": "Turn opening accounts at their last signed-in page on or off; it applies to the next account sign-in. Turning it off forgets the kept pages."
+          },
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The wanted state.",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "Whether the account manager keeps, on this computer only, the page each application account was last read signed in on (query removed), and, when an account page lands on its site's sign-in page and that page asks for a sign-in, first opens that page so a sign-in that still holds is used; a saved sign-in cookie that was loaded also lands there. Off, nothing is kept or used and the kept pages are forgotten (default true). The kept pages are never returned here or sent anywhere."
+              }
+            },
+            "required": [
+              "enabled"
             ]
           }
         },
@@ -1255,7 +1346,7 @@
       {
         "type": "object",
         "additionalProperties": false,
-        "description": "dashboard-url set: Save a dashboard URL, as the Options page's Save does. Only a URL on the product's own dashboard hosts (dsphere.com.cn and its auth-/work-/console/agent/dsagent subdomains, duokaibrowser.com; HTTPS only in release builds, which never accept localhost or 127.0.0.1) is accepted; any other URL fails with PERSON_ONLY_SETTING because only the person may point the Extension at another server. To go back to the default, use reset.",
+        "description": "dashboard-url set: Save a dashboard URL, as the Options page's Save does. Only a URL on the product's own dashboard hosts (https://console.dsphereai.com, the Work origins https://work.dsphereai.com and https://work-dkuat.dsphereai.com, dsphere.com.cn and its auth-/work-/console/agent/dsagent subdomains, duokaibrowser.com and its subdomains; HTTPS only in release builds, which never accept localhost or 127.0.0.1) is accepted; any other URL fails with PERSON_ONLY_SETTING because only the person may point the Extension at another server. To go back to the default, use reset.",
         "properties": {
           "section": {
             "const": "dashboard-url",
@@ -1263,7 +1354,7 @@
           },
           "operation": {
             "const": "set",
-            "description": "Save a dashboard URL, as the Options page's Save does. Only a URL on the product's own dashboard hosts (dsphere.com.cn and its auth-/work-/console/agent/dsagent subdomains, duokaibrowser.com; HTTPS only in release builds, which never accept localhost or 127.0.0.1) is accepted; any other URL fails with PERSON_ONLY_SETTING because only the person may point the Extension at another server. To go back to the default, use reset."
+            "description": "Save a dashboard URL, as the Options page's Save does. Only a URL on the product's own dashboard hosts (https://console.dsphereai.com, the Work origins https://work.dsphereai.com and https://work-dkuat.dsphereai.com, dsphere.com.cn and its auth-/work-/console/agent/dsagent subdomains, duokaibrowser.com and its subdomains; HTTPS only in release builds, which never accept localhost or 127.0.0.1) is accepted; any other URL fails with PERSON_ONLY_SETTING because only the person may point the Extension at another server. To go back to the default, use reset."
           },
           "value": {
             "type": "object",
@@ -1908,16 +1999,20 @@
           "side-panel-auto-open",
           "browser-monitor",
           "sign-in-consent-dialogs",
+          "work-portal-add-offer",
+          "account-sign-in-cookie",
           "agent-account-confirmations",
           "agent-scripts",
           "chat-plan-approval",
           "file-release-consent",
+          "account-last-page",
           "agent-workflow-edits",
           "chat-memory",
           "failure-diagnostics",
           "fast-mode",
           "notification-channels",
           "browsing-diagnostics",
+          "account-sign-in-sites",
           "schedules",
           "llm-models",
           "chat-model",

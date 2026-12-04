@@ -93,6 +93,7 @@
               "execution-state-invalid",
               "api-request-failed",
               "browser-operation-failed",
+              "local-save-failed",
               "script-error",
               "permission-denied",
               "person-declined",
@@ -127,7 +128,7 @@
           },
           "endpointDetails": {
             "type": "object",
-            "description": "Value-free scalars about the endpoint (navigation failureClass, readiness phase and reason, timeout, lookalikes, effect), as terminal runs report them. For block-timeout they say why the block took that long: timeoutMs, attempts and waitingOn (the page command it still waited on). For traversal-budget-exhausted: the dimension, and resumeCursor when a retry continues the read from where it paused."
+            "description": "Value-free scalars about the endpoint (navigation failureClass, readiness phase and reason, timeout, lookalikes, effect), as terminal runs report them. For block-timeout they say why the block took that long: timeoutMs, attempts and waitingOn (the page command it still waited on). For traversal-budget-exhausted: the dimension, and resumeCursor when a retry continues the read from where it paused. For unclassified: errorName, the class name of what was thrown (Error, TypeError, ...; other when it was no error object). For local-save-failed (kind checkpoint): the progress of the loop item could not be saved on this machine (reason store-unavailable, size-limit, not-serializable or write-failed), so the item stays where it was. For config-invalid of kind run-address: a URL parameter filled from run data in a run an agent started is no http(s) address (reason empty, scheme, malformed, credentials, template or too-long)."
           },
           "nodeId": {
             "type": "string",

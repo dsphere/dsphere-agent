@@ -112,6 +112,7 @@
           "execution-state-invalid",
           "api-request-failed",
           "browser-operation-failed",
+          "local-save-failed",
           "script-error",
           "permission-denied",
           "person-declined",
@@ -134,7 +135,7 @@
           "confirmation-declined",
           "confirmation-expired"
         ],
-        "description": "The typed place the failure of the run landed on, from one closed set: target-* (the step's element), wait-timeout / readiness-* / block-timeout (waiting), navigation-* / new-tab-* / tab-unavailable, effect-unverified (a click or upload that may have happened: inspect the page before acting again), collection endpoints (record-limit-not-reached, records-not-saved, traversal-budget-exhausted), input and host endpoints, plan-restricted (a plan limit, named in endpointDetails.planRestriction), plan-check-unavailable (the plan check did not answer: no limit), unclassified. Absent when the run did not fail, or failed outside this browser."
+        "description": "The typed place the failure of the run landed on, from one closed set: target-* (the step's element), wait-timeout / readiness-* / block-timeout (waiting), navigation-* / new-tab-* / tab-unavailable, effect-unverified (a click or upload that may have happened: inspect the page before acting again), collection endpoints (record-limit-not-reached, records-not-saved, traversal-budget-exhausted), input and host endpoints, plan-restricted (a plan limit, named in endpointDetails.planRestriction), plan-check-unavailable (the plan check did not answer: no limit), local-save-failed (the progress of a loop item could not be saved on this machine, so the item stays where it was), unclassified. Absent when the run did not fail, or failed outside this browser."
       },
       "endpointFallback": {
         "type": "string",
@@ -152,7 +153,7 @@
           "kind": {
             "type": "string",
             "maxLength": 40,
-            "description": "Which detail this is: navigation, readiness, budget, tab, timeout, recorded-target, effect, detail-visit, auth or plan."
+            "description": "Which detail this is: navigation, readiness, budget, tab, timeout, recorded-target, effect, detail-visit, auth, plan, unclassified, checkpoint or run-address."
           },
           "planRestriction": {
             "type": "string",
@@ -186,7 +187,12 @@
           "reason": {
             "type": "string",
             "maxLength": 40,
-            "description": "readiness: the readiness reason; tab: closed, discarded, frozen or no-tab."
+            "description": "readiness: the readiness reason; tab: closed, discarded, frozen or no-tab; checkpoint (endpoint local-save-failed): store-unavailable (the local store was not connected), size-limit, not-serializable or write-failed; run-address (endpoint config-invalid: a URL parameter filled from run data in a run an agent started is no http(s) address): empty, scheme, malformed (a relative link has no host), credentials, template or too-long."
+          },
+          "errorName": {
+            "type": "string",
+            "maxLength": 44,
+            "description": "unclassified and checkpoint: the class name of what was thrown (Error, TypeError, DataCloneError, ...; other when it was no error object). Never its message."
           },
           "dimension": {
             "type": "string",
@@ -1047,6 +1053,7 @@
                     "execution-state-invalid",
                     "api-request-failed",
                     "browser-operation-failed",
+                    "local-save-failed",
                     "script-error",
                     "permission-denied",
                     "person-declined",

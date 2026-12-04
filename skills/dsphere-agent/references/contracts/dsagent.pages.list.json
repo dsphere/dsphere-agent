@@ -83,9 +83,10 @@
               "enum": [
                 "guided-wizard",
                 "workflow-run",
-                "another-agent"
+                "another-agent",
+                "person"
               ],
-              "description": "Who holds the page now: a guided wizard, a workflow run, or another agent's lease on the person's page (TARGET_BUSY until it lapses)."
+              "description": "Who holds the page now: a guided wizard, a workflow run, another agent's lease on the person's page (TARGET_BUSY until it lapses), or the person, who took over the guided wizard on it in the SidePanel: the page is theirs while their session there lasts (page.close refuses it with details.heldBy person); leave it open and finish your task."
             },
             "session": {
               "type": "object",

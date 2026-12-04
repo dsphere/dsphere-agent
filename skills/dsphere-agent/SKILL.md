@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.0.10"
+  version: "2.1.1"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -75,7 +75,7 @@ You plan every browser task yourself. First page.open, page.action(s) on an exis
 
 **Skill or multi-step plan:** never send only its first step. Pass `taskMode:"continue"`, `taskSteps` and the whole request as `taskDescription`; report each step once with `dsagent.agent.work.step` (`succeeded`/`failed`/`skipped`; each outcome starts the next listed step, `started` only out of order); after the last step, `dsagent.agent.work.finish`. A person's own skill: [skill sheet](references/requests/skills.md) (finish with `compileRun: true`).
 
-**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`. First resolve active wizards/runs/questions.
+**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`, one of the listed words ([finish](references/capabilities/dsagent.agent.work.finish.md)); `other` if none fits. First resolve active wizards/runs/questions.
 
 ```json
 {"method":"dsagent.page.action","args":{"pageContextId":"<id>","targetId":"<target.id>","action":"click"},"idempotencyKey":"act-<uuid>"}

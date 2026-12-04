@@ -1,46 +1,46 @@
 {
   "schemaVersion": 1,
   "channelSchemaVersion": 1,
-  "skillVersion": "2.0.10",
-  "nativeVersion": "2.0.10",
-  "sourceCommit": "b4ad8f6bac8eeaf468f6f04b46ec27368fec8b3c",
+  "skillVersion": "2.1.1",
+  "nativeVersion": "2.1.1",
+  "sourceCommit": "32efbffcc2b91535d8c1bb8276b1fae8b85a5035",
   "sourceDirty": false,
-  "builtAt": "2026-12-02T13:34:07.195Z",
+  "builtAt": "2026-12-04T11:19:04.187Z",
   "artifacts": [
     {
       "path": "windows-x64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "amd64",
-      "size": 29473256,
-      "sha256": "3179e1c990e4731321820085bb91c404b2f3292883f08bbffd10dac3fb3396b3"
+      "size": 29487592,
+      "sha256": "f17f8dc318977451a1d0ad588faedec7fad35cda1eb35be8d19189ed518fa171"
     },
     {
       "path": "windows-x86/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "386",
-      "size": 28471272,
-      "sha256": "dbbad3f8fc938f505d98560e5e36526a5feff6980ffcba85263b95e12d62e86d"
+      "size": 28486120,
+      "sha256": "ed6b07aa7ceaea613742016cd1bf0d783331463ef2f33469555c74d30a7d396a"
     },
     {
       "path": "windows-arm64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "arm64",
-      "size": 27004392,
-      "sha256": "2540dfa3aec3c581f8db6c9406b4a57f739a3f910432ea5fc040de0d9d9921e0"
+      "size": 27018216,
+      "sha256": "b80589bb019fbe2ae31e6a535747f359d60443766932cac3196eb88b4da905a6"
     },
     {
       "path": "macos-x64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "amd64",
-      "size": 29308576,
-      "sha256": "4135a78fda1919acafc75e49276198d085c23bb58a3475fe87d542269cc8c8c0"
+      "size": 29320992,
+      "sha256": "d86b05142df3aa23c31cc6d184ebd35ca7f319d3ca27b42594dfc33868ccb0db"
     },
     {
       "path": "macos-arm64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "arm64",
-      "size": 27000512,
-      "sha256": "86cd1dce5ea8f6d55d474846123ac15ddd9dfa0e5afb1a4664288a38612e0d17"
+      "size": 27000544,
+      "sha256": "b91edb3d70d14a32892e8e91cc70d477861e973576acdb627cb4ea64b8391fea"
     }
   ]
 }

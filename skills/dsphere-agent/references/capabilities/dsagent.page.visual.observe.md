@@ -26,6 +26,7 @@ Revision-bound request for one owner-controlled viewport or target image.
 | `pageContextId` | string (2–128 chars) | yes | Page context from dsagent.page.open, dsagent.pages.list or a receipt's destinationPageContextId. |
 | `expectedRevision` | string (1–128 chars) |  | Optional revision the image is bound to; omitted, your newest read (listing targetId, if given), else the current page. |
 | `targetId` | string (1–128 chars) |  | Optional target id a reply gave you. When present, the Extension computes a target-local crop; callers cannot provide c… |
+| `ruler` | boolean |  | Optional, default false; only with targetId (refused without one). True draws a thin semi-transparent ruler along the t… |
 | `watermark` | one of 2: enum: false / object {fields} |  | External agents only. Omit or false for the original image. Example: {"fields":["timestamp"]} displays only the millise… |
 
 ## Input constraints

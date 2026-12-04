@@ -30,6 +30,7 @@ The page identifying your task, its verified terminal outcome, and the pages to 
 | `status` | enum: succeeded, failed, cancelled, completed | yes | The outcome you verified for this task: succeeded, failed or cancelled (a deliberate pause or a stop the person asked f… |
 | `keep` | array of string (1–128 chars) (≤ 32) |  | Close the task's other pages now: [] closes them all, listed pages stay open for the person. Omit for the 60-second cou… |
 | `reason` | enum (19 values, listed under Constraints) |  | With status failed: what stopped the task, the closest of these. The failure diagnostics keep it for support; it change… |
+| `missingArea` | enum: accounts, page, wizard, files, workflows, settings |  | With status failed, mostly beside reason not-supported: the DSphere area you found missing (accounts and sign-in, page… |
 | `compileRun` | boolean |  | Return run: this task's verified page steps compiled into Playwright-style scripts for dsagent.page.script, one per pag… |
 
 ## Input constraints
@@ -49,6 +50,7 @@ The recorded terminal outcome of this task, and what keep closed.
 | `keptPages` | array of string (0–128 chars) (≤ 32) |  | With keep: the kept pages that are this task's and still open; a name that is not one is left out. |
 | `run` | object {pages, steps, notes} |  | With compileRun: the task's verified steps as replay scripts. |
 | `siteKnowledgeAsk` | object {note, sites} |  | Present (on the reply that hands the task its data, and on the finish) when this task used a site no earlier run taught… |
+| `hint` | string (0–160 chars) |  | Present only on a failed finish whose reason was missing or not a listed word: the finish is recorded all the same; nam… |
 | `heldPages` | array of string (0–128 chars) (≤ 64) |  | With keep, when any: the task's pages left open because something still holds them, such as a sign-in or verification w… |
 
 ## Guidance

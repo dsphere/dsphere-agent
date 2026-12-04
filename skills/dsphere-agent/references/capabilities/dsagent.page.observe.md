@@ -48,6 +48,7 @@ Bounded live page state and opaque semantic targets.
 | `title` | string (0–300 chars) |  | Bounded current page title. |
 | `semanticText` | string (0–6000 chars) |  | Bounded visible semantic summar… |
 | `semanticTextKind` | enum: page-prose, control-labels, surface |  | What semanticText is: the page'… |
+| `challenge` | object {kind, handleTargetId, pictureTargetId, panelTargetId} |  | Present when the page shows a s… |
 | `activeSurface` | object {kind, label, closeTargetId} |  | Present when a dialog or panel… |
 | `omittedCandidates` | array of object {reason, hiddenBy, tag, text, inViewport} (≤ 40) |  | With diagnostics omitted-candid… |
 | `backgroundControlCount` | integer (0…∞) |  | With activeSurface: declared co… |
@@ -71,8 +72,7 @@ Bounded live page state and opaque semantic targets.
 | `dom` | object {format, mode, baseRevision, content, truncated, scope, …} |  | Optional bounded sanitized DOM… |
 | `region` | object {targetId, targets} |  | Present for a compact read limi… |
 | `warnings` | array of object {code, message, nextActions, repeated, count, nextSteps} (≤ 2) |  | REPEATED_RECORDS_USE_WIZARD: sw… |
-| `guidance` | object {evidenceGaps, recommendedObservation} |  | Optional owner-derived read-onl… |
-| … | 4 more fields in the contract | | |
+| … | 5 more fields in the contract | | |
 
 ## Result constraints
 

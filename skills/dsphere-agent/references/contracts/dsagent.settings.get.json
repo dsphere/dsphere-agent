@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Read Extension settings",
   "description": "Read the settings a person can change in the SidePanel and Options page, with their current values.",
-  "guidance": "Without workflowId: the Extension settings (export-directory, dom-training-export, trace-logs, intent-interpreter, ad-blocker-default, fallback-model, execution-memory, site-memory, site-notes, resource-pressure, site-knowledge, professional-mode, identity-providers, background-rendering, agent-challenge-walls, network-data, side-panel-auto-open, browser-monitor, sign-in-consent-dialogs, agent-account-confirmations, agent-scripts, chat-plan-approval, file-release-consent, agent-workflow-edits, chat-memory, failure-diagnostics, fast-mode, notification-channels, browsing-diagnostics, schedules, llm-models, chat-model, mail, dashboard-url). With workflowId from dsagent.workflows.list: that workflow's card settings (workflow-favorite, workflow-run-environment, workflow-name, workflow-sheet-binding, workflow-record-limits, workflow-monitors, workflow-run-inputs). Each section lists the operations dsagent.settings.update accepts and the parts only the person may change; a section the person lacks the SidePanel permission for, or whose owner is unreachable, reports unavailable instead of a value. API keys, secrets and account tags are never returned.",
+  "guidance": "Without workflowId: the Extension settings (export-directory, dom-training-export, trace-logs, intent-interpreter, ad-blocker-default, fallback-model, execution-memory, site-memory, site-notes, resource-pressure, site-knowledge, professional-mode, identity-providers, background-rendering, agent-challenge-walls, network-data, side-panel-auto-open, browser-monitor, sign-in-consent-dialogs, work-portal-add-offer, account-sign-in-cookie, agent-account-confirmations, agent-scripts, chat-plan-approval, file-release-consent, account-last-page, agent-workflow-edits, chat-memory, failure-diagnostics, fast-mode, notification-channels, browsing-diagnostics, account-sign-in-sites, schedules, llm-models, chat-model, mail, dashboard-url). With workflowId from dsagent.workflows.list: that workflow's card settings (workflow-favorite, workflow-run-environment, workflow-name, workflow-sheet-binding, workflow-record-limits, workflow-monitors, workflow-run-inputs). Each section lists the operations dsagent.settings.update accepts and the parts only the person may change; a section the person lacks the SidePanel permission for, or whose owner is unreachable, reports unavailable instead of a value. API keys, secrets and account tags are never returned.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -39,16 +39,20 @@
             "side-panel-auto-open",
             "browser-monitor",
             "sign-in-consent-dialogs",
+            "work-portal-add-offer",
+            "account-sign-in-cookie",
             "agent-account-confirmations",
             "agent-scripts",
             "chat-plan-approval",
             "file-release-consent",
+            "account-last-page",
             "agent-workflow-edits",
             "chat-memory",
             "failure-diagnostics",
             "fast-mode",
             "notification-channels",
             "browsing-diagnostics",
+            "account-sign-in-sites",
             "schedules",
             "llm-models",
             "chat-model",
@@ -65,7 +69,7 @@
           "description": "One section id."
         },
         "minItems": 1,
-        "maxItems": 41,
+        "maxItems": 45,
         "uniqueItems": true,
         "description": "Only these sections, all of the same scope; every section of the scope when absent."
       }
@@ -118,16 +122,20 @@
                 "side-panel-auto-open",
                 "browser-monitor",
                 "sign-in-consent-dialogs",
+                "work-portal-add-offer",
+                "account-sign-in-cookie",
                 "agent-account-confirmations",
                 "agent-scripts",
                 "chat-plan-approval",
                 "file-release-consent",
+                "account-last-page",
                 "agent-workflow-edits",
                 "chat-memory",
                 "failure-diagnostics",
                 "fast-mode",
                 "notification-channels",
                 "browsing-diagnostics",
+                "account-sign-in-sites",
                 "schedules",
                 "llm-models",
                 "chat-model",
@@ -1099,6 +1107,67 @@
             },
             {
               "type": "object",
+              "description": "Value shape of section work-portal-add-offer.",
+              "properties": {
+                "section": {
+                  "const": "work-portal-add-offer",
+                  "description": "Section work-portal-add-offer."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The add-to-Work offer settings.",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Whether a page of the person's own browser session that shows a signed-in account, on a site the person has no Work account for, offers at its top to add the site and that account to Work (default true). Tabs of a session group (a Work account open, a group session, an agent's named session) are never offered. Nothing is added before the person's own click."
+                    },
+                    "declinedSites": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 500,
+                      "description": "How many sites the person answered \"Don't ask for this site\" for (read only; reset forgets them)."
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "declinedSites"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
+              "description": "Value shape of section account-sign-in-cookie.",
+              "properties": {
+                "section": {
+                  "const": "account-sign-in-cookie",
+                  "description": "Section account-sign-in-cookie."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The sign-in cookie save switch.",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Whether, once a page of an application account reads as signed in in the account's own browser session, the account manager saves the site's cookies of the account's address (values with their domain, path, flags and expiry) as the account's saved cookie in its Work fingerprint record, so the account opens signed in from Work after a browser restart. Only when the person may change the account's fingerprint and Work's rules allow fingerprints, only over the cookie the record still holds, at most once a minute per account, and only when a sign-in cookie changed; never written to logs. Off, nothing is saved or refreshed; a cookie already saved is still loaded at sign-in (default true)."
+                    }
+                  },
+                  "required": [
+                    "enabled"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
               "description": "Value shape of section agent-account-confirmations.",
               "properties": {
                 "section": {
@@ -1203,6 +1272,33 @@
                   },
                   "required": [
                     "required"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
+              "description": "Value shape of section account-last-page.",
+              "properties": {
+                "section": {
+                  "const": "account-last-page",
+                  "description": "Section account-last-page."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The last-signed-in-page switch.",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Whether the account manager keeps, on this computer only, the page each application account was last read signed in on (query removed), and, when an account page lands on its site's sign-in page and that page asks for a sign-in, first opens that page so a sign-in that still holds is used; a saved sign-in cookie that was loaded also lands there. Off, nothing is kept or used and the kept pages are forgotten (default true). The kept pages are never returned here or sent anywhere."
+                    }
+                  },
+                  "required": [
+                    "enabled"
                   ]
                 }
               },
@@ -1461,7 +1557,7 @@
                   "properties": {
                     "recordingEnabled": {
                       "type": "boolean",
-                      "description": "Whether this browser keeps the account session records: what happens to the browser sessions of the signed-in member's application accounts (tabs, page addresses as host and path pattern, cookie names with their attributes, account opens and sign-outs). On by default. The records stay on this computer; they never hold a cookie value, page text, a login name or a full address."
+                      "description": "Whether this browser keeps the account session records: what happens to the browser sessions of the signed-in member's application accounts (tabs, page addresses as host and path pattern, cookie names with their attributes, account opens and sign-outs). Off by default (Janky 2026-12-02): watching the sessions costs the computer CPU while the person browses, so only a person who turns it on pays for it; while it is off, what it recorded (records, sign-outs and their questions) is deleted for every member of this browser. The records stay on this computer; they never hold a cookie value, page text, a login name or a full address."
                     },
                     "autoSendSignOut": {
                       "type": "boolean",
@@ -1476,6 +1572,87 @@
                     "recordingEnabled",
                     "autoSendSignOut",
                     "available"
+                  ]
+                }
+              },
+              "required": [
+                "section"
+              ]
+            },
+            {
+              "type": "object",
+              "description": "Value shape of section account-sign-in-sites.",
+              "properties": {
+                "section": {
+                  "const": "account-sign-in-sites",
+                  "description": "Section account-sign-in-sites."
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The approved sign-in sites of the person's applications on this computer.",
+                  "properties": {
+                    "apps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "One application of the person's organization with sign-in sites on this computer.",
+                        "properties": {
+                          "appId": {
+                            "type": "string",
+                            "minLength": 5,
+                            "maxLength": 100,
+                            "description": "The application's opaque id, as dsagent.accounts.* names it."
+                          },
+                          "appName": {
+                            "type": "string",
+                            "maxLength": 200,
+                            "description": "The application's name in Work."
+                          },
+                          "sites": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "description": "One site where the application's accounts may also sign in on this computer.",
+                              "properties": {
+                                "host": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 255,
+                                  "description": "The site's host, with a port when it has one; never a path."
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "enum": [
+                                    "person",
+                                    "trusted-redirect"
+                                  ],
+                                  "description": "How the site came to be allowed: person (the person answered \"Sign in on another site\") or trusted-redirect (an account open of the application was redirected there by the server, over https, from an address Work lists for it; that exact origin only)."
+                                }
+                              },
+                              "required": [
+                                "host",
+                                "source"
+                              ]
+                            },
+                            "maxItems": 8,
+                            "description": "The application's sign-in sites, newest first."
+                          }
+                        },
+                        "required": [
+                          "appId",
+                          "appName",
+                          "sites"
+                        ]
+                      },
+                      "maxItems": 200,
+                      "description": "Every visible application with sign-in sites on this computer: sites besides the addresses Work lists where its saved accounts may sign in. At most 8 per application; beyond it the oldest is dropped."
+                    }
+                  },
+                  "required": [
+                    "apps"
                   ]
                 }
               },
@@ -2641,7 +2818,7 @@
             }
           ]
         },
-        "maxItems": 41,
+        "maxItems": 45,
         "description": "Sections in the order the person meets them in the SidePanel."
       }
     },

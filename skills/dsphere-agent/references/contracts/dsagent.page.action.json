@@ -2248,6 +2248,38 @@
         "minimum": 0,
         "description": "Records the page shows (list items, rows, repeated cards), counted from rendered text whether or not they hold a control."
       },
+      "challenge": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "slider"
+            ],
+            "description": "slider: a picture with a piece to fit and a knob dragged along a track below it."
+          },
+          "handleTargetId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "The published target of the knob a person drags along the track: dsagent.page.action drag takes it (with a delta of how far to move). Absent when this read could not publish the knob."
+          },
+          "pictureTargetId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "The published target of the check's picture (the piece and the slot it fits): dsagent.page.visual.observe with this targetId crops to it. Absent when this read could not publish the picture."
+          },
+          "panelTargetId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "The published target of the panel that holds the picture and the knob, when the panel is a target of its own; usually absent."
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false,
+        "description": "Present when the page shows a slider check, found by its structure alone (a panel with a check-sized picture and a knob at the start of a track along it): its parts named by the target ids this read published, so you can look at the picture and drag the knob without a find first. It is evidence, a hint: you still decide whether it is a check and what to do; absent when the page shows none."
+      },
       "pageMessages": {
         "type": "array",
         "maxItems": 4,

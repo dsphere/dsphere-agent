@@ -4,7 +4,7 @@
   "version": 1,
   "title": "Observe browser page visually",
   "description": "Return one bounded JPEG of the viewport or one opaque target as MCP image content. No watermark by default; external agents may explicitly select watermark.fields. Use only when text evidence is insufficient; never use the image as an action coordinate source.",
-  "guidance": "Watermarks are per request: omit watermark or use false for the original image. Select exactly watermark.fields, for example [\"timestamp\"] or [\"logo\", \"time\", \"ip\"]. Logo is optional too; never add unrequested fields or carry a selection to the next call. The frosted overlay stays inside the original bottom edge without changing dimensions, CSS scale or target coordinates. Values come from the browser environment; unavailable values show unknown. IP and location describe the captured webpage's verifiable proxy exit. Use compact and target structure evidence first; the image is visual evidence, never an action coordinate source.",
+  "guidance": "Watermarks are per request: omit watermark or use false for the original image. Select exactly watermark.fields, for example [\"timestamp\"] or [\"logo\", \"time\", \"ip\"]. Logo is optional too; never add unrequested fields or carry a selection to the next call. The frosted overlay stays inside the original bottom edge without changing dimensions, CSS scale or target coordinates. Values come from the browser environment; unavailable values show unknown. IP and location describe the captured webpage's verifiable proxy exit. ruler: true (target crops only) draws a ruler along the top edge of the crop, inside the image: numbers are CSS px from the left edge of the target, so on a slider puzzle the gap left minus the piece left read on it is the drag delta.dx. Use compact and target structure evidence first; the image is visual evidence, never an action coordinate source.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -25,6 +25,10 @@
         "minLength": 1,
         "maxLength": 128,
         "description": "Optional target id a reply gave you. When present, the Extension computes a target-local crop; callers cannot provide coordinates."
+      },
+      "ruler": {
+        "type": "boolean",
+        "description": "Optional, default false; only with targetId (refused without one). True draws a thin semi-transparent ruler along the top edge of the target crop, inside the image (same dimensions): its numbers are CSS px from the target box's left edge (0 there), a tick every 10 and a number every 50. For a slider puzzle, the gap's left edge minus the piece's left edge read on it is the drag delta.dx."
       },
       "watermark": {
         "description": "External agents only. Omit or false for the original image. Example: {\"fields\":[\"timestamp\"]} displays only the millisecond timestamp; no logo, URL or other fields are added implicitly.",
@@ -274,6 +278,47 @@
             ],
             "additionalProperties": false,
             "description": "Embedded documents shown and masked."
+          },
+          "ruler": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "css-px"
+                ],
+                "description": "The ruler counts CSS pixels, the unit of drag.delta.dx and action offsets."
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "target-left"
+                ],
+                "description": "Its 0 is the left edge of the target box (targetRect.x in the image); numbers left of it are negative."
+              },
+              "tickCssPx": {
+                "type": "integer",
+                "enum": [
+                  10
+                ],
+                "description": "CSS pixels between two neighbouring ticks."
+              },
+              "labelCssPx": {
+                "type": "integer",
+                "enum": [
+                  50
+                ],
+                "description": "CSS pixels between two numbered long ticks."
+              }
+            },
+            "required": [
+              "unit",
+              "origin",
+              "tickCssPx",
+              "labelCssPx"
+            ],
+            "additionalProperties": false,
+            "description": "Present only when ruler: true drew a ruler on this target crop."
           }
         },
         "required": [

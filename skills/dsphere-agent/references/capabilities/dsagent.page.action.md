@@ -107,13 +107,13 @@ Verified action receipt: a delta of the page the action left in place, or the co
 | `semanticTextTruncated` | enum: true |  | With a new page's c… |
 | `activeSurface` | object {kind, label, closeTargetId} |  | Present when a dial… |
 | `visibleRecordCount` | integer (0…∞) |  | Records the page sh… |
+| `challenge` | object {kind, handleTargetId, pictureTargetId, panelTargetId} |  | Present when the pa… |
 | `pageMessages` | array of string (0–160 chars) (≤ 4) |  | What the page says… |
 | `documentStatus` | integer (100…599) |  | HTTP status of the… |
 | `pageMetrics` | object {viewportWidth, viewportHeight, scrollX, scrollY, pixelsAbove, pixelsBelow} |  | With a new page's c… |
 | `contentVerified` | boolean |  | Optional receipt fl… |
 | `effect` | object {kind, confidence, evidence, surfaceId, closeTargetId, message} |  | What the page did a… |
-| `hover` | object {entered, pointerAlreadyInside, cssHoverRulesApplied} |  | What the pointer di… |
-| … | 34 more fields in the contract | | |
+| … | 35 more fields in the contract | | |
 
 ## Result constraints
 

@@ -67,6 +67,7 @@ The opened page and its first compact view (absent when the page could not be re
 | `semanticTextTruncated` | enum: true |  | Present when the page has more text than semant… |
 | `activeSurface` | object {kind, label, closeTargetId} |  | Present when a dialog or panel bounds the targe… |
 | `visibleRecordCount` | integer (0…∞) |  | Records the page shows (list items, rows, repea… |
+| `challenge` | object {kind, handleTargetId, pictureTargetId, panelTargetId} |  | Present when the page shows a slider check, fou… |
 | `pageMessages` | array of string (0–160 chars) (≤ 4) |  | What the page says in its alert, status and liv… |
 | `documentStatus` | integer (100…599) |  | HTTP status of the loaded document (404, 429, 5… |
 | `pageMetrics` | object {viewportWidth, viewportHeight, scrollX, scrollY, pixelsAbove, pixelsBelow} |  | Viewport and scroll metrics used for bounded na… |
