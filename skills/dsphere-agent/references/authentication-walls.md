@@ -63,6 +63,17 @@ that it is gone; it never skips the checkpoint. Keep the execution and its origi
 after the wall clears. If its idle lease was released, adopt the existing wizard with `adoptActive:true`; preserve its main
 and detail record limits (for example 3 records and at most 10 child records per record), fields and options.
 
+## A page that only says its sign-in is missing (`notice: sign-in-missing`)
+
+Some applications opened by their address show one line, such as "sign-in state is empty" or "Not signed in", or a short
+error body, and no form. That page is no wall: `authentication` reads `{"status": "no-wall", "notice": "sign-in-missing"}`,
+nothing waits on anyone and no sign-in sheet opens, while `browserSession.state` may read `sign-in-required` for the site.
+Both are right: the site wants a sign-in, and the page offers no way to give it. Do not wait for a wall to clear, type
+anything, or hand the page to the person. Go on through the application's own entrance (its home or sign-in address, or
+the link the portal or merchant center opens it by), or through the account sign-in owner (`dsagent.page.open` with
+`accountId`, or `dsagent.accounts.open`). Then read the page again. A page that only mentions signing in (a comment, a
+guest feed with a sign-in button) carries no notice.
+
 ## A wall that is clearly wrong
 
 DSphere can read a wall where none stands, for example a public home page whose box of links leads to separate

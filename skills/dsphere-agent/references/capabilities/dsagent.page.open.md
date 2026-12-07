@@ -33,7 +33,7 @@ The page to open and where.
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Na… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one result only, no workflow kept. C… |
-| `waitUntil` | enum: settled |  | Optional: settled waits up to 10 s for the open… |
+| `waitUntil` | enum: settled |  | Optional: settled waits up to 10 s, as dsagent.… |
 
 ## Input constraints
 
@@ -59,7 +59,8 @@ The opened page and its first compact view (absent when the page could not be re
 | `rendered` | boolean |  | False when the browser is not drawing the page… |
 | `settled` | boolean |  | With waitUntil settled: whether the page went q… |
 | `recording` | object {status, keepWorkflow, answeredBy, endedBy, requestId, wizardId, …} |  | Task recording choice. While pending or startin… |
-| `browserSession` | object {session, site, state, accountLabel, observedAccountLabel, otherSignedInSessions} |  | The browser session this page opened in and the… |
+| `browserSession` | object {session, site, state, accountLabel, observedAccountLabel, otherSignedInSessions, …} |  | The browser session this page opened in and the… |
+| `nextActions` | array of object {tool, method, args} (≤ 3) |  | Only when browserSession says this session need… |
 | `siteKnowledge` | object {site, controls, reading, pitfalls, states, personNote, …} |  | What earlier runs learned about this site: know… |
 | `change` | enum: full, delta, unchanged |  | full: the targets are the page's whole on-scree… |
 | `semanticText` | string (0–6000 chars) |  | The start of the page's visible text (up to 200… |
@@ -76,7 +77,7 @@ The opened page and its first compact view (absent when the page could not be re
 | `warnings` | array of object {code, message, nextActions} (≤ 1) |  | Typed advice from DSphere, never page text. STE… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription st… |
 | `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and… |
-| `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft} |  | The sign-in monitor's verdict on the page: stat… |
+| `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft, …} |  | The sign-in monitor's verdict on the page: stat… |
 | `liveScript` | enum: allowed, not-allowed |  | Fast-mode tasks only: whether page.evaluate() i… |
 | `liveScriptReason` | enum (8 values, listed under Constraints) |  | With liveScript not-allowed: why. switch-off: t… |
 | `siteResponsiveness` | object {verdict, reason, host, medianWaitMs, stalledRequests, failedRequests, …} |  | Present only while something is wrong with how… |

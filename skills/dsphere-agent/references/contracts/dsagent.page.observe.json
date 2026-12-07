@@ -58,7 +58,7 @@
           "compact",
           "full"
         ],
-        "description": "full adds hidden same-origin links and data tables (default compact). They are hiddenLinks, up to 20, and tables, up to 4, 12 columns, 8 rendered rows each, under the result byte budget; what does not fit is dropped whole and named in truncation.detailDropped."
+        "description": "full adds hidden same-origin links and the data tables near the viewport (default compact). They are hiddenLinks, up to 20, and tables, up to 4, 12 columns, 8 rendered rows each, under the result byte budget; what does not fit is dropped whole and named in truncation.detailDropped."
       }
     },
     "required": [
@@ -512,7 +512,7 @@
       "tables": {
         "type": "array",
         "maxItems": 4,
-        "description": "With detail full: the page's data tables, largest first, bounded: columns, rendered rows and what sideways scrolling clips.",
+        "description": "With detail full: the data tables near the viewport (the reach of the targets), largest first, bounded: columns, rendered rows and what sideways scrolling clips. Scroll to bring a table farther down into reach.",
         "items": {
           "type": "object",
           "properties": {
@@ -2554,6 +2554,14 @@
             "minimum": 0,
             "maximum": 12,
             "description": "Compatibility advisory attempt counter. Zero does not refuse actions or transfer the wall to the person."
+          },
+          "notice": {
+            "type": "string",
+            "enum": [
+              "sign-in-missing",
+              "verification-pending"
+            ],
+            "description": "With status no-wall only: what the page states although it is no wall. sign-in-missing: the page only says its sign-in is missing or has expired (one line, or a short error body), or the site sent the address asked for to a page whose only own action is a link to sign in (perhaps beside one to create an account); either way the page offers nothing to sign in with on it. Nothing waits on anyone and no sign-in sheet opens, but the site wants a sign-in: do not wait for a wall to clear or hand it to the person. Go on through the entrance of the application itself (its home or sign-in address, or the link the site or portal opens it by), or through the account sign-in owner (dsagent.page.open with accountId, or dsagent.accounts.open), then read the page again. verification-pending: the site is running a human check in place of the requested page (it answered the address with its own check route and shows nothing else). It is no wall and nothing to solve: wait for the address to change, then ask the person."
           }
         },
         "required": [

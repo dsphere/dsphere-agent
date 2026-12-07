@@ -675,7 +675,7 @@
                     "authentication-cleared",
                     "download"
                   ],
-                  "description": "The dsagent.page.wait condition, on the page the action left: revision-changed (from the revision you acted on), target-present, target-absent, target-enabled, target-disabled (targetId), text-present, text-absent (text), url-changed, surface-closed (surfaceId), authentication-cleared, download (a file the page saves later), settled. Prefer one that names the result: settled waits for the whole page to go quiet, slow on a busy form."
+                  "description": "The dsagent.page.wait condition, on the page the action left: revision-changed (from the revision you acted on), target-present, target-absent, target-enabled, target-disabled (targetId), text-present, text-absent (text), url-changed, surface-closed (surfaceId), authentication-cleared, download (a file the page saves later), settled. Prefer one that names the result: settled waits until the page stops changing and the requests your latest action started finish, not for data the page loads by itself, and is slow on a busy form."
                 },
                 "timeoutMs": {
                   "type": "integer",
@@ -1466,6 +1466,26 @@
                 "minimum": 0,
                 "maximum": 600000,
                 "description": "How long the target was waited for before the refusal, as details.waitedMs."
+              },
+              "coveredBy": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "For covered: the target of your read over it, as details.coveredBy; close or move that one first."
+              },
+              "coveredBySurface": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "For covered: the kind of layer over it, as details.coveredBySurface (native-modal, semantic-dialog, unmarked-overlay)."
+              },
+              "takenBy": {
+                "type": "string",
+                "maxLength": 64,
+                "description": "For container-takes-pointer: the target of your read that takes the pointer for it, as details.takenBy; act on that one, or use the keyboard."
+              },
+              "hiddenBy": {
+                "type": "string",
+                "maxLength": 24,
+                "description": "For hidden: which check found it not drawn (display, visibility, transparent, native-select), as details.hiddenBy."
               }
             },
             "additionalProperties": false,
@@ -4845,6 +4865,14 @@
             "minimum": 0,
             "maximum": 12,
             "description": "Compatibility advisory attempt counter. Zero does not refuse actions or transfer the wall to the person."
+          },
+          "notice": {
+            "type": "string",
+            "enum": [
+              "sign-in-missing",
+              "verification-pending"
+            ],
+            "description": "With status no-wall only: what the page states although it is no wall. sign-in-missing: the page only says its sign-in is missing or has expired (one line, or a short error body), or the site sent the address asked for to a page whose only own action is a link to sign in (perhaps beside one to create an account); either way the page offers nothing to sign in with on it. Nothing waits on anyone and no sign-in sheet opens, but the site wants a sign-in: do not wait for a wall to clear or hand it to the person. Go on through the entrance of the application itself (its home or sign-in address, or the link the site or portal opens it by), or through the account sign-in owner (dsagent.page.open with accountId, or dsagent.accounts.open), then read the page again. verification-pending: the site is running a human check in place of the requested page (it answered the address with its own check route and shows nothing else). It is no wall and nothing to solve: wait for the address to change, then ask the person."
           }
         },
         "required": [

@@ -77,7 +77,7 @@ Receipts of the executed steps and the compact view of the page the sequence end
 | `final` | object {pageSurfaces, motion, focusedCaret, framePageSurfaces, pageSurfacesUnchanged, timing, …} |  | Verified action rec… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this c… |
 | `task` | object {speed, speedSetBy, warnings} |  | Present on the call… |
-| `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft} |  | The sign-in monitor… |
+| `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft, …} |  | The sign-in monitor… |
 | `situation` | enum (13 values, listed under Constraints) |  | What unexpected hap… |
 | `siteResponsiveness` | object {verdict, reason, host, medianWaitMs, stalledRequests, failedRequests, …} |  | Present only while… |
 

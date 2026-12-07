@@ -240,7 +240,7 @@
       "hint": {
         "type": "string",
         "maxLength": 160,
-        "description": "Present only on a failed finish whose reason was missing or not a listed word: the finish is recorded all the same; name one of the listed reasons next time."
+        "description": "Present only on a failed finish whose reason was missing or not a listed word, or was not-supported without missingArea: the finish is recorded all the same; name the missing word next time."
       },
       "heldPages": {
         "type": "array",

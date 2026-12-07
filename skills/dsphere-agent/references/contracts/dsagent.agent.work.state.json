@@ -279,6 +279,11 @@
               "type": "string",
               "maxLength": 128,
               "description": "The run it is in."
+            },
+            "handoffId": {
+              "type": "string",
+              "maxLength": 128,
+              "description": "The repair handoff the run waits on you with: read it with dsagent.execution.handoff.get, then answer it. A run another connection of your client started is not in your runs: pass the runToken its start returned to take it over."
             }
           }
         }
@@ -380,7 +385,7 @@
           "changes",
           "nextActions"
         ],
-        "description": "Never on this read: the note any other reply carries, once, when your task changed since your last call. Act on it before your next step.",
+        "description": "Never on this read: the note any other reply carries, once, when your task changed since your last call; a run of yours, or of another connection of your client, whose repair handoff waits on you is named on every reply until it is answered. Act on it before your next step.",
         "properties": {
           "state": {
             "type": "string",
@@ -461,6 +466,11 @@
                   "type": "string",
                   "maxLength": 128,
                   "description": "The run it is in."
+                },
+                "handoffId": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "description": "The repair handoff the run waits on you with: read it with dsagent.execution.handoff.get, then answer it. A run another connection of your client started is not in your runs: pass the runToken its start returned to take it over."
                 },
                 "endReason": {
                   "type": "string",

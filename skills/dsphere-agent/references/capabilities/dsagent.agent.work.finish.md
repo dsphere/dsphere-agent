@@ -50,7 +50,7 @@ The recorded terminal outcome of this task, and what keep closed.
 | `keptPages` | array of string (0–128 chars) (≤ 32) |  | With keep: the kept pages that are this task's and still open; a name that is not one is left out. |
 | `run` | object {pages, steps, notes} |  | With compileRun: the task's verified steps as replay scripts. |
 | `siteKnowledgeAsk` | object {note, sites} |  | Present (on the reply that hands the task its data, and on the finish) when this task used a site no earlier run taught… |
-| `hint` | string (0–160 chars) |  | Present only on a failed finish whose reason was missing or not a listed word: the finish is recorded all the same; nam… |
+| `hint` | string (0–160 chars) |  | Present only on a failed finish whose reason was missing or not a listed word, or was not-supported without missingArea… |
 | `heldPages` | array of string (0–128 chars) (≤ 64) |  | With keep, when any: the task's pages left open because something still holds them, such as a sign-in or verification w… |
 
 ## Guidance

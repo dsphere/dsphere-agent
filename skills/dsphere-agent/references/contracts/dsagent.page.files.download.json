@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Download page files or images",
   "description": "Save detected files or images through the DSphere file API to the user export folder first, allowing browser downloads only after that route is unavailable or fails, by fileId from the latest dsagent.page.files.detect (at most 50 per call).",
-  "guidance": "Only http and https addresses download; the result lists the fileIds that did not, and one file that cannot be saved does not stop the others. The result includes each confirmed saved filePath. Explicitly tell the person where the files reside; browser fallback paths include actual duplicate numbering. Requires an idempotency key: repeating a key with the same files returns the first result without downloading again.",
+  "guidance": "Only http and https addresses download; the result lists the fileIds that did not, and one file that cannot be saved does not stop the others. The result includes each confirmed saved filePath, also when the call's time ends while saving (the file then being saved is listed unconfirmed). Explicitly tell the person where the files reside; browser fallback paths include actual duplicate numbering. Requires an idempotency key: repeating a key with the same files returns the first result without downloading again.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -117,9 +117,10 @@
                 "not-detected",
                 "not-http",
                 "save-failed",
-                "not-started"
+                "not-started",
+                "unconfirmed"
               ],
-              "description": "not-detected: the latest detect of the page has no such fileId (detect again); not-http: the address is not http or https; save-failed: the save could not be confirmed; not-started: the call ended first (call again with these files and a new key)."
+              "description": "not-detected: the latest detect of the page has no such fileId (detect again); not-http: the address is not http or https; save-failed: the save could not be confirmed; not-started: the call ended first (call again with these files and a new key); unconfirmed: the time of the call ended while this file was being saved, so it may still appear: look for it beside the saved files, or in the browser downloads, before saving it again."
             }
           }
         }

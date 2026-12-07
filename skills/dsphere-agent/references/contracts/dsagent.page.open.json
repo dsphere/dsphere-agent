@@ -107,7 +107,7 @@
         "enum": [
           "settled"
         ],
-        "description": "Optional: settled waits up to 10 s for the opened page to go quiet. The result then reads its revision, as dsagent.page.wait until settled would. Omit to answer as soon as the page loaded."
+        "description": "Optional: settled waits up to 10 s, as dsagent.page.wait until settled does, for the opened page to stop changing. It does not wait for requests the page makes by itself (its own load, data it fetches later): wait for target-present or text-present of what you need. The result then reads its revision. Omit to answer as soon as the page loaded."
       }
     },
     "required": [
@@ -215,7 +215,7 @@
           "site",
           "otherSignedInSessions"
         ],
-        "description": "The browser session this page opened in and the sign-in evidence DSphere holds for its site there, so no dsagent.browser.sessions.list is needed before an ordinary task. Call that list (with site) only when the task names an application account, or when state is not signed-in and otherSignedInSessions is above 0: then open the page in the listed signed-in session instead. Evidence, not proof: a wall on the page still goes to the person as usual. Absent when the site has no web address or the catalog could not be read in time.",
+        "description": "The browser session this page opened in and the sign-in evidence DSphere holds for its site there, so no dsagent.browser.sessions.list is needed before an ordinary task. Call that list (with site) only when the task names an application account, or when state is not signed-in and otherSignedInSessions is above 0 (with state sign-in-required, nextActions in this reply names that call): then open the page in the listed signed-in session instead. Evidence, not proof: a wall on the page still goes to the person as usual. Absent when the site has no web address or the catalog could not be read in time.",
         "properties": {
           "session": {
             "type": "object",
@@ -248,6 +248,42 @@
             "type": "integer",
             "minimum": 0,
             "description": "How many other browser sessions hold signed-in evidence for this site; dsagent.browser.sessions.list with site names them."
+          },
+          "savedAccounts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Only when this page reports a sign-in wall: how many enabled saved accounts the account manager holds for this site (a count, no names). Above 0: dsagent.accounts.list names them, and a page opened with accountId signs in with one. 0: no saved account fits, so the sign-in goes to the person. Absent beside any other page, or when the list could not be read in time."
+          }
+        }
+      },
+      "nextActions": {
+        "type": "array",
+        "maxItems": 3,
+        "description": "Only when browserSession says this session needs a sign-in (state sign-in-required) while otherSignedInSessions is above 0: dsagent.browser.sessions.list with this site, which names the signed-in sessions. Pick the session the task fits and open the url there; nothing is chosen for you.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "args"
+          ],
+          "description": "One call to make next: send it as it stands; replace a <name> placeholder with that id from your latest results.",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "The MCP tool to call (dsagent_read for reads, dsagent_invoke for effects, or a dsagent_* tool)."
+            },
+            "method": {
+              "type": "string",
+              "maxLength": 96,
+              "description": "The dsagent.* method to pass to that tool, when one applies."
+            },
+            "args": {
+              "type": "object",
+              "description": "The args for that call, already filled with the ids you hold; add an idempotencyKey for an effect."
+            }
           }
         }
       },
@@ -1529,6 +1565,14 @@
             "minimum": 0,
             "maximum": 12,
             "description": "Compatibility advisory attempt counter. Zero does not refuse actions or transfer the wall to the person."
+          },
+          "notice": {
+            "type": "string",
+            "enum": [
+              "sign-in-missing",
+              "verification-pending"
+            ],
+            "description": "With status no-wall only: what the page states although it is no wall. sign-in-missing: the page only says its sign-in is missing or has expired (one line, or a short error body), or the site sent the address asked for to a page whose only own action is a link to sign in (perhaps beside one to create an account); either way the page offers nothing to sign in with on it. Nothing waits on anyone and no sign-in sheet opens, but the site wants a sign-in: do not wait for a wall to clear or hand it to the person. Go on through the entrance of the application itself (its home or sign-in address, or the link the site or portal opens it by), or through the account sign-in owner (dsagent.page.open with accountId, or dsagent.accounts.open), then read the page again. verification-pending: the site is running a human check in place of the requested page (it answered the address with its own check route and shows nothing else). It is no wall and nothing to solve: wait for the address to change, then ask the person."
           }
         },
         "required": [

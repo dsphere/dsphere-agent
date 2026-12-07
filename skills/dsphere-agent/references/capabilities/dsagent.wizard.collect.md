@@ -65,13 +65,14 @@ The rows read, or why the read stopped or is still running.
 | `status` | string (0–32 chars) |  | ended: the run's end status (failed, stopped, partial, …). |
 | `paused` | boolean |  | running: the run paused for a repair or a sign-in wall; dsagent.execution.wait says what it needs. |
 | `waitedMs` | integer (0…∞) |  | How long this call waited for the run. |
-| `reason` | enum (20 values, listed under Constraints) |  | stopped: why (the wizard auto stop reasons; fields-not-found, fields-ambiguous, region-mismatch and choose-source are t… |
+| `reason` | enum (21 values, listed under Constraints) |  | stopped: why (the wizard auto stop reasons; fields-not-found, fields-ambiguous, region-mismatch and choose-source are t… |
 | `stoppedAt` | string (0–64 chars) |  | stopped: the pending wizard choice it stopped at. |
 | `fieldResults` | array of object {name, status, optionId, matchedLabel, sample, source, …} (≤ 20) |  | How each wanted field mapped, once the fields were decided. |
 | `missingFields` | array of string (0–60 chars) (≤ 20) |  | Your fields the page showed no value source for (fieldResults not-found): null on every row. Report them as not collect… |
 | `wizardId` | string (0–36 chars) |  | stopped: the wizard, now yours to continue or cancel. |
 | `wizardToken` | string (0–128 chars) |  | stopped: its ownership token; pass it with every dsagent.wizard.* call. |
 | `wizard` | object |  | stopped: the wizard state as dsagent.wizard.state returns it (pendingChoice, lastEndpoint, authentication, nextActions). |
+| `hint` | string (0–800 chars) |  | stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsage… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |
 | `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at. |
 
@@ -79,7 +80,7 @@ The rows read, or why the read stopped or is still running.
 
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
-- `reason`: one of `wall`, `awaiting-page`, `taken-over`, `step-failed`, `detection-endpoint`, `no-data`, `no-recommendation`, `ambiguous-source`, `no-fields`, `fields-truncated`, `detail-pages-requested`, `name-required`, `not-auto-choice`, `changed`, `no-progress`, `time-budget`, `fields-not-found`, `fields-ambiguous`, `region-mismatch`, `choose-source`
+- `reason`: one of `wall`, `awaiting-page`, `taken-over`, `step-failed`, `detection-endpoint`, `no-data`, `no-recommendation`, `ambiguous-source`, `no-fields`, `fields-truncated`, `detail-pages-requested`, `name-required`, `not-auto-choice`, `changed`, `no-progress`, `time-budget`, `link-by-click`, `fields-not-found`, `fields-ambiguous`, `region-mismatch`, `choose-source`
 
 ## Guidance
 

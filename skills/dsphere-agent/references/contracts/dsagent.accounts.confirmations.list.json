@@ -116,7 +116,7 @@
                 },
                 "operationId": {
                   "type": "string",
-                  "description": "The account write that opened the sheet; absent for an account open's sign-in-site question.",
+                  "description": "The account write that opened the sheet.",
                   "maxLength": 100
                 },
                 "operation": {
@@ -128,27 +128,6 @@
                   "type": "string",
                   "description": "The account, device or application the sheet names.",
                   "maxLength": 200
-                },
-                "signInSite": {
-                  "type": "object",
-                  "description": "An account open's question whether the application may sign in on a site it does not list.",
-                  "properties": {
-                    "application": {
-                      "type": "string",
-                      "description": "Application name.",
-                      "maxLength": 200
-                    },
-                    "site": {
-                      "type": "string",
-                      "description": "Site host.",
-                      "maxLength": 253
-                    }
-                  },
-                  "required": [
-                    "application",
-                    "site"
-                  ],
-                  "additionalProperties": false
                 }
               },
               "required": [

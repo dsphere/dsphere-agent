@@ -114,7 +114,9 @@
               "recovery-snapshot-missing",
               "unclassified",
               "confirmation-declined",
-              "confirmation-expired"
+              "confirmation-expired",
+              "upload-not-placed",
+              "account-not-available"
             ],
             "description": "The typed execution endpoint the block failed on. With stepPoint (no block failed): the endpoint the run ends on if you never continue it."
           },
@@ -128,7 +130,7 @@
           },
           "endpointDetails": {
             "type": "object",
-            "description": "Value-free scalars about the endpoint (navigation failureClass, readiness phase and reason, timeout, lookalikes, effect), as terminal runs report them. For block-timeout they say why the block took that long: timeoutMs, attempts and waitingOn (the page command it still waited on). For traversal-budget-exhausted: the dimension, and resumeCursor when a retry continues the read from where it paused. For unclassified: errorName, the class name of what was thrown (Error, TypeError, ...; other when it was no error object). For local-save-failed (kind checkpoint): the progress of the loop item could not be saved on this machine (reason store-unavailable, size-limit, not-serializable or write-failed), so the item stays where it was. For config-invalid of kind run-address: a URL parameter filled from run data in a run an agent started is no http(s) address (reason empty, scheme, malformed, credentials, template or too-long)."
+            "description": "Value-free scalars about the endpoint (navigation failureClass, readiness phase and reason, timeout, lookalikes, effect), as terminal runs report them. For block-timeout they say why the block took that long: timeoutMs, attempts and waitingOn (the page command it still waited on). For traversal-budget-exhausted: the dimension, and resumeCursor when a retry continues the read from where it paused. For unclassified: errorName, the class name of what was thrown (Error, TypeError, ...; other when it was no error object). For local-save-failed (kind checkpoint): the progress of the loop item could not be saved on this machine (reason store-unavailable, size-limit, not-serializable or write-failed), so the item stays where it was. For config-invalid of kind run-address: a URL parameter filled from run data in a run an agent started is no http(s) address (reason empty, scheme, malformed, credentials, template or too-long). For target-covered of kind covered, surface: covered (endpoint target-covered of a list read: the list is on the page behind an open surface, so the step read none of its rows): what stood over the list, one word. native-modal: the browser's own modal dialog, the rest of the page inert; semantic-dialog: a dialog the page marks as one. Both are real page dialogs: close it on the run page with its own close or cancel control, then retry. unmarked-overlay: a layer the page does not mark as a dialog that the run took as covering the list; observe the run page before closing anything, it may be a banner or panel rather than a dialog. Never the surface's text or a selector."
           },
           "nodeId": {
             "type": "string",

@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.1.1"
+  version: "2.1.2"
   specification: "https://agentskills.io/specification"
 ---
 

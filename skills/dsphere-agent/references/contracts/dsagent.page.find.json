@@ -4,7 +4,7 @@
   "version": 1,
   "title": "Find browser page targets",
   "description": "Find the current page targets that read as a short query (a visible label, a placeholder, the name of the row a control sits in), best first, at the current page revision; the whole document is searched, not only what is on screen, and a found control off screen is scrolled to when acted on; while…",
-  "guidance": "Find the current page targets that read as a short query (a visible label, a placeholder, the name of the row a control sits in), best first, at the current page revision; the whole document is searched, not only what is on screen, and a found control off screen is scrolled to when acted on; while a dialog or panel is the active surface only its targets are searched, and activeSurface names it and counts the matches behind it. Use it instead of scanning a long observation or guessing: the result carries the revision and target ids dsagent.page.action accepts. With includeText it also finds the text the page shows (a heading, a paragraph, a date or time beside a table) as kind extractable with no actions, for dsagent.wizard.pick to pick a field by the text it shows (pagePick.includeText of the wizard state asks for it). With includeImages it also lists the pictures the page shows, largest first, for dsagent.wizard.pick to pick a picture such as the main gallery image of a product (pagePick.includeImages asks for it). Read-only; it never returns selectors.",
+  "guidance": "Find the current page targets that read as a short query (a visible label, a placeholder, the name of the row a control sits in), best first, at the current page revision; the whole document is searched, not only what is on screen, and a found control off screen is scrolled to when acted on; while a dialog or panel is the active surface only its targets are searched, and activeSurface names it, counts the matches behind it and gives the control that closes it (closeTargetId) when one is found. Use it instead of scanning a long observation or guessing: the result carries the revision and target ids dsagent.page.action accepts. With includeText it also finds the text the page shows (a heading, a paragraph, a date or time beside a table) as kind extractable with no actions, for dsagent.wizard.pick to pick a field by the text it shows (pagePick.includeText of the wizard state asks for it). With includeImages it also lists the pictures the page shows, largest first, for dsagent.wizard.pick to pick a picture such as the main gallery image of a product (pagePick.includeImages asks for it). Read-only; it never returns selectors.",
   "inputSchema": {
     "examples": [
       {
@@ -138,6 +138,11 @@
             "type": "integer",
             "minimum": 0,
             "description": "Controls behind the surface that read as the query: they are not returned. Finish or close the surface (for example a login panel) to reach them; they are not gone."
+          },
+          "closeTargetId": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "The target that closes the surface (its close control), as dsagent.page.observe gives it, when the shared close discovery finds one: click it at this revision to leave the surface; absent when none was found."
           }
         },
         "required": [
@@ -632,6 +637,14 @@
             "minimum": 0,
             "maximum": 12,
             "description": "Compatibility advisory attempt counter. Zero does not refuse actions or transfer the wall to the person."
+          },
+          "notice": {
+            "type": "string",
+            "enum": [
+              "sign-in-missing",
+              "verification-pending"
+            ],
+            "description": "With status no-wall only: what the page states although it is no wall. sign-in-missing: the page only says its sign-in is missing or has expired (one line, or a short error body), or the site sent the address asked for to a page whose only own action is a link to sign in (perhaps beside one to create an account); either way the page offers nothing to sign in with on it. Nothing waits on anyone and no sign-in sheet opens, but the site wants a sign-in: do not wait for a wall to clear or hand it to the person. Go on through the entrance of the application itself (its home or sign-in address, or the link the site or portal opens it by), or through the account sign-in owner (dsagent.page.open with accountId, or dsagent.accounts.open), then read the page again. verification-pending: the site is running a human check in place of the requested page (it answered the address with its own check route and shows nothing else). It is no wall and nothing to solve: wait for the address to change, then ask the person."
           }
         },
         "required": [

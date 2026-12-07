@@ -20,6 +20,10 @@ Use the existing account owner for credentials (for example page.open with an au
 Inspect and operate supported controls, or offer manual help. Yield during manual typing and honor explicit stop.
 Notify and Resume do not revoke the agent’s access. Continue collection only after a fresh no-wall verdict.
 
+A page that only says its sign-in is missing, with nothing to sign in with, is no wall and names no situation:
+`"authentication": {"status": "no-wall", "notice": "sign-in-missing"}`. Do not wait or hand it to the person; open the
+application through its own entrance or the account sign-in owner (page.open `accountId`, accounts.open), then read again.
+
 ## challenge
 
 A verification check you may try yourself (`waitingOn: "agent"`).

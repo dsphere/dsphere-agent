@@ -1,46 +1,46 @@
 {
   "schemaVersion": 1,
   "channelSchemaVersion": 1,
-  "skillVersion": "2.1.1",
-  "nativeVersion": "2.1.1",
-  "sourceCommit": "32efbffcc2b91535d8c1bb8276b1fae8b85a5035",
+  "skillVersion": "2.1.2",
+  "nativeVersion": "2.1.2",
+  "sourceCommit": "462355a247a8c45cf416f954e2c0f741463df228",
   "sourceDirty": false,
-  "builtAt": "2026-12-04T11:19:04.187Z",
+  "builtAt": "2026-12-07T13:59:37.976Z",
   "artifacts": [
     {
       "path": "windows-x64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "amd64",
-      "size": 29487592,
-      "sha256": "f17f8dc318977451a1d0ad588faedec7fad35cda1eb35be8d19189ed518fa171"
+      "size": 29499368,
+      "sha256": "2f8acaeb49f442b1a26686f5b639123a94686e3af8484bdfff54812c2ede6b20"
     },
     {
       "path": "windows-x86/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "386",
-      "size": 28486120,
-      "sha256": "ed6b07aa7ceaea613742016cd1bf0d783331463ef2f33469555c74d30a7d396a"
+      "size": 28496360,
+      "sha256": "cb4e278913e8a81d924bbf5b8cf48aeeb8a3f0a1be924d47c743b4b47c879e61"
     },
     {
       "path": "windows-arm64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "arm64",
-      "size": 27018216,
-      "sha256": "b80589bb019fbe2ae31e6a535747f359d60443766932cac3196eb88b4da905a6"
+      "size": 27028456,
+      "sha256": "e3b2f39d0296322ca49b0f4e1f4d2c2cafbec4c11af0fac6f10091d6fc249c00"
     },
     {
       "path": "macos-x64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "amd64",
-      "size": 29320992,
-      "sha256": "d86b05142df3aa23c31cc6d184ebd35ca7f319d3ca27b42594dfc33868ccb0db"
+      "size": 29329264,
+      "sha256": "383c0b1284372c3f4917c1d331fddf32876b3ffd6847219c745723d542bb7a65"
     },
     {
       "path": "macos-arm64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "arm64",
-      "size": 27000544,
-      "sha256": "b91edb3d70d14a32892e8e91cc70d477861e973576acdb627cb4ea64b8391fea"
+      "size": 27000560,
+      "sha256": "7ee5cceab8a994f7b2c696d2832138177adfade0c8d6e6b4192abbe2989f1798"
     }
   ]
 }

@@ -59,7 +59,7 @@ Bounded live page state and opaque semantic targets.
 | `console` | object {errors, uncaught, rejections} |  | Page script error counts, diagn… |
 | `truncation` | object {targets, extractable, semanticText, frames, detailDropped} |  | What the bounds cut from this o… |
 | `hiddenLinks` | array of object {label, url} (≤ 20) |  | With detail full: same-origin n… |
-| `tables` | array of object {id, kind, label, columns, columnCount, rowCount, …} (≤ 4) |  | With detail full: the page's da… |
+| `tables` | array of object {id, kind, label, columns, columnCount, rowCount, …} (≤ 4) |  | With detail full: the data tabl… |
 | `pageSurfaces` | object {sequence, surfaces} |  | Live surface evidence from the… |
 | `motion` | object {scope, animationCount, marqueeCount, carouselCount, heldCount, unpausableCount, …} |  | Current motion state; successfu… |
 | `focusedCaret` | object {surface, textLength, selectionStart, selectionEnd, caret, selectedText, …} |  | Where the caret stands in the f… |

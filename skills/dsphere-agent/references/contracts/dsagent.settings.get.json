@@ -1181,7 +1181,7 @@
                   "properties": {
                     "allowed": {
                       "type": "boolean",
-                      "description": "Whether the agent that asked for an account change (an MCP client of dsphere-agent, or the SidePanel Chat) may answer that change's own Confirm/Decline sheet with dsagent.accounts.confirmations.answer. Off, the answer is refused with AGENT_ANSWER_OFF and only the person answers in the SidePanel. Password, cookie, proxy-credential and configuration sheets are always the person's (default true)."
+                      "description": "Whether the agent that asked for an account change (an MCP client of dsphere-agent, or the SidePanel Chat) may answer that change's own Confirm/Decline sheet with dsagent.accounts.confirmations.answer. Off, the answer is refused with AGENT_ANSWER_OFF and only the person answers in the SidePanel. Password, cookie, proxy-credential and configuration sheets, and the sheets that change where saved passwords are typed (an application address change, a sign-in on another site), are always the person's (default true)."
                     }
                   },
                   "required": [

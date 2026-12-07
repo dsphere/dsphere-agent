@@ -127,9 +127,11 @@
           "recovery-snapshot-missing",
           "unclassified",
           "confirmation-declined",
-          "confirmation-expired"
+          "confirmation-expired",
+          "upload-not-placed",
+          "account-not-available"
         ],
-        "description": "The typed place the failure of the run landed on, from one closed set: target-* (the step's element), wait-timeout / readiness-* / block-timeout (waiting), navigation-* / new-tab-* / tab-unavailable, effect-unverified (a click or upload that may have happened: inspect the page before acting again), collection endpoints (record-limit-not-reached, records-not-saved, traversal-budget-exhausted), input and host endpoints, plan-restricted (a plan limit, named in endpointDetails.planRestriction), plan-check-unavailable (the plan check did not answer: no limit), local-save-failed (the progress of a loop item could not be saved on this machine, so the item stays where it was), unclassified. Absent when the run did not fail, or failed outside this browser."
+        "description": "The typed place the failure of the run landed on, from one closed set: target-* (the step's element), wait-timeout / readiness-* / block-timeout (waiting), navigation-* / new-tab-* / tab-unavailable, effect-unverified (a click or upload that may have happened: inspect the page before acting again), collection endpoints (record-limit-not-reached, records-not-saved, traversal-budget-exhausted), input and host endpoints, plan-restricted (a plan limit, named in endpointDetails.planRestriction), plan-check-unavailable (the plan check did not answer: no limit), local-save-failed (the progress of a loop item could not be saved on this machine, so the item stays where it was), upload-not-placed (an Upload File step placed no file: endpointDetails.reason names why), account-not-available (the run was stopped because its application account is no longer available to the member and its session was signed out: do not start it again with that account), unclassified. Absent when the run did not fail, or failed outside this browser."
       },
       "endpointFallback": {
         "type": "string",
@@ -147,7 +149,12 @@
           "kind": {
             "type": "string",
             "maxLength": 40,
-            "description": "Which detail this is: navigation, readiness, budget, tab, timeout, recorded-target, effect, detail-visit, auth, plan, unclassified, checkpoint or run-address."
+            "description": "Which detail this is: navigation, readiness, budget, tab, timeout, recorded-target, effect, detail-visit, auth, plan, unclassified, checkpoint, run-address or covered."
+          },
+          "surface": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "covered (endpoint target-covered of a list read: the list is on the page behind an open surface, so the step read none of its rows): what stood over the list, one word. native-modal: the browser's own modal dialog, the rest of the page inert; semantic-dialog: a dialog the page marks as one. Both are real page dialogs: close it on the run page with its own close or cancel control, then retry. unmarked-overlay: a layer the page does not mark as a dialog that the run took as covering the list; observe the run page before closing anything, it may be a banner or panel rather than a dialog. Never the surface's text or a selector."
           },
           "planRestriction": {
             "type": "string",
@@ -424,7 +431,7 @@
               "expected": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "How many the run counted: the records its list collected (or was asked for, when the list stopped before its end), or the parents its detail loop listed."
+                "description": "How many the run counted: the records its list collected (or was asked for, when the list stopped before its end; or collected plus the page records it skipped, see collectionFulfillment.recordsSkipped), or the parents its detail loop listed."
               },
               "reached": {
                 "type": "integer",
@@ -450,6 +457,33 @@
             ],
             "additionalProperties": false,
             "description": "The rows saved held against the count the run had of them, so a row count is never read as all of it. Present when the run collected or saved records."
+          },
+          "shortfallKind": {
+            "type": "string",
+            "enum": [
+              "list-stopped-short",
+              "records-not-saved",
+              "parents-not-visited",
+              "visits-unresolved",
+              "visits-failed",
+              "visits-short",
+              "records-skipped",
+              "field-blank",
+              "replies-unresolved"
+            ],
+            "description": "Which shortfall a run that ended COLLECTION_PARTIAL fell short on first, the same listed word its DSphere backend ending carries: list-stopped-short (the list stopped before its end below the requested count), records-not-saved (collected records the saved rows do not hold), parents-not-visited (a detail loop ended before visiting every parent it listed), visits-unresolved / visits-failed / visits-short (detail visits with no proven ending, tolerated failures, or short of their quota), records-skipped (page records the list skipped, see collectionFulfillment.recordsSkipped), field-blank (a requested field blank on every row), replies-unresolved (reply threads; listed, though no run ends partial on it today). Absent for every other ending, a successful one included."
+          },
+          "unsavedRecordReason": {
+            "type": "string",
+            "enum": [
+              "cap-rejected",
+              "merged-duplicate",
+              "collapsed",
+              "blank-record",
+              "beyond-aligned-length",
+              "row-without-id"
+            ],
+            "description": "Beside shortfallKind when the run has records-not-saved among its shortfalls: why most of the collected records the saved rows do not hold were left out. blank-record (a record read with every field empty), merged-duplicate (two reads became one record), beyond-aligned-length (a read past the length the fields were aligned to), row-without-id (a read with values that never got a row of its own), cap-rejected (the record limit turned it away at save), collapsed (a saved row that shows no record of its own). Absent when the run traced none."
           },
           "collectionFulfillment": {
             "type": "object",
@@ -493,6 +527,11 @@
                 "minimum": 0,
                 "description": "Visits whose loop item was skipped (skip-item, or a visit that never started): not collected; counted among the unresolved visits."
               },
+              "recordsSkipped": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Page records the list skipped while it collected records after them (slots its reads left unrendered between records they took, or records the record limit dropped ahead of kept ones): not collected, so the collection is partial and recordCheck is short against them."
+              },
               "rowsVanished": {
                 "type": "integer",
                 "minimum": 0,
@@ -515,6 +554,16 @@
                     "type": "integer",
                     "minimum": 0,
                     "description": "Records they held."
+                  },
+                  "endedBy": {
+                    "type": "string",
+                    "enum": [
+                      "whole-list-read",
+                      "list-absent",
+                      "data-said-no-more",
+                      "stopped-growing"
+                    ],
+                    "description": "How the lists were shown to have ended (the weakest of them): whole-list-read (the read proved it holds the whole list), list-absent (the page does not show the list), data-said-no-more (the own data response of the list said it has no more records), stopped-growing (nothing stated an end: the list stopped growing at the end of its scroll or pages with no loading row; a site that stopped serving records without saying so ends the same way, so check the page before trusting it is complete). Absent for evidence recorded without it."
                   }
                 },
                 "required": [
@@ -523,7 +572,12 @@
                   "collected"
                 ],
                 "additionalProperties": false,
-                "description": "Lists that reached their verified end below the requested record count: their records are all there is (a record count is a cap, not a promise); the collection is not short for it."
+                "description": "Lists that reached their verified end below the requested record count: their records are all there is (a record count is a cap, not a promise); the collection is not short for it. endedBy says what showed the end."
+              },
+              "stoppedGrowingAt": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Present when the list ended below the requested record count only because it stopped growing (requestShortfall.endedBy stopped-growing): tell the person the list stopped growing at this many records and nothing on the page said it had ended. The run stays fulfilled; open the page when the count matters."
               },
               "requestStoppedShort": {
                 "type": "object",
@@ -1068,7 +1122,9 @@
                     "recovery-snapshot-missing",
                     "unclassified",
                     "confirmation-declined",
-                    "confirmation-expired"
+                    "confirmation-expired",
+                    "upload-not-placed",
+                    "account-not-available"
                   ],
                   "description": "The endpoint the step would have failed on."
                 },

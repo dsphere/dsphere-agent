@@ -30,12 +30,12 @@ Your task state.
 | `pages` | array of object {pageContextId, attention} (≤ 16) |  | The pages your task holds. |
 | `wizards` | array of object {wizardId, kind, phase, awaitingPerson} (≤ 16) |  | Your task's open wizards. |
 | `runs` | array of object {executionId, status, waitingOn, pageContextId} (≤ 16) |  | Your task's runs still running or paused. |
-| `blockers` | array of object {situation, attention, waitingOn, pageContextId, wizardId, executionId} (≤ 4) |  | What holds the task up, the one to handle first first (the person's before yours). |
+| `blockers` | array of object {situation, attention, waitingOn, pageContextId, wizardId, executionId, …} (≤ 4) |  | What holds the task up, the one to handle first first (the person's before yours). |
 | `recentCalls` | array of object {method, outcome, verdict, code, secondsAgo} (≤ 5) |  | Your last calls on this task, oldest first. |
 | `idleEndsInSeconds` | integer (0…∞) |  | The idle time this call gave the task: it ends after this long without a call. Absent while its run runs. |
 | `hint` | string (0–256 chars) |  | What the state means for your next step. |
 | `nextActions` | array of object {tool, method, args} (≤ 3) |  | The calls that move the task on, first one first; empty when the person stopped it. |
-| `taskNote` | object {state, changes, nextActions} |  | Never on this read: the note any other reply carries, once, when your task changed since your last call. Act on it befo… |
+| `taskNote` | object {state, changes, nextActions} |  | Never on this read: the note any other reply carries, once, when your task changed since your last call; a run of yours… |
 
 ## Result constraints
 

@@ -314,6 +314,7 @@
           "changed",
           "no-progress",
           "time-budget",
+          "link-by-click",
           "fields-not-found",
           "fields-ambiguous",
           "region-mismatch",
@@ -437,6 +438,11 @@
       "wizard": {
         "type": "object",
         "description": "stopped: the wizard state as dsagent.wizard.state returns it (pendingChoice, lastEndpoint, authentication, nextActions)."
+      },
+      "hint": {
+        "type": "string",
+        "description": "stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsagent.wizard.choose call that answers the fields choice, with the field option ids of wizard.pendingChoice.",
+        "maxLength": 800
       },
       "taskNotice": {
         "type": "object",
