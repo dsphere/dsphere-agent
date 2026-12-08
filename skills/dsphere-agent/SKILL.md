@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.1.2"
+  version: "2.1.3"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -75,7 +75,7 @@ You plan every browser task yourself. First page.open, page.action(s) on an exis
 
 **Skill or multi-step plan:** never send only its first step. Pass `taskMode:"continue"`, `taskSteps` and the whole request as `taskDescription`; report each step once with `dsagent.agent.work.step` (`succeeded`/`failed`/`skipped`; each outcome starts the next listed step, `started` only out of order); after the last step, `dsagent.agent.work.finish`. A person's own skill: [skill sheet](references/requests/skills.md) (finish with `compileRun: true`).
 
-**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`, one of the listed words ([finish](references/capabilities/dsagent.agent.work.finish.md)); `other` if none fits. First resolve active wizards/runs/questions.
+**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`, one of the listed words ([finish](references/capabilities/dsagent.agent.work.finish.md)); `other` if none fits. A stop on `AUTOMATION_DAILY_LIMIT` is `limit-reached`; on `PERSON_ACTIVE_ON_PAGE` or `PAGE_OWNED_BY_OTHER_AGENT`, `call-refused`. On a repeated `candidate-ambiguous`, pass `slotIndex` from its `details.slots` before failing. First resolve active wizards/runs/questions.
 
 ```json
 {"method":"dsagent.page.action","args":{"pageContextId":"<id>","targetId":"<target.id>","action":"click"},"idempotencyKey":"act-<uuid>"}
@@ -115,13 +115,14 @@ Keep operationId. A `situation` names its row: do it, then `nextActions`. [Examp
 | no-effect | Not done: change target or way; never repeat. |
 | rate-limited | Wait retryAfterMs, then read; no bursts. |
 | run-paused | See pause: your handoff, or wait. |
-| run-ended-partial | Report coverage; keep its rows. |
+| run-ended-partial | Report coverage; keep its rows. If asked, [resume](references/requests/rerun.md); never restart. |
 | run-ended | Read result or endpoint; never wait again. |
 | wizard-waiting | wizard.pick, or wait for the person. |
 | browser-reloading | Wait retryAfterMs; verify effects read-only. |
 | task-ended | Stop; tell them what is left; resume only once they agree, with a new `taskDescription`. |
 | `INSTANCE_REQUIRED` | Select error.instances; keep instanceId. |
 | `DISCOVERY_UNAVAILABLE` | Local setup (details.cause), not offline: never launch; report. |
+| `LOCAL_CONNECTION_BLOCKED` | Tell the person (proxy or security software); never launch. |
 | `EXTENSION_OFFLINE` / INSTANCE_NOT_FOUND | Launch once. Still offline: have them Activate/Connect you (side panel → More → Install MCP); retry once. BROWSER_NOT_INSTALLED/BROWSER_LAUNCH_FAILED: report, use setup; no retries. |
 | BROWSER_SESSION_OWNER_UNAVAILABLE | Wait 2/5/10 s, repeat; then have them check DSphere sign-in; never launch. |
 | `POLICY_DENIED`, hint `Plan quota hit:` | Tell the person the limit ([plan quotas](references/plan-quotas.md)); never work around it. |

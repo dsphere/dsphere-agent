@@ -75,11 +75,13 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.events.wait` | Wait for typed Extension events after an opaque cursor; returns immediately on… | read-sensitive |  |
 | `dsagent.execution.artifact.export` | Write an artifact to a local file in the export directory, for a client that ca… | reversible-write | yes |
 | `dsagent.execution.auth.resume` | Resume a run paused on a sign-in or verification wall (pause.kind auth, waiting… | external-effect | yes |
+| `dsagent.execution.checkpoint.get` | Check whether an incomplete execution can resume from its local checkpoint. | read-sensitive |  |
 | `dsagent.execution.data.export` | Write the records a finished execution collected (for example one started by ds… | reversible-write | yes |
 | `dsagent.execution.get` | Read current workflow execution status. | read-sensitive |  |
 | `dsagent.execution.handoff.abort` | End a run paused for your repair without resuming it: the run ends failed on th… | reversible-write | yes |
 | `dsagent.execution.handoff.get` | Read the bounded, redacted context of a run paused for your repair (pause.kind… | read-sensitive |  |
 | `dsagent.execution.handoff.resume` | Answer a run's repair handoff and resume it. | external-effect | yes |
+| `dsagent.execution.resume` | Resume an incomplete execution from its local checkpoint in its original accoun… | external-effect | yes |
 | `dsagent.execution.run` | Create and dispatch one workflow execution. | external-effect | yes |
 | `dsagent.execution.stop` | Stop one workflow execution. | reversible-write | yes |
 | `dsagent.execution.wait` | Bounded wait (at most 30 s) until the execution is terminal, or until it pauses… | read-sensitive |  |

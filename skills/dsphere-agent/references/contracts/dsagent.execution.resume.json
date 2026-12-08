@@ -1,0 +1,72 @@
+{
+  "method": "dsagent.execution.resume",
+  "version": 1,
+  "title": "Resume from checkpoint",
+  "description": "Resume an incomplete execution from its local checkpoint in its original account and output table. Restores the recorded pagination and verifies the record page before continuing. Never restarts from scratch when a checkpoint is unavailable.",
+  "guidance": "Use execution.get, wait and stop with the returned executionId and runToken.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "executionId": {
+        "type": "string",
+        "maxLength": 128,
+        "description": "Incomplete execution whose checkpoint should be resumed."
+      },
+      "taskDescription": {
+        "type": "string",
+        "maxLength": 2000,
+        "description": "The person’s request to continue this incomplete run."
+      }
+    },
+    "required": [
+      "executionId"
+    ],
+    "additionalProperties": false,
+    "description": "Explicit request to continue the original execution from its local checkpoint."
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "executionId": {
+        "type": "string",
+        "maxLength": 128,
+        "description": "The original execution, now running."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "running",
+          "unavailable"
+        ],
+        "description": "Whether the resume was admitted."
+      },
+      "reasonCode": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "Typed refusal; no execution started."
+      },
+      "runToken": {
+        "type": "string",
+        "maxLength": 128,
+        "description": "Ownership token for subsequent reads and handoff actions."
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "additionalProperties": false,
+    "description": "Admission or typed refusal; running is not completion."
+  },
+  "risk": "external-effect",
+  "targetKinds": [
+    "workflow"
+  ],
+  "requiredPermissions": [
+    "workflow.execute"
+  ],
+  "timeoutMs": 30000,
+  "maxInlineResultBytes": 262144,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

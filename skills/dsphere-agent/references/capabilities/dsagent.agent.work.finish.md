@@ -29,7 +29,7 @@ The page identifying your task, its verified terminal outcome, and the pages to 
 | `pageContextId` | string (1–128 chars) |  | A page of the task you are finishing. Required whenever the task holds a page; leave it out only when your latest task,… |
 | `status` | enum: succeeded, failed, cancelled, completed | yes | The outcome you verified for this task: succeeded, failed or cancelled (a deliberate pause or a stop the person asked f… |
 | `keep` | array of string (1–128 chars) (≤ 32) |  | Close the task's other pages now: [] closes them all, listed pages stay open for the person. Omit for the 60-second cou… |
-| `reason` | enum (19 values, listed under Constraints) |  | With status failed: what stopped the task, the closest of these. The failure diagnostics keep it for support; it change… |
+| `reason` | enum (19 values, listed under Constraints) |  | With status failed: what stopped the task, the closest of these. run-failed is only for a DSphere workflow run this tas… |
 | `missingArea` | enum: accounts, page, wizard, files, workflows, settings |  | With status failed, mostly beside reason not-supported: the DSphere area you found missing (accounts and sign-in, page… |
 | `compileRun` | boolean |  | Return run: this task's verified page steps compiled into Playwright-style scripts for dsagent.page.script, one per pag… |
 

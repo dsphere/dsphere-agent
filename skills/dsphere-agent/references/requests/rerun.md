@@ -12,6 +12,19 @@ Read this when a saved workflow fits the request but needs another value, has no
 - **No matching input.** If the read succeeds and the workflow has no matching writable input, name the missing input and ask whether to update or re-record the workflow. If several inputs match, ask which one. If the read fails, follow the error and distinguish that from a missing input. For a per-run change, never use the designer, Computer Use, or `dsagent.workflow.step.update`.
 - **Change a saved step for future runs.** When explicitly requested, read `dsagent.workflow.definition.get`, then call `dsagent.workflow.step.update` with the returned `nodeId` and `definitionVersion` (when available) to change supported settings of that step. If the edit is denied, report the refusal and stop the edit. If the method is unavailable or the change requires adding, deleting, or moving steps that the exposed workflow capabilities do not support, explain the limit and stop the edit. Keep the saved workflow; do not open the designer as a fallback. [Step-edit rules](../guidance/dsagent.workflow.md).
 
+## Resume an incomplete run from its checkpoint
+
+When the person asks to continue a partial, failed or stopped execution, read `dsagent.execution.checkpoint.get` with its `executionId`. If `available` is true, call `dsagent.execution.resume` with that same ID and a fresh idempotency key; identical retries reuse that key. The original definition, inputs, account, output table and execution ID are preserved. No new account choice or input override is accepted.
+
+```text
+dsagent_read {"method":"dsagent.execution.checkpoint.get","args":{"executionId":"<incomplete executionId>"}}
+dsagent_invoke {"method":"dsagent.execution.resume","args":{"executionId":"<incomplete executionId>","taskDescription":"Continue the incomplete run from its saved checkpoint"},"idempotencyKey":"resume-<uuid>"}
+```
+
+A `running` response means admission, not completion. Keep its `runToken` and follow the same execution with get/wait/stop and artifact reads. Recorded page navigation and pagination are restored and checked before unfinished records run. A repeated request with a new key must not be used to probe an uncertain outcome; read the execution first.
+
+An unavailable response names why no resume started. Report the reason and keep existing results; never silently call execution.run from the beginning. Checkpoints stay on the original device, expire after seven days, and older runs may have already deleted them. Unsupported pagination, changed record order, unavailable ownership or uncertain external effects refuse safely. Successful runs have no resume checkpoint.
+
 ## Rerun a saved workflow with a new value
 
 For “run the saved search workflow again, this time for desk lamps,” take the workflow ID from `dsagent.workflows.list` and read its inputs.

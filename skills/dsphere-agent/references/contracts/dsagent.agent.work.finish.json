@@ -70,7 +70,7 @@
           "not-supported",
           "other"
         ],
-        "description": "With status failed: what stopped the task, the closest of these. The failure diagnostics keep it for support; it changes nothing else."
+        "description": "With status failed: what stopped the task, the closest of these. run-failed is only for a DSphere workflow run this task started (dsagent.execution.run, a wizard's run or dsagent.wizard.collect) that failed; when your own page steps did not reach the goal, name unexpected-result, or control-not-found when the control was missing. The failure diagnostics keep it for support; it changes nothing else, and a finish is never refused over its reason."
       },
       "missingArea": {
         "type": "string",

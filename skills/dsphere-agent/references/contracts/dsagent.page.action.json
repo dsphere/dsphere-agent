@@ -498,7 +498,7 @@
           "next-viewport",
           "previous-viewport"
         ],
-        "description": "Bounded destination for scrolling the opaque page or element target. A downward scroll (bottom, next-viewport) answers with scroll {moved, end, pixelsBelow, contentGrew}: on a list that loads on scroll, repeat while end is more-below or at-bottom and stop at end-reached."
+        "description": "Bounded destination for scrolling the opaque page or element target; left out, the scroll moves one viewport down (next-viewport). A downward scroll (bottom, next-viewport) answers with scroll {moved, end, pixelsBelow, contentGrew}: on a list that loads on scroll, repeat while end is more-below or at-bottom and stop at end-reached."
       },
       "viewportRatio": {
         "type": "number",
@@ -2718,9 +2718,10 @@
         "type": "string",
         "enum": [
           "complete",
-          "in_progress"
+          "in_progress",
+          "interrupted"
         ],
-        "description": "With downloadStarted: complete when the download finished within about 15 s, in_progress when it was still running."
+        "description": "With downloadStarted: complete when the file was saved (within about 15 s, or the up to 10 s more an arriving download waits: downloadWaitedMs); interrupted when the browser stopped it (no file); in_progress when it was still arriving after both (dsagent.page.wait until download returns the saved file)."
       },
       "downloadFileName": {
         "type": "string",
@@ -2741,6 +2742,16 @@
         "type": "string",
         "maxLength": 100,
         "description": "With downloadStarted: the type the server sent the file as (text/csv, application/pdf)."
+      },
+      "downloadInterruptReason": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "With downloadState interrupted: the browser's reason for stopping it (a server error, a refused or cancelled download): no file was saved."
+      },
+      "downloadWaitedMs": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Present when the download was still arriving at the end of the action's own watch (about 15 s) and the action waited up to 10 s more for the file, within the call's time: how long that wait took. Only such a download waits; other actions answer as before."
       },
       "waitAfter": {
         "type": "object",

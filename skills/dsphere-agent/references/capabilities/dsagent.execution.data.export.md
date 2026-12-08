@@ -1,8 +1,8 @@
 # dsagent.execution.data.export
 
-**Export execution data as CSV** · risk `reversible-write` · timeout 120000 ms · inline result ≤ 65536 bytes · concurrency `shared-read`
+**Export execution data** · risk `reversible-write` · timeout 120000 ms · inline result ≤ 65536 bytes · concurrency `shared-read`
 
-Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as UTF-8 CSV files in the Extension-managed directory, one file per dataset table: a list with details, such as posts and their comments, gives one file…
+Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as local files in the user export directory through the DSphere file API, falling back to a browser download only when that is unavailable; the result…
 
 ## Invocation
 
@@ -20,20 +20,21 @@ Call `dsagent_invoke` with this shape. Replace every placeholder with a value fr
 
 ## Inputs
 
-Input for exporting one terminal execution's collected records as CSV files.
+Input for exporting one terminal execution's collected records as local files.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `executionId` | string (1–128 chars) | yes | Opaque workflow execution identifier returned by dsagent.wizard.run or dsagent.execution.run; the execution must be ter… |
+| `format` | enum: csv, jsonl, xlsx |  | File format; omitted, csv: csv one CSV file per table, jsonl one JSON Lines file per table, xlsx one workbook with a wo… |
 
 ## Result fields (data.data)
 
-Local CSV file references for one terminal execution.
+Local file references for one terminal execution.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `executionId` | string (1–128 chars) |  | Workflow execution whose records were exported. |
-| `files` | array of object {path, mediaType, sizeBytes, rowCount, table, sourceArtifactId} (≤ 50) |  | CSV files written for the execution, one per dataset table, in table order. |
+| `files` | array of object {path, mediaType, sizeBytes, rowCount, table, sourceArtifactId, …} (≤ 50) |  | Files written for the execution in table order: one per dataset table for csv and jsonl, one workbook for xlsx. |
 
 ## Guidance
 

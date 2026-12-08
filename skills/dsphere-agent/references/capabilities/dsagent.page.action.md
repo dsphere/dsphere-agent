@@ -113,7 +113,7 @@ Verified action receipt: a delta of the page the action left in place, or the co
 | `pageMetrics` | object {viewportWidth, viewportHeight, scrollX, scrollY, pixelsAbove, pixelsBelow} |  | With a new page's c… |
 | `contentVerified` | boolean |  | Optional receipt fl… |
 | `effect` | object {kind, confidence, evidence, surfaceId, closeTargetId, message} |  | What the page did a… |
-| … | 35 more fields in the contract | | |
+| … | 37 more fields in the contract | | |
 
 ## Result constraints
 
@@ -132,7 +132,7 @@ Complete value lists and id patterns for the fields above (the contract file is 
 - `writes`: one of `true`
 - `playbackResumed`: one of `true`
 - `disclosureChange`: one of `target-removed`, `state-changed`, `label-changed`, `content-expanded`, `content-collapsed`, `content-changed`
-- `downloadState`: one of `complete`, `in_progress`
+- `downloadState`: one of `complete`, `in_progress`, `interrupted`
 - `waitAfter.until`: same values as input `waitAfter.until`
 - `wizardStep`: one of `not-recorded`
 - `targets.added[].capabilities[]`: same values as input `action`

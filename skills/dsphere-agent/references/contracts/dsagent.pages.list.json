@@ -84,9 +84,11 @@
                 "guided-wizard",
                 "workflow-run",
                 "another-agent",
-                "person"
+                "person",
+                "person-scrape",
+                "released-agent-scrape"
               ],
-              "description": "Who holds the page now: a guided wizard, a workflow run, another agent's lease on the person's page (TARGET_BUSY until it lapses), or the person, who took over the guided wizard on it in the SidePanel: the page is theirs while their session there lasts (page.close refuses it with details.heldBy person); leave it open and finish your task."
+              "description": "Who holds the page now: a guided wizard, a workflow run, another agent's lease on the person's page (TARGET_BUSY until it lapses), or the person, who took over the guided wizard on it in the SidePanel: the page is theirs while their session there lasts (page.close refuses it with details.heldBy person); leave it open and finish your task. person-scrape: a scrape wizard no agent guides is open on this page (the person's, or one an agent left), and a wizard start on its page group is refused until it ends; adopt it here with dsagent.wizard.start adoptActive true to go on or cancel it. released-agent-scrape: an agent's scrape wizard it stopped guiding; it is canceled about ten minutes after the release unless the person takes it over; adopt it here the same way to end it sooner."
             },
             "session": {
               "type": "object",

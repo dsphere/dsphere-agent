@@ -1,0 +1,61 @@
+{
+  "method": "dsagent.execution.checkpoint.get",
+  "version": 1,
+  "title": "Inspect saved checkpoint",
+  "description": "Check whether an incomplete execution can resume from its local checkpoint. No page content, variables or record values are returned.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "executionId": {
+        "type": "string",
+        "maxLength": 128,
+        "description": "Incomplete execution on this device."
+      }
+    },
+    "required": [
+      "executionId"
+    ],
+    "additionalProperties": false,
+    "description": "Incomplete execution whose local checkpoint should be inspected."
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "available": {
+        "type": "boolean",
+        "description": "Whether a saved checkpoint is usable."
+      },
+      "reasonCode": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "Typed reason when unavailable."
+      },
+      "savedAt": {
+        "type": "number",
+        "description": "Local checkpoint timestamp."
+      },
+      "nextRecordIndex": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Zero-based next record in the saved loop."
+      }
+    },
+    "required": [
+      "available"
+    ],
+    "additionalProperties": false,
+    "description": "Bounded checkpoint availability and position metadata."
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "workflow"
+  ],
+  "requiredPermissions": [
+    "workflow.read"
+  ],
+  "timeoutMs": 10000,
+  "maxInlineResultBytes": 262144,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

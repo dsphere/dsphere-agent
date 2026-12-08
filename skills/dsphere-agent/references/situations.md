@@ -146,3 +146,16 @@ Your task ended (the person stopped it, or it finished while you were idle).
 ```
 
 Stop. Tell the person what is left. Resume only once they agree, with a new `taskDescription`.
+
+## Without a situation: LOCAL_CONNECTION_BLOCKED
+
+Some codes name no `situation`; the Skill's table still has their row. The browser runs, but a proxy or security
+software keeps it from the DSphere Agent program on this computer, so no extension connects.
+
+```json
+{"code": "EXTENSION_OFFLINE", "businessCode": "LOCAL_CONNECTION_BLOCKED", "retryable": false, "nextActions": [{"tool": "dsagent_list_instances"}]}
+```
+
+Tell the person once: the browser cannot reach the program, a proxy or security software may block local
+connections; the side panel says the same and offers Try Again. Never launch or restart the browser, and never
+retry an effect. Once they say local connections are allowed, `dsagent_list_instances`.

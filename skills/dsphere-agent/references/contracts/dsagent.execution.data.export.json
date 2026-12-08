@@ -1,9 +1,9 @@
 {
   "method": "dsagent.execution.data.export",
   "version": 1,
-  "title": "Export execution data as CSV",
-  "description": "Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as UTF-8 CSV files in the Extension-managed directory, one file per dataset table: a list with details, such as posts and their comments, gives one file…",
-  "guidance": "Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as UTF-8 CSV files in the Extension-managed directory, one file per dataset table: a list with details, such as posts and their comments, gives one file per table, and every row carries 记录ID, 父记录ID and 层级 so child rows join their parents. Analyze the returned local paths without inlining their content. Requires an idempotency key; repeating a key with the same input returns the same files.",
+  "title": "Export execution data",
+  "description": "Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as local files in the user export directory through the DSphere file API, falling back to a browser download only when that is unavailable; the result…",
+  "guidance": "Write the records a finished execution collected (for example one started by dsagent.wizard.run, once dsagent.execution.wait reports it terminal) as local files in the user export directory through the DSphere file API, falling back to a browser download only when that is unavailable; the result gives each file's real local path. format csv (the default) writes one UTF-8 CSV file per dataset table, jsonl one JSON Lines file per table (one object per row, the table's columns in order), xlsx one workbook with one worksheet per table. A list with details, such as posts and their comments, has one table each, and every row carries 记录ID, 父记录ID and 层级 so child rows join their parents. Explicitly tell the person where the files reside; analyze the returned local paths without inlining their content. Requires an idempotency key; repeating a key with the same input returns the same files.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -13,12 +13,21 @@
         "minLength": 1,
         "maxLength": 128,
         "description": "Opaque workflow execution identifier returned by dsagent.wizard.run or dsagent.execution.run; the execution must be terminal."
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "csv",
+          "jsonl",
+          "xlsx"
+        ],
+        "description": "File format; omitted, csv: csv one CSV file per table, jsonl one JSON Lines file per table, xlsx one workbook with a worksheet per table."
       }
     },
     "required": [
       "executionId"
     ],
-    "description": "Input for exporting one terminal execution's collected records as CSV files."
+    "description": "Input for exporting one terminal execution's collected records as local files."
   },
   "outputSchema": {
     "type": "object",
@@ -34,7 +43,7 @@
         "type": "array",
         "minItems": 1,
         "maxItems": 50,
-        "description": "CSV files written for the execution, one per dataset table, in table order.",
+        "description": "Files written for the execution in table order: one per dataset table for csv and jsonl, one workbook for xlsx.",
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -43,12 +52,14 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 4096,
-              "description": "Absolute local path of the CSV file inside the configured managed directory."
+              "description": "Absolute local path of the file: in the export directory, or the browser download folder when the DSphere file API was unavailable."
             },
             "mediaType": {
               "type": "string",
               "enum": [
-                "text/csv"
+                "text/csv",
+                "application/jsonl",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
               ],
               "description": "Media type of the exported file."
             },
@@ -60,7 +71,7 @@
             "rowCount": {
               "type": "integer",
               "minimum": 0,
-              "description": "Data rows in the file, header excluded."
+              "description": "Data rows in the file, header excluded; for a workbook, the rows of all its worksheets."
             },
             "table": {
               "type": "string",
@@ -73,6 +84,39 @@
               "minLength": 1,
               "maxLength": 256,
               "description": "Artifact the rows were read from, when the execution stored one."
+            },
+            "sheets": {
+              "type": "array",
+              "maxItems": 50,
+              "description": "xlsx of several tables: its worksheets in table order.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 31,
+                    "description": "Worksheet name."
+                  },
+                  "table": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "description": "Dataset table the worksheet holds."
+                  },
+                  "rowCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Data rows in the worksheet, header excluded."
+                  }
+                },
+                "required": [
+                  "name",
+                  "rowCount"
+                ],
+                "description": "One worksheet."
+              }
             }
           },
           "required": [
@@ -81,7 +125,7 @@
             "sizeBytes",
             "rowCount"
           ],
-          "description": "One exported CSV file."
+          "description": "One exported file."
         }
       }
     },
@@ -89,7 +133,7 @@
       "executionId",
       "files"
     ],
-    "description": "Local CSV file references for one terminal execution."
+    "description": "Local file references for one terminal execution."
   },
   "risk": "reversible-write",
   "targetKinds": [

@@ -46,6 +46,7 @@ Revision-bound find result over the current semantic targets.
 | `activeSurface` | object {kind, label, backgroundMatches, closeTargetId} |  | Present when an open dialog or panel bounded the search. |
 | `challenge` | object {kind, handleTargetId, pictureTargetId, panelTargetId} |  | Present when the page shows a slider check, found by its structure alone (a panel with a check-sized picture and a knob… |
 | `warnings` | array of object {code, message, nextActions, repeated, count, nextSteps} (≤ 2) |  | REPEATED_RECORDS_USE_WIZARD: switch to the scrape wizard on this page now (dsagent.wizard.start kind=scrape, then wizar… |
+| `nextActions` | array of object {tool, method, args} (≤ 3) |  | With warning MATCHES_BEHIND_LAYER only: the calls to make next, ids filled (click the layer's close control when one wa… |
 | `matches` | array of object {target, score, matchedOn} (≤ 20) |  | Matching targets, best first. |
 | `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft, …} |  | The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not chec… |
 

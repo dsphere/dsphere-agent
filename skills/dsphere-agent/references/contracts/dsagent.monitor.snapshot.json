@@ -158,9 +158,11 @@
               "type": "string",
               "enum": [
                 "guided-wizard",
-                "workflow-run"
+                "workflow-run",
+                "person-scrape",
+                "released-agent-scrape"
               ],
-              "description": "Who else uses the page: a guided wizard or a workflow run."
+              "description": "Who else uses the page: a guided wizard, a workflow run, or a scrape wizard no agent guides: person-scrape (the person's, or one an agent left), released-agent-scrape (an agent's it stopped guiding, canceled about ten minutes after the release unless the person takes it over). Either refuses wizard starts on its page group; adopt it on this page with dsagent.wizard.start adoptActive true."
             },
             "leasedBy": {
               "type": "object",
