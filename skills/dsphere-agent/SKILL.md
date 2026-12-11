@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.1.3"
+  version: "2.1.4"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -15,7 +15,7 @@ Windows: use the verified installer (refused contexts: Windows guide); never wri
 
 **After every install or upgrade:** read all bundled docs, references and nested contracts once and keep a versioned memory cache ([documentation learning](references/documentation-memory.md)) before reporting setup complete.
 
-**Required: the DSphere browser, installed on this Windows or macOS computer, with its extension online.** It normally is: call directly. If the server instructions say `NOT READY`, or you doubt it, check with `dsagent_list_instances` (changes nothing) before the first call. `setup.status` `browser-not-installed`: give the person its `downloadUrl`, wait until they have installed and opened the browser, then run setup (References). `browser-not-running`: `dsagent_launch_browser` once. Until it is online no tool can work: say so, and never do the task with another browser or fetch tool.
+**Required: the DSphere browser, installed on this Windows or macOS computer, with its extension online.** It normally is: call directly. If the server instructions say `NOT READY`, or you doubt it, check with `dsagent_list_instances` (changes nothing) before the first call. `setup.status` `browser-not-installed`: give the person its `downloadUrl`; once they installed and opened it, run setup (References). `browser-not-running`: `dsagent_launch_browser` once. Until it is online no tool can work: say so, and never do the task with another browser or fetch tool.
 
 ## One-time task: start here
 
@@ -43,7 +43,7 @@ dsagent_invoke {method: "dsagent.agent.work.finish", args: {pageContextId, statu
 
 ## Fast mode
 
-When the person wants only this one result, quickly: `taskSpeed: "fast"` on the task's first call. No keep-a-workflow question, no workflow kept, and a script reads the page itself: `const doc = await page.dom()` (a cleaned copy, standard DOM calls), then `await page.saveRows(rows, {name})`. Read the [fast sheet](references/requests/fast.md) first.
+When the person wants only this one result, quickly: `taskSpeed: "fast"` on the task's first call. No workflow question or kept workflow; a script reads the page itself: `const doc = await page.dom()` (a cleaned copy, standard DOM calls), then `await page.saveRows(rows, {name})`. Read the [fast sheet](references/requests/fast.md) first.
 
 ## Orientation
 
@@ -51,7 +51,7 @@ Step tools: `dsagent_page_` `open`/`observe`/`find`/`markdown`/`act`/`act_many`/
 
 Read `structuredContent`: replies are `{ok:true,data:{operationId,status,data}}`, business payload at `data.data`; errors `{ok:false,error:{code,dispatchStatus,hint,nextActions}}`. Keep warnings and `taskNote` (act on it first); never recursively unwrap a business `data` field.
 
-Handles: `instanceId` only with several browsers (`INSTANCE_REQUIRED` error.instances); `pageContextId` from `dsagent.page.open` / `dsagent.pages.list`; `revision` → optional `expectedRevision`; `targets[].id` from `targets.added`/`changed` or find's `matches[].target.id` → `targetId`. `page` takes all page-wide actions (listed in page.action `action`); `capabilities`: only `scroll`.
+Handles: `instanceId` only with several browsers (`INSTANCE_REQUIRED` error.instances); `pageContextId` from `dsagent.page.open` / `dsagent.pages.list`; `revision` → optional `expectedRevision`; `targets[].id` from `targets.added`/`changed` or find's `matches[].target.id` → `targetId`. `page` takes page-wide actions; `capabilities`: only `scroll`.
 
 **Route.** Questions and ordinary interactions → page loop below. Saving images/files of a page or area → `dsagent.page.files.detect` (`region`), then `.download`; no wizard. Repeated records with the same fields per item → **always** the scrape wizard, whether 5 or 5,000, even to count, sum, compare or find one: comments, replies, cards, posts, rows and search results. (A fast task may read them with a script instead: Fast mode above.) Values on each record's detail page too: `auto.detailPages: true`; never open items one by one. Named fields → `dsagent_wizard_collect` with `region` ([shape 4](references/quick-task.md)), not wizard.start; a count → `maxRecords`, never prose. Never an observe → scroll → read collection loop with `page.action` / `page.markdown`, including after `detect-again`, `pick-sample-record` or `detect-with-ai`. `warnings[].code=REPEATED_RECORDS_USE_WIZARD` means switch now. The only exception, `dsagent.dataset.save-agent-read`, requires the wizard's typed detection failure; it is not an alternative first attempt. Reusable workflow recording → `kind=record`; accounts/fingerprints → [account tools](references/account-management.md), never settings pages or passwords in chat; an unnamed application or several matching accounts → ask the person which one (no task page yet: in your own conversation), never pick.
 
@@ -75,15 +75,15 @@ You plan every browser task yourself. First page.open, page.action(s) on an exis
 
 **Skill or multi-step plan:** never send only its first step. Pass `taskMode:"continue"`, `taskSteps` and the whole request as `taskDescription`; report each step once with `dsagent.agent.work.step` (`succeeded`/`failed`/`skipped`; each outcome starts the next listed step, `started` only out of order); after the last step, `dsagent.agent.work.finish`. A person's own skill: [skill sheet](references/requests/skills.md) (finish with `compileRun: true`).
 
-**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`, one of the listed words ([finish](references/capabilities/dsagent.agent.work.finish.md)); `other` if none fits. A stop on `AUTOMATION_DAILY_LIMIT` is `limit-reached`; on `PERSON_ACTIVE_ON_PAGE` or `PAGE_OWNED_BY_OTHER_AGENT`, `call-refused`. On a repeated `candidate-ambiguous`, pass `slotIndex` from its `details.slots` before failing. First resolve active wizards/runs/questions.
+**Page loop.** `dsagent.page.open` (act on its targets) or `pages.list` → `dsagent.page.observe`/`find` for more → `page.action(s)` → verify returned evidence → end the task with one `dsagent.agent.work.finish`: a task `pageContextId`, verified `status` and `keep: []` (or pages to leave for the person); it closes the rest and you close only pages you opened. `failed`: add `reason`, one of the listed words ([finish](references/capabilities/dsagent.agent.work.finish.md)); `other` if none fits. A stop on `AUTOMATION_DAILY_LIMIT` is `limit-reached`; on `PAGE_OWNED_BY_OTHER_AGENT`, `call-refused`. `PERSON_ACTIVE_ON_PAGE`: wait retryAfterMs, read again, go on; `call-refused` only if the person keeps working there. On a repeated `candidate-ambiguous`, pass `slotIndex` from its `details.slots` before failing. First resolve active wizards/runs/questions.
 
 ```json
 {"method":"dsagent.page.action","args":{"pageContextId":"<id>","targetId":"<target.id>","action":"click"},"idempotencyKey":"act-<uuid>"}
 ```
 
-`dsagent_page_act_many` (`dsagent.page.actions`) takes up to 8 decided steps; it stops on failure or navigation (a failed batch's earlier success proves nothing). `OUTCOME_UNKNOWN`: rule (3); out of time, `stopped.inDoubt` names the steps to verify, only receipts are finished steps.
+`dsagent_page_act_many` (`dsagent.page.actions`) takes up to 8 decided steps; it stops on failure or navigation. `OUTCOME_UNKNOWN`: rule (3); out of time, verify the `stopped.inDoubt` steps; only receipts are finished steps.
 
-**Scripts.** 3+ calls with an `if`, loop, retry or deciding read → `dsagent_page_script` ([shapes](references/requests/script.md), [Playwright](references/requests/playwright.md)); straight lines: `act_many`. Not on unread pages, for judgment, before irreversible steps or to collect data. A fast task collects with `page.dom()` and `page.saveRows()` (Fast mode above).
+**Scripts.** 3+ calls with an `if`, loop, retry or deciding read → `dsagent_page_script` ([shapes](references/requests/script.md), [Playwright](references/requests/playwright.md)); straight lines: `act_many`. Not on unread pages, for judgment, before irreversible steps or to collect data.
 
 Open only the exact user-provided URL or their named site's entry page; then use observed controls/links. Never probe network endpoints, infer APIs, replay requests, or construct/edit URL paths, queries or fragments for search, filtering, sorting, pagination or collection.
 
@@ -112,6 +112,7 @@ Keep operationId. A `situation` names its row: do it, then `nextActions`. [Examp
 | dialog-open | page.ask the person, wait; never repeat. |
 | new-tab-opened | Go on in destinationPageContextId. |
 | target-stale | Read again; pre-dispatch `STALE_OBSERVATION` (dispatchStatus=not-dispatched): new key. |
+| `retryable: true` | Read again after retryAfterMs, go on in this task (amend if needed); never finish to restart. |
 | no-effect | Not done: change target or way; never repeat. |
 | rate-limited | Wait retryAfterMs, then read; no bursts. |
 | run-paused | See pause: your handoff, or wait. |

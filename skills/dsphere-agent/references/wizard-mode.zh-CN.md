@@ -8,6 +8,9 @@
 
 - 向导运行在当前聚焦的 DSphere 窗口的活动标签页上。页面尚未打开时，用 `dsagent.page.open` 打开（`url`：用户给出的地址，仅限 http/https），或请用户打开。把返回的 `pageContextId` 传给 `dsagent.wizard.start`，并传 `taskDescription`：详细写出用户的请求（采集或录制什么、在哪个网站），DSphere 在 SidePanel Chat 中把它显示为任务。启动未描述任务的向导会以 `INVALID_REQUEST` + `businessCode=TASK-DESCRIPTION-REQUIRED` 被拒绝。
 - 如果用户已经在 SidePanel 中对该页面启动了向导或录制，传 `adoptActive=true` 接管引导，不要新建；否则这种情况会返回 `TARGET_BUSY`。
+- 启动或采集以 `TARGET_BUSY` / `WIZARD_ALREADY_ACTIVE` 被拒绝时，`details.wizardHolder` 说明是谁占用了这组页面：
+  - `released-agent-scrape`：某个 Agent 已停止引导的向导，会在 `details.retryAfterSeconds` 到期时被取消。等待这段时间后再调用；不要为了取消它而接管。
+  - `person-scrape`：没有 Agent 引导的采集向导，可能是用户自己的工作。用 `dsagent.page.ask` 询问用户一次是否结束它。只有用户同意后，才在 `details.holderPageContextId` 上以 `adoptActive=true` 接管，并用 `dsagent.wizard.cancel` 结束；否则停止，并报告该页面被占用。未经询问不得取消；每个任务只问一次，不要每次重试都问。
 
 ## 循环
 

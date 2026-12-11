@@ -180,6 +180,11 @@
               "maxLength": 64,
               "description": "On failed or ended: its business code, when it has one."
             },
+            "failureCode": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "On failed or ended: the typed reason the single call names in details.failureCode, when it names one (for PERSON_ACTIVE_ON_PAGE, the kind of input the person gave)."
+            },
             "reason": {
               "type": "string",
               "enum": [
@@ -198,6 +203,16 @@
               "type": "string",
               "maxLength": 128,
               "description": "The page revision the call answered with, when it named one."
+            },
+            "matches": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For find: how many matches it returned."
+            },
+            "matchesBehind": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a find that returned no match while an open dialog or panel bounded the search (the single find names it in activeSurface): how many controls behind it read as the query; it may be 0. Absent when nothing bounded the find."
             },
             "rows": {
               "type": "integer",

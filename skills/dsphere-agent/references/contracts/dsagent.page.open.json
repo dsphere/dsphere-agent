@@ -20,7 +20,7 @@
         "type": "string",
         "minLength": 2,
         "maxLength": 128,
-        "description": "Optional page from dsagent.pages.list whose window the new tab joins. The default mode always uses the user session even if that page belongs to another session. The active tab of the focused window when omitted. With sessionGroup new or previous it must be a page of that session."
+        "description": "Optional page from dsagent.pages.list whose window the new tab joins (omitted: the focused window's active tab). sessionGroup default still uses the user session if that page is another session's; with new or previous it must be that session's page."
       },
       "sessionGroup": {
         "type": "string",
@@ -30,7 +30,7 @@
           "previous"
         ],
         "default": "default",
-        "description": "Which browser session the page opens in. default: the person's own session group; new: a fresh isolated session group named sessionName, or a generated name; previous: the session group named sessionName that an earlier task created."
+        "description": "Which browser session group the page opens in. default: the person's own; new: a fresh isolated one named sessionName (or a generated name); previous: the one named sessionName that an earlier task created."
       },
       "sessionName": {
         "type": "string",
@@ -44,7 +44,7 @@
           "shared-window",
           "new-window"
         ],
-        "description": "Where a named session's tab group opens with its first page: shared-window (default, the person's window) or new-window (its own, opened without focus). Later pages of the session open beside its pages. DSphere keeps a session in one window: new-window for a session whose pages are in a window shared with other sessions is refused (businessCode BROWSER_SESSION_WINDOW_SHARED); close those pages or start a fresh sessionName. Only with sessionGroup new or previous."
+        "description": "Where a named session's tab group opens with its first page: shared-window (default, the person's window) or new-window (its own, unfocused); later pages open beside its pages. A session stays in one window: new-window for a session with pages in a window shared with other sessions is refused (businessCode BROWSER_SESSION_WINDOW_SHARED); close those pages or start a fresh sessionName. Only with sessionGroup new or previous."
       },
       "accountId": {
         "type": "string",
@@ -107,7 +107,7 @@
         "enum": [
           "settled"
         ],
-        "description": "Optional: settled waits up to 10 s, as dsagent.page.wait until settled does, for the opened page to stop changing. It does not wait for requests the page makes by itself (its own load, data it fetches later): wait for target-present or text-present of what you need. The result then reads its revision. Omit to answer as soon as the page loaded."
+        "description": "Optional: settled waits up to 10 s, like dsagent.page.wait until settled, for the opened page to stop changing. It does not wait for requests the page makes by itself (its own load, data it fetches later): wait for target-present or text-present of what you need. The result reads its revision. Omitted: answers once the page loaded."
       }
     },
     "required": [
@@ -122,17 +122,69 @@
       "pageContextId": {
         "type": "string",
         "maxLength": 128,
-        "description": "Opaque context of the opened page, accepted by dsagent.page.* and dsagent.wizard.start."
+        "description": "Opaque context of the opened page, accepted by dsagent.page.* and dsagent.wizard.start. Absent when the address answered with a file and the browser closed its tab: no page is left."
       },
       "url": {
         "type": "string",
         "maxLength": 2048,
-        "description": "Sanitized URL the page loaded (after redirects), without credentials."
+        "description": "Sanitized URL the page loaded (after redirects), without credentials; with downloadStarted, the address that was opened."
       },
       "title": {
         "type": "string",
         "maxLength": 300,
-        "description": "Bounded page title."
+        "description": "Bounded page title; absent with downloadStarted."
+      },
+      "downloadStarted": {
+        "type": "boolean",
+        "enum": [
+          true
+        ],
+        "description": "Present when the address answered with a file: the browser downloaded it instead of showing a page (no pageContextId when it closed the tab). Tell the person where it is once saved (downloadFilePath)."
+      },
+      "downloadHandle": {
+        "type": "string",
+        "pattern": "^dl_[0-9a-f]{32}$",
+        "maxLength": 35,
+        "description": "Opaque handle of the file for dsagent.page.download.status, where your catalog lists that method: only the agent connection that opened the address reads it, for 30 minutes."
+      },
+      "downloadState": {
+        "type": "string",
+        "enum": [
+          "complete",
+          "in_progress",
+          "interrupted"
+        ],
+        "description": "complete (saved; downloadFilePath says where), in_progress (still arriving: not saved yet, never report a path; when your catalog lists dsagent.page.download.status, read it again there with its downloadHandle, otherwise tell the person it is still downloading in the browser) or interrupted (the browser stopped it: no file was saved)."
+      },
+      "downloadFileName": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "With downloadStarted: the name the browser saved the file under in the Downloads folder, with its numbering of duplicates (report.csv, report (2).csv); never a folder. Absent while the browser has not chosen it."
+      },
+      "downloadFilePath": {
+        "type": "string",
+        "maxLength": 4096,
+        "description": "With a completed download: its confirmed absolute local path. Explicitly tell the person where this file resides; never infer a path for a pending or failed download."
+      },
+      "downloadSizeBytes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "With downloadStarted: the file size in bytes (the bytes announced while it is still running)."
+      },
+      "downloadMimeType": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "With downloadStarted: the type the server sent the file as (text/csv, application/pdf)."
+      },
+      "downloadInterruptReason": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "With downloadState interrupted: the browser's reason for stopping it (a server error, a refused or cancelled download): no file was saved."
+      },
+      "downloadWaitedMs": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "With downloadStarted: how long the open waited for the file to finish (at most 60 s, within the call's time)."
       },
       "sessionName": {
         "type": "string",
@@ -1579,7 +1631,7 @@
           "status"
         ],
         "additionalProperties": false,
-        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\", handle the sign-in or verification wall with authorized normal page interactions. dsagent.page.visual.observe shows eligible challenge frames; observe / find list controls; click, drag or type as supported. Use the existing account sign-in owner for credentials; sensitive fields remain protected. Notify may offer optional manual help without locking you out. The historical attemptsLeft counter is advisory: zero or elapsed time never transfers ownership. Once authentication.status is no-wall, continue the original task with its limits unchanged. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may close a dismissible popup using activeSurface.closeTargetId, dismiss or Escape, then read again. Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
+        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check, also when page.open landed on a sign-in address that showed no wall yet within the open's wait: read the page again); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\", handle the sign-in or verification wall with authorized normal page interactions. dsagent.page.visual.observe shows eligible challenge frames; observe / find list controls; click, drag or type as supported. Use the existing account sign-in owner for credentials; sensitive fields remain protected. Notify may offer optional manual help without locking you out. The historical attemptsLeft counter is advisory: zero or elapsed time never transfers ownership. Once authentication.status is no-wall, continue the original task with its limits unchanged. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may close a dismissible popup using activeSurface.closeTargetId, dismiss or Escape, then read again. Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
       },
       "liveScript": {
         "type": "string",
@@ -1686,12 +1738,10 @@
       }
     },
     "required": [
-      "pageContextId",
-      "url",
-      "title"
+      "url"
     ],
     "additionalProperties": false,
-    "description": "The opened page and its first compact view (absent when the page could not be read, or on a replayed key after a restart: observe it then)."
+    "description": "The opened page and its first compact view (absent when the page could not be read, or on a replayed key after a restart: observe it then); or, with downloadStarted, the file the address answered with."
   },
   "risk": "reversible-write",
   "targetKinds": [

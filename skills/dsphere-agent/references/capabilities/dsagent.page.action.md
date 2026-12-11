@@ -27,6 +27,7 @@ Opaque target binding, optional revision, and bounded parameters for one externa
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one resu… |
+| `recording` | enum: create-workflow, continue-without-recording |  | Your own answer to… |
 | `pageContextId` | string (2–128 chars) | yes | Page context from d… |
 | `targetId` | string (1–128 chars) |  | A target id a reply… |
 | `expectedRevision` | string (1–128 chars) |  | Optional. The revis… |
@@ -54,8 +55,7 @@ Opaque target binding, optional revision, and bounded parameters for one externa
 | `html` | string (1–100000 chars) |  | With paste: rich te… |
 | `plainText` | string (1–100000 chars) |  | With paste, optiona… |
 | `key` | enum (65 values, listed under Constraints) |  | Key or modifier cho… |
-| `repeat` | integer (1…20) |  | Press the same key… |
-| … | 13 more fields in the contract | | |
+| … | 14 more fields in the contract | | |
 
 ## Input constraints
 

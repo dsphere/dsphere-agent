@@ -4,7 +4,7 @@
   "pageEvidence": true,
   "title": "Read records by fields once",
   "description": "Read the records of one list, table or one-record page once with the fields you name; no workflow is kept (the dataset stays in Data). Use it when you know the fields; otherwise, or for a reusable workflow, dsagent.wizard.start.",
-  "guidance": "You rank the sources (a region keeping one is your pick): it stops choose-source with the candidates in wizard.pendingChoice; answer by dsagent.wizard.choose with auto {once: true}, then dsagent.execution.wait. The person's model maps your field names. A required field not found, empty or ambiguous stops it before anything runs (reason, fieldResults); the wizard (wizardId, wizardToken) is then yours to choose on or cancel. completed: rows (at most 50, 32 KiB) keyed by your names; the rest via dsagent.artifact.read. running: dsagent.execution.wait. A run refused when it starts (POLICY_DENIED; a plan run limit such as daily executions names the limit and details.planCode) collected nothing and ended the wizard: tell the person, do not retry.",
+  "guidance": "You rank the sources (a region keeping one is your pick): it stops choose-source with the candidates in wizard.pendingChoice; answer by dsagent.wizard.choose with auto {once: true}, then dsagent.execution.wait. The person's model maps your field names; dsagent.settings.get section llm-models says fieldMapping before you read: no-model stops every read at the fields choice, for you to answer. A required field not found, empty or ambiguous stops it before anything runs (reason, fieldResults); the wizard (wizardId, wizardToken) is then yours to choose on or cancel. A field whose fieldResults status is empty-values reads nothing on the page: before running, mark it required: false or drop it (cancel and read again); kept as asked, the run ends partial (field-blank). completed: rows (at most 50, 32 KiB) keyed by your names; the rest via dsagent.artifact.read. running: dsagent.execution.wait. The call ends about 55 s after it started unless you pass waitMs: a detection still running at 50 s stops time-budget with the wizard (wizardId, wizardToken): wait with dsagent.wizard.state (waitMs), then dsagent.wizard.choose with auto {once: true}, or dsagent.wizard.cancel it. A run refused when it starts (POLICY_DENIED; a plan run limit such as daily executions names the limit and details.planCode) collected nothing and ended the wizard: tell the person, do not retry.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -97,7 +97,7 @@
         "type": "integer",
         "minimum": 0,
         "maximum": 100000,
-        "description": "How long this call waits for the run after it starts; default 45000. The call itself ends 120 s after it started, so a slow detection shortens the wait."
+        "description": "How long this call waits for the run after it starts. Omitted: up to 45000, ending 55 s after the call started. Pass it only when your client lets one call run that long; the call itself ends 120 s after it started, so a slow detection shortens the wait."
       },
       "taskDescription": {
         "type": "string",
@@ -441,8 +441,8 @@
       },
       "hint": {
         "type": "string",
-        "description": "stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsagent.wizard.choose call that answers the fields choice, with the field option ids of wizard.pendingChoice.",
-        "maxLength": 800
+        "description": "stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsagent.wizard.choose call that answers the fields choice, with the field option ids of wizard.pendingChoice, and the setting that ends the repeat (LLM models in the DSphere settings of the person).",
+        "maxLength": 1200
       },
       "taskNotice": {
         "type": "object",

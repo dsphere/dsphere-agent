@@ -49,6 +49,14 @@
         ],
         "description": "fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked whether to keep a workflow. standard may keep one. Omitted: the person's default for agents. Pass it on the call that starts the task; a task keeps its speed. The reply's task says which speed applies."
       },
+      "recording": {
+        "type": "string",
+        "enum": [
+          "create-workflow",
+          "continue-without-recording"
+        ],
+        "description": "Your own answer to the keep-a-workflow question if this call begins it (the task's first action on a page without a choice): it settles at once (answeredBy agent, no 10 s countdown). create-workflow records a browser task; continue-without-recording keeps none. Omitted: the person answers, or it continues without recording after 10 s. A choice already made on the page stands."
+      },
       "pageContextId": {
         "type": "string",
         "minLength": 2,
@@ -3731,7 +3739,7 @@
           "status"
         ],
         "additionalProperties": false,
-        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\", handle the sign-in or verification wall with authorized normal page interactions. dsagent.page.visual.observe shows eligible challenge frames; observe / find list controls; click, drag or type as supported. Use the existing account sign-in owner for credentials; sensitive fields remain protected. Notify may offer optional manual help without locking you out. The historical attemptsLeft counter is advisory: zero or elapsed time never transfers ownership. Once authentication.status is no-wall, continue the original task with its limits unchanged. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may close a dismissible popup using activeSurface.closeTargetId, dismiss or Escape, then read again. Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
+        "description": "The sign-in monitor's verdict on the page: status no-wall when it checked and found none (absent when it could not check, also when page.open landed on a sign-in address that showed no wall yet within the open's wait: read the page again); status sign-in-required, with type and confidence, when the page is a sign-in or verification (CAPTCHA) wall. With waitingOn \"agent\", handle the sign-in or verification wall with authorized normal page interactions. dsagent.page.visual.observe shows eligible challenge frames; observe / find list controls; click, drag or type as supported. Use the existing account sign-in owner for credentials; sensitive fields remain protected. Notify may offer optional manual help without locking you out. The historical attemptsLeft counter is advisory: zero or elapsed time never transfers ownership. Once authentication.status is no-wall, continue the original task with its limits unchanged. With waitingOn \"person\" effects other than a click on the active surface's own close control (activeSurface.closeTargetId), dismiss, scroll and Escape are refused with TARGET_BUSY / AUTHENTICATION_REQUIRED until the wall is gone. You may close a dismissible popup using activeSurface.closeTargetId, dismiss or Escape, then read again. Manual help is available in the browser at any time. A notification or Resume does not revoke an authorized outside agent task. Yield while the person is typing; continue with a fresh page read after they stop. Respect explicit stop/cancellation and all credential, consent and task ownership protections. Never treat a standing wall as cleared: resume collection or workflow execution only after a fresh monitor check confirms it is gone."
       },
       "siteResponsiveness": {
         "type": "object",

@@ -8,6 +8,9 @@ Use the scrape wizard (`kind=scrape`) whenever the deliverable is a dataset (col
 
 - The wizard runs on the active tab of the focused DSphere window. If the page is not open yet, open it with `dsagent.page.open` (`url`: the address the user gave, http/https only), or ask the user to open it. Pass the returned `pageContextId` to `dsagent.wizard.start`, with `taskDescription`: the user's request in detail (what to collect or record, on which site), which DSphere shows as the task in the SidePanel Chat. A wizard that starts an undescribed task is refused with `INVALID_REQUEST` + `businessCode=TASK-DESCRIPTION-REQUIRED`.
 - If the user already started the wizard or a recording on that page in the SidePanel, pass `adoptActive=true` to guide it instead of starting a new one. Otherwise that case returns `TARGET_BUSY`.
+- A start or collect refused with `TARGET_BUSY` / `WIZARD_ALREADY_ACTIVE` names who holds the page group in `details.wizardHolder`:
+  - `released-agent-scrape`: an agent's wizard that it stopped guiding. It is canceled when `details.retryAfterSeconds` runs out: wait that long, then call again. Do not adopt it to cancel it.
+  - `person-scrape`: a scrape wizard no agent guides, which may be the person's work. Ask the person once with `dsagent.page.ask` whether to end it. Only on their yes, adopt it with `adoptActive=true` on `details.holderPageContextId` and end it with `dsagent.wizard.cancel`; otherwise stop and report that the page is held. Never cancel it without asking, and ask once per task, not at every retry.
 
 ## The loop
 

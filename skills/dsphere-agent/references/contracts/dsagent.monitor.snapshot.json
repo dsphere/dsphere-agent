@@ -257,6 +257,10 @@
                 ]
               }
             },
+            "verificationPending": {
+              "type": "boolean",
+              "description": "This exact tab is waiting for the person to sign in or verify."
+            },
             "blocked": {
               "type": "boolean",
               "description": "Whether the page's work is held up (a signal other than stalled, on the page or its task): what dsagent.monitor.assist requires."
@@ -533,6 +537,11 @@
           ]
         },
         "description": "Tasks and runs in the browser."
+      },
+      "verificationInstanceId": {
+        "type": "string",
+        "maxLength": 128,
+        "description": "Browser instance for the local workspace verification handoff."
       }
     },
     "required": [

@@ -408,6 +408,27 @@
             "minimum": 0,
             "description": "Rows a retry of the buffered writes of the run saved after their first write failed."
           },
+          "readsMerged": {
+            "type": "object",
+            "properties": {
+              "identical": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Reads merged into a record that held the same values: the same record read twice and saved once. Nothing is lost; they never make the run partial."
+              },
+              "differing": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Reads merged into a record that held other values: two records shared one identity and one was not saved. They count as records-not-saved (merged-duplicate)."
+              }
+            },
+            "required": [
+              "identical",
+              "differing"
+            ],
+            "additionalProperties": false,
+            "description": "Reads the saves of the run merged into another record, counted by whether their values matched (counts only). Absent when no read was merged."
+          },
           "recordCheck": {
             "type": "object",
             "properties": {

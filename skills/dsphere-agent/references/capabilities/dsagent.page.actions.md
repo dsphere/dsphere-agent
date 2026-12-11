@@ -31,6 +31,7 @@ One page context, the optional revision the sequence starts from, and the ordere
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one resu… |
+| `recording` | enum: create-workflow, continue-without-recording |  | Your own answer to… |
 | `pageContextId` | string (2–128 chars) | yes | Page context from d… |
 | `expectedRevision` | string (1–128 chars) |  | Optional. The revis… |
 | `actions` | array of object {targetId, target, action, clickType, modifiers, offset, …} (≤ 12) | yes | The steps, in order. |

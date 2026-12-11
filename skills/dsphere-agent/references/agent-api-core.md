@@ -39,7 +39,7 @@ Open a web page. Tool: `dsagent_page_open` (arguments flat); risk: `reversible-w
 {"url":"<url>","idempotencyKey":"<fresh-key>"}
 ```
 
-Result preview: `pageContextId`, `url`, `title`, `sessionName`; complete result in the linked contract.
+Result preview: `pageContextId`, `url`, `title`, `downloadStarted`; complete result in the linked contract.
 
 [Options and constraints](capabilities/dsagent.page.open.md) · [Lossless contract](contracts/dsagent.page.open.json)
 

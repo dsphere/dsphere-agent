@@ -34,6 +34,7 @@ Every browser page and task, with who owns it and what holds it up.
 | `pages` | array of object {pageContextId, title, url, active, session, tabGroup, …} (≤ 100) |  | Open tabs, those needing attention first. |
 | `totalPages` | integer (0…∞) |  | Matching tabs before the limit. |
 | `tasks` | array of object {taskRef, kind, mine, ownerName, description, status, …} (≤ 60) |  | Tasks and runs in the browser. |
+| `verificationInstanceId` | string (0–128 chars) |  | Browser instance for the local workspace verification handoff. |
 
 ## Result constraints
 

@@ -328,7 +328,7 @@
           },
           "cookie": {
             "type": "string",
-            "description": "Cookie supplied with user authorization: name=value pairs separated by semicolons or a JSON array of name/value objects. Empty clears it. Applied to both kernels; never returned. Do not combine with replaceCookie or clearCookie.",
+            "description": "Cookie supplied with user authorization: name=value pairs separated by semicolons or a JSON array of name/value objects. Empty clears it. Applied to every saved kernel; never returned. Do not combine with replaceCookie or clearCookie.",
             "maxLength": 20000,
             "writeOnly": true
           }
@@ -454,7 +454,7 @@
     ],
     "additionalProperties": false
   },
-  "guidance": "Send only the setting to change; every other one is kept. Read accepted values from accounts.fingerprint.options.get. For an on/off metric use its _mode field (for example canvas_mode: noise), which generates the value the way Work does.\n\nLinked settings follow Work: a new os redraws the user agents and the screen size, a new webManufacturer picks a renderer, and WebGPU follows WebGL. WebRTC replace needs a network device on the account.\n\nFor an authorized cookie value use patch.cookie (name=value pairs or a JSON name/value array; empty clears it). It is write-only and changes both kernels. Without a supplied value, replaceCookie asks in a private SidePanel sheet; clearCookie removes it. Choose only one of these inputs. fingerprint.get reports only hasCookie.",
+  "guidance": "Send only the setting to change; every other one is kept. Read accepted values from accounts.fingerprint.options.get. For an on/off metric use its _mode field (for example canvas_mode: noise), which generates the value the way Work does.\n\nLinked settings follow Work: a new os redraws the user agents and the screen size, a new webManufacturer picks a renderer, and WebGPU follows WebGL. WebRTC replace needs a network device on the account.\n\nFor an authorized cookie value use patch.cookie (name=value pairs or a JSON name/value array; empty clears it). It is write-only and changes every saved kernel. Without a supplied value, replaceCookie asks in a private SidePanel sheet; clearCookie removes it. Choose only one of these inputs. fingerprint.get reports only hasCookie.",
   "risk": "reversible-write",
   "targetKinds": [
     "managed-account"

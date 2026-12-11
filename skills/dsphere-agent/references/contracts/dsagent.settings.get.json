@@ -1950,10 +1950,19 @@
                       },
                       "maxItems": 100,
                       "description": "Configured models in the order the panel lists them."
+                    },
+                    "fieldMapping": {
+                      "type": "string",
+                      "enum": [
+                        "available",
+                        "no-model"
+                      ],
+                      "description": "Whether a read by fields (dsagent.wizard.collect) has a model to map your field names: available, or no-model, when no configured model is switched on and every read stops at the fields choice for you to answer (or switch a model on, or tell the person to add one). A switched-on model listed here counts, and without one the platform model the plan of the person allows (such reads spend AI points)."
                     }
                   },
                   "required": [
-                    "models"
+                    "models",
+                    "fieldMapping"
                   ]
                 }
               },

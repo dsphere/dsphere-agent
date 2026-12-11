@@ -1,17 +1,14 @@
 # Quick shapes for a one-time task
 
-Copy a pattern and replace each `<…>` with a value from your own results. These are the common arguments only; the
-full contract still applies ([form sheet](requests/form.md), [wizard sheet](requests/wizard.md)). Each shape is a step
-tool and its flat arguments (`dsagent_page_act_many {…}`); an effect carries a fresh `idempotencyKey` among them. A
-method without a step tool goes through `dsagent_invoke` (effects, `idempotencyKey` beside `method` and `args`) or
-`dsagent_read`.
+Replace each `<…>` with a value from your results. See the [form](requests/form.md) and [wizard](requests/wizard.md)
+sheets for full inputs. Step tools take flat arguments. Without a step tool, use `dsagent_read` or `dsagent_invoke`.
+Effects carry a fresh `idempotencyKey` beside the step arguments or beside `method` and `args` at the gateway.
 
-`expectedRevision` is optional on `dsagent_page_act` and `dsagent_page_act_many`. Left out, the newest read you
-received of that page (open, observe, find, an action's receipt) that lists the target is used. The element is still
-checked: one that changed or went away is refused before dispatch with `STALE_OBSERVATION` (find it again).
+`expectedRevision` is optional on `dsagent_page_act` and `dsagent_page_act_many`. Omit it to use your newest page read
+listing the target. `STALE_OBSERVATION` means the target changed or disappeared before dispatch. Find it again.
 
-A step may name its control by its words instead of an id: `"target": {"name": "<label>", "role": "<role>"}`. Words
-that match no control, or several, stop the sequence with `stopped.candidates` to pick from by `targetId`.
+Name a control with `"target": {"name": "<label>", "role": "<role>"}`. Zero or multiple matches stop the sequence.
+Use `stopped.candidates` to pick a `targetId`.
 
 ## 1. Search and open a result
 
@@ -41,7 +38,7 @@ dsagent_page_act_many {"pageContextId":"<id>","actions":[
 ],"idempotencyKey":"form-<uuid>"}
 ```
 
-Submit only what the person asked for; check the result page for the confirmation or the field errors.
+Submit only what the person asked for. Check for confirmation or field errors.
 
 ## 3. Choose from a hover menu (sort, filter, account menu)
 
@@ -54,8 +51,7 @@ dsagent_page_act_many {"pageContextId":"<id>","actions":[
 ],"idempotencyKey":"menu-<uuid>"}
 ```
 
-The wait is the evidence that the menu opened; `wait-timed-out` means it did not (click the opener instead). Then
-check the selected option or the reordered list in `final`.
+If the opener's wait returns `wait-timed-out`, try clicking it. Check the selection or reordered list in `final`.
 
 ## 4. Collect a list once
 
@@ -76,6 +72,8 @@ dsagent_wizard_collect {"region":{"pageContextId":"<id>","targetId":"<match targ
   `dsagent_execution_wait` with its `executionId`.
 - `stopped` for another reason: nothing ran; the wizard is yours (`wizardId`, `wizardToken`, `fieldResults`). Answer its pending choice
   with `dsagent_wizard_choose` and `auto: {"once": true}`, or cancel.
+- A field whose `fieldResults` status is `empty-values` reads nothing on the page. Before running, mark it `required: false`
+  or drop it (cancel, then read again); kept as asked, the run ends `partial` (`field-blank`).
 - `POLICY_DENIED`, `plan-restricted`: nothing collected, the wizard ended. Tell the person the limit
   ([plan quotas](plan-quotas.md)) and stop; no retry, no other way of reading.
 

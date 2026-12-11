@@ -240,7 +240,12 @@
       "hint": {
         "type": "string",
         "maxLength": 160,
-        "description": "Present only on a failed finish whose reason was missing or not a listed word, or was not-supported without missingArea: the finish is recorded all the same; name the missing word next time."
+        "description": "Present only on a failed finish whose reason was missing or not a listed word, or was not-supported without missingArea, or was other on a page whose open reported a sign-in wall (sign-in-required fits): the finish is recorded all the same; name the fitting word next time."
+      },
+      "wallNote": {
+        "type": "string",
+        "maxLength": 80,
+        "description": "Present only when this task reported the finished page not a wall (dsagent.page.auth.not-a-wall): when it did. The finish is recorded as you sent it."
       },
       "heldPages": {
         "type": "array",
@@ -251,6 +256,16 @@
           "description": "A pageContextId left open."
         },
         "description": "With keep, when any: the task's pages left open because something still holds them, such as a sign-in or verification wall the person must pass. They stay for the person; do not close them."
+      },
+      "retryNote": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "Present only when a call of this task was refused shortly before this finish with a refusal the reply marked retryable, and no call was answered since: the task could have read the page again and gone on. The finish is recorded as you sent it; next time amend the running task instead of finishing and starting a new one."
+      },
+      "signInNote": {
+        "type": "string",
+        "maxLength": 160,
+        "description": "Present only on a failed finish with reason sign-in-required of a page whose open said signed in with no wall, when no reply of this task on that page reported a wall: DSphere saw none there. The finish is recorded as you sent it."
       }
     }
   },

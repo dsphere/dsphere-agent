@@ -51,7 +51,10 @@ The recorded terminal outcome of this task, and what keep closed.
 | `run` | object {pages, steps, notes} |  | With compileRun: the task's verified steps as replay scripts. |
 | `siteKnowledgeAsk` | object {note, sites} |  | Present (on the reply that hands the task its data, and on the finish) when this task used a site no earlier run taught… |
 | `hint` | string (0–160 chars) |  | Present only on a failed finish whose reason was missing or not a listed word, or was not-supported without missingArea… |
+| `wallNote` | string (0–80 chars) |  | Present only when this task reported the finished page not a wall (dsagent.page.auth.not-a-wall): when it did. The fini… |
 | `heldPages` | array of string (0–128 chars) (≤ 64) |  | With keep, when any: the task's pages left open because something still holds them, such as a sign-in or verification w… |
+| `retryNote` | string (0–200 chars) |  | Present only when a call of this task was refused shortly before this finish with a refusal the reply marked retryable,… |
+| `signInNote` | string (0–160 chars) |  | Present only on a failed finish with reason sign-in-required of a page whose open said signed in with no wall, when no… |
 
 ## Guidance
 

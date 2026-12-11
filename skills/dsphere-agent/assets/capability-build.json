@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "sourceExtensionVersion": "1.1.19.67",
-  "catalogSha256": "b0f2b00bc7a85f7eaac9f10da1c39d39086aed226690f12caf7e7fe33d55093d",
+  "sourceExtensionVersion": "1.1.20.10",
+  "catalogSha256": "e9b0fc5407896e57af6365d5532aa7985fc499e0af56af29f2bfa590965f01e1",
   "hashing": {
     "sha256": "SHA-256 of JSON.stringify(descriptor) with no whitespace, where descriptor is references/contracts/<method>.json parsed as JSON (key order as in the file).",
     "fileSha256": "SHA-256 of the bytes of references/contracts/<method>.json after replacing every CRLF with LF.",
@@ -113,8 +113,8 @@
     {
       "method": "dsagent.accounts.fingerprint.get",
       "version": 1,
-      "sha256": "76896d779ae005f961d09b13cb3f25225d2b238134fa039da37a45ca277b882e",
-      "fileSha256": "087c658b693714e9e7b744b8d1ce2189e09ae4808d3bc213b0817948cf40e17e"
+      "sha256": "e25c5daec0cdf4fe112467715a1b0f20d5d5fb43cb560f331c59f27197d1d46d",
+      "fileSha256": "3e588e975f19669e29d0164eeb517ead5cbdf869121fc83b5abe6f8d1754f35a"
     },
     {
       "method": "dsagent.accounts.fingerprint.options.get",
@@ -131,8 +131,8 @@
     {
       "method": "dsagent.accounts.fingerprint.update",
       "version": 1,
-      "sha256": "b09b17140da6bf7c04f762093d614c06811b3ee200b46703ebb9f2db6cd1e897",
-      "fileSha256": "3ca5372fb2b77a413690c47f888a4cffbe5b02575ea3563222b59f1d30d57063"
+      "sha256": "d7f663c8ddfa81ebd14c315bfccc17bf7d0e66686977bd4886d24bedff25f89d",
+      "fileSha256": "32eb6dc0ea7cc94d118a6416dc6f1be055e0023de5d61128056007694fad41e6"
     },
     {
       "method": "dsagent.accounts.focus",
@@ -173,8 +173,8 @@
     {
       "method": "dsagent.accounts.operations.get",
       "version": 1,
-      "sha256": "9df4c8c7892834be1bc93c93a8781e944725a82793a4a5edd0baeedd434de7b5",
-      "fileSha256": "09d877a2d16bfda011471f7adc5e977f628e1cd607c35019ff0bfb499c39700f"
+      "sha256": "9c8abb38eea9d3d6d3dc7ab1a9748ab0d440dc9c51b8166e4c40a5951934be1d",
+      "fileSha256": "5586b8f313df50bc611e37bf04a0eb3ac5c74544572415fa99d652110f76497a"
     },
     {
       "method": "dsagent.accounts.options.get",
@@ -209,8 +209,8 @@
     {
       "method": "dsagent.agent.work.finish",
       "version": 1,
-      "sha256": "c6ae2e5b79004f5c0b793bb9b0cda445408d025bf0a14e3dd3eef9353d57e498",
-      "fileSha256": "96cdda9e7443779e85aca32ab43bf8d9b7175ab5917342406b224280647eae55"
+      "sha256": "ce6c8d14755ababfa2f4dabbf25b01b297ef13b5ae752ae015eda8b2f4ae5419",
+      "fileSha256": "4637344a81b9e883c2bd569779b5d5d0a880b8a2b1fd699bcd4e276fa09d5b8e"
     },
     {
       "method": "dsagent.agent.work.list",
@@ -425,8 +425,8 @@
     {
       "method": "dsagent.execution.get",
       "version": 1,
-      "sha256": "184e38e68474d9a11fc6e6dd38b33fa562b725dc6a0f69ba2911ec0d44535c55",
-      "fileSha256": "65b7e82030672348e2927aa9bec8b9f227ac5afab213bc6f0cc6fe794bb6e1b4"
+      "sha256": "6b8841e9bb87d20dd9bd4177b4fb61c448613474a61ac3e24d1e4f14ae9f53bd",
+      "fileSha256": "7aa7d02a0243308d0f22dc06f9a8c84f80c76ad899ae0ef1d0182744b6390775"
     },
     {
       "method": "dsagent.execution.handoff.abort",
@@ -437,8 +437,8 @@
     {
       "method": "dsagent.execution.handoff.get",
       "version": 1,
-      "sha256": "b0fb683b544569ecd05e3e8078d41bd151abdffa05f1b1c4533d889a87c181a4",
-      "fileSha256": "33a19ebcd25e48b2ccee37f7f1a168fcd71838a534f74a60fa62c8501209456d"
+      "sha256": "3c3916d994bebf3100c16f79f10c8d0310d54613620913977e802393a99f8799",
+      "fileSha256": "42b1dd653c3ba5235482edba5c7b01e36830e532337633613c85c797abe9fb6c"
     },
     {
       "method": "dsagent.execution.handoff.resume",
@@ -467,8 +467,8 @@
     {
       "method": "dsagent.execution.wait",
       "version": 1,
-      "sha256": "5f8d858a5465af071ae8f732b67252873de031f14ee7e9419be09938aa868280",
-      "fileSha256": "363fcfaaf9d557a01459be28a1712e8e26937187884da20427752bd7bee3d602"
+      "sha256": "c80e6333160439b91253d83946eaf160215d949602a61e39a32e1a753c81907f",
+      "fileSha256": "c11ad80fa3923f1d069c32305563f7cd622f854ff31cf05dbd627ef7347a460a"
     },
     {
       "method": "dsagent.executions.list",
@@ -533,8 +533,8 @@
     {
       "method": "dsagent.monitor.snapshot",
       "version": 1,
-      "sha256": "055fa01ae8bf34e22065298dde598b949e2bf400700e4decd4b7e59314a5dcf7",
-      "fileSha256": "fdb2b3e371e9c623bbcca38e592183e4fa040568af72d68953c34842867653d4"
+      "sha256": "cec1768e92c7b359020667d7ab066c411a7b7738ab0def6459088e60a6a57257",
+      "fileSha256": "f94c79285eff5d158a1a53e11a7b0231c2eba1c75a6a8cb781e6cf5dd215f866"
     },
     {
       "method": "dsagent.page.account.detect",
@@ -545,14 +545,14 @@
     {
       "method": "dsagent.page.action",
       "version": 1,
-      "sha256": "649e4916aff93cfd1f7d5d482ddee06b5038caa079fc852ac75938e070c7862d",
-      "fileSha256": "658d035d8d4d273449b1f7341d750412e904cf497b6b253199b723e771aa7850"
+      "sha256": "e0b1958e059f2ae71559c9c4e7e39c82016c1cec8d9722bd1a53e22a17e83aae",
+      "fileSha256": "7e7fa997e4e04a669dd84dc2ab7e48bc7ef7a6b5c750802ee4e32efd702f4f37"
     },
     {
       "method": "dsagent.page.actions",
       "version": 1,
-      "sha256": "4e6c79d5ba50b3a8aaf15e211fdb484bf42f19b4d9a36a66116bbe650db1cac9",
-      "fileSha256": "843fe2ef2786d7b25d7244c9a4173b05c6b87133fa6d1a4bc3de280ce6bfb723"
+      "sha256": "4e77e6cee8e13087faf33aab74b2a02555ca23926ba70458d0ee7ce7793342df",
+      "fileSha256": "710196e84836bb7b44ee3adc67c69ef53e64c63fcd4b2df4abc30d0de6d51e6a"
     },
     {
       "method": "dsagent.page.ask",
@@ -583,6 +583,12 @@
       "version": 1,
       "sha256": "61092b5cadb86a3a8263a4cbba0ee877866990c6e9f51f9ef6d2789607b3b3bb",
       "fileSha256": "b893634dbc3db37a0dc92184f12e5de77f1f8f532a6615c62333e78e5666385f"
+    },
+    {
+      "method": "dsagent.page.download.status",
+      "version": 1,
+      "sha256": "6ee415466af1991e1ea98fcbd348ee7b06d6fba2140587506b78677c7d1163e7",
+      "fileSha256": "ed16e49cf23613bf662070fb631d782540bc9ab176c674dc33c382d267190e99"
     },
     {
       "method": "dsagent.page.emulation.clear",
@@ -617,8 +623,8 @@
     {
       "method": "dsagent.page.find",
       "version": 1,
-      "sha256": "f9600e06bc3d9027915096a8746eca71e73ee64f9b7c841dab582bf689c9fe26",
-      "fileSha256": "64763a0192c969fc5998bd8488a2e41c14e59ffa74d350d713ae4886a62ee83c"
+      "sha256": "754bb731e8ed9d067c01a3fb993af11272e985ce0ec3b37b68194732af7754fa",
+      "fileSha256": "6855c094b45b8300d1bc8342c89ecc71f6fd02d9640b6643da67c4a544cf9dd5"
     },
     {
       "method": "dsagent.page.focus",
@@ -629,8 +635,8 @@
     {
       "method": "dsagent.page.markdown",
       "version": 1,
-      "sha256": "113442656925ec7a61afa7a57c913bdaf826526c3aba1bf6bdd429cb437b9b7f",
-      "fileSha256": "777a990d772014bbbdae221f22a301f30ead1ee8d80c47ac6275bcf86790924a"
+      "sha256": "f8b0a60c8a51adac9b1b1484b722794188d0787c12636e33a3d0c3e9029b04ff",
+      "fileSha256": "fe18d98fa3121463914294cb3cf819068ce5c1f6bb8229c360f29ef789473065"
     },
     {
       "method": "dsagent.page.notify",
@@ -641,14 +647,14 @@
     {
       "method": "dsagent.page.observe",
       "version": 1,
-      "sha256": "71fe1f2476956adc8432f1fd096bc127eefbb8d451131640ef7d3d206e721676",
-      "fileSha256": "1136b378517beb6d130bc6bfb4a4460bdac22362bd768f58d8655f7ed02e31c3"
+      "sha256": "cb4a98c88688b724499fa9d0c4b32bec881f2b516e9744432d7664bdf071f0fb",
+      "fileSha256": "76859f919ad75e4e4c990ee7efc16eb3711c23b5258471648ba15cbbd81fad28"
     },
     {
       "method": "dsagent.page.open",
       "version": 1,
-      "sha256": "8cc69b54d5ee151ff03109f2a653e4121826df9566db2814afca2667cb507f89",
-      "fileSha256": "5921ebb2c94f164de9bfdd6f8a8652a9fd85a36cd6c10dc6c3ce23b0afcd887a"
+      "sha256": "19801cb1a63404186c6b73c16b43eb7cb8c25736d72375f9d530d6d6f895aeef",
+      "fileSha256": "aedd040e914756c7b88d60a6f386c86df1358552179f52d98036ea8dc78a924a"
     },
     {
       "method": "dsagent.page.presentation.get",
@@ -659,26 +665,26 @@
     {
       "method": "dsagent.page.script",
       "version": 1,
-      "sha256": "79e3c03b9f92bf2d8fffe64aa7a117fdd0461f68842610f01d2797d4e4d065e9",
-      "fileSha256": "8cf7fcd2ca11dbc20b21fda6e2fe91f3e3f39ed5f1ff2df868ba6977c5427722"
+      "sha256": "2571eb47d965bd15a203611eb23d291d5a49c9bd4a501fe010113e3814100eae",
+      "fileSha256": "a543c38fac57a751fb5ee51c114cbd98c783a8c220b12e9b5e1d5ae07a56bd27"
     },
     {
       "method": "dsagent.page.target.inspect",
       "version": 1,
-      "sha256": "9275d7ff65e6fdebf8a7c5a70ee3db47ec57f32541d1c1b256e8a66dda648136",
-      "fileSha256": "a46a1c620ec7037a18f6afddfff1eb7e682e7b00b730c03a2094c696872217bb"
+      "sha256": "a6a38d11a93747d96c5bf036b34127d3e22aae6a5155ab79d7f4d7ce7545fcb1",
+      "fileSha256": "148144361ff7d07be2d48ad7084d3bf8d22ffdb669ee524d8a771acaf527e569"
     },
     {
       "method": "dsagent.page.viewport.set",
       "version": 1,
-      "sha256": "321cb0e324b669e498ab13fe94fe4598921fc1ae23e19ee7eb6c6ca469d1ab4f",
-      "fileSha256": "7a54a38e83b4e0226ff26a920eddcd6274c31cdadc0d2466de53b588a2c667f3"
+      "sha256": "63348f9d52ba064f45b94c5b8a5a4b19e0cf1a273b167b454e648827e0d9ea43",
+      "fileSha256": "018c5e417eaf65984233fd1f462f42e885d4b948af850e38ea1a9999031f9c1e"
     },
     {
       "method": "dsagent.page.visual.observe",
       "version": 1,
-      "sha256": "77e090c73040d5a63ae7f202c14dc2f1dc65d23dc0a29ed0ae8cf4354f243ad2",
-      "fileSha256": "fe491bbb6f4078d47f6dca31d7072cf7d82027bbbf7ba0dcc365ea32901438d4"
+      "sha256": "e8bfa699b5886c071d72159f02d72fdd54422e2874ffd485fefbfdd4e25f6029",
+      "fileSha256": "96d9884a25d0f0ee6430f1129662b9bc373402ad88560366602decf831b614cf"
     },
     {
       "method": "dsagent.page.wait",
@@ -689,8 +695,8 @@
     {
       "method": "dsagent.page.window.set-size",
       "version": 1,
-      "sha256": "e0728e78350e6f791510f6faa33f23b6aec49ff729f5f19519afd8223993ed4b",
-      "fileSha256": "d33bd03850b33e64635cf99b7716bf3c37fdb1cedba6e40f6b9644dae514a91f"
+      "sha256": "85732e8324af2a033f3bac5f9efe3f57e4fc42efe302b48d2dcf809f8bcc60ea",
+      "fileSha256": "939f376cfff957c0e5de37afc72720857c50f838ef233dee2c1fbc0836298e31"
     },
     {
       "method": "dsagent.pages.list",
@@ -701,8 +707,8 @@
     {
       "method": "dsagent.settings.get",
       "version": 1,
-      "sha256": "d49f5660eb4e2c25cedb11cc828367f18bbfd20b233fed70bcdbe8696dd66311",
-      "fileSha256": "1347be923b14cb59531f860e2d9a27ddd6972cf15c5c8f698ab9bdaf72f45eda"
+      "sha256": "7c9dfa517cd62de4420e5354369efb1323970ca5d277309a4248e0a91519c050",
+      "fileSha256": "91de0559258d2a69ebb1c8be278748924d4542c6e07b04ffb3cfd09bd417c8fd"
     },
     {
       "method": "dsagent.settings.update",
@@ -749,38 +755,38 @@
     {
       "method": "dsagent.wizard.back",
       "version": 1,
-      "sha256": "5b47c89c8147434d7507b17965ad6ef0fc52a5fd9eb946ed9888ad076263c411",
-      "fileSha256": "4f40674063dc1b14e543b584063c9473c2bb021b747da03c9352ecca8cd32a59"
+      "sha256": "1020356592621bcdadd235f158e08626581a173c03d558232cbcc6d80c2c04c0",
+      "fileSha256": "23a5a7ebf98850fc3c2cc636b924f5f0ee216f6ed46d4a0eae4482e68d84501b"
     },
     {
       "method": "dsagent.wizard.cancel",
       "version": 1,
-      "sha256": "e0015aa2ba73f89ffc4502aaa48d69425c931c1e54ce9bccdb0a9c727ec41755",
-      "fileSha256": "6099384b75c552c9c86bc79ca41357009a0f2684f4eac3bd541a1af1b95c59b9"
+      "sha256": "c745f30cf46822e0050cb1d662665a938c09ff92c21046921dbdf7c7238adec9",
+      "fileSha256": "266d82a187165f18474157a2fe7c0788395e93a4bc801fbd0f47941b98b22c54"
     },
     {
       "method": "dsagent.wizard.choose",
       "version": 1,
-      "sha256": "8e6995e604d23b6ec7d24f0806aa467463b99c82d5c1cbac805a88a215c34711",
-      "fileSha256": "9c5f87bd9761c0231859d8fe45811b4e363bbc99c9e3092d9df6505471322176"
+      "sha256": "f7134048fbf940a15699bac1d815e344254e2d5c31ec0d8685ef2bd02e04cca4",
+      "fileSha256": "034524ba29a87352ed9779c69a7a3225aec4fd834f62a34af8631ede24990da0"
     },
     {
       "method": "dsagent.wizard.collect",
       "version": 1,
-      "sha256": "c58d24bb2305bca89e3d1aeb0d6f1e29d45a9c1b96c687f2e10b5a94bdd8f985",
-      "fileSha256": "8eeb7f08cedab62c6c6932ac2a60301d978a3d2c9fdad93df3bb3df198b30b70"
+      "sha256": "56d2ec52bf1e22c12146dcd6bd52c5f00ba03f1798eb7e5bd710f536cbeb2d29",
+      "fileSha256": "23becb92c0f4e95279f8ead50a0cc4baa388de33789a0a0040c10760994b0184"
     },
     {
       "method": "dsagent.wizard.highlight",
       "version": 1,
-      "sha256": "5b7a3e1327d5a33f439382531844c459fdbb0a569676b07687e27800c31f6707",
-      "fileSha256": "d1186f1b67f8b51d42b150e69bd9b23d5e3003712844b5e25711dc794c4b81f5"
+      "sha256": "2bec7171e60f73a78a15856e2f988a7100e7d650d590a4a36fab6ed2442b6a3a",
+      "fileSha256": "ec837055273d7dbf8758d51ad18819bbe4e8e29c2fc020188fb38d4f46ba4a21"
     },
     {
       "method": "dsagent.wizard.pick",
       "version": 1,
-      "sha256": "ca862028bc37083df143225ef14125316aeec8eea80be4ab4689b0e300443e1d",
-      "fileSha256": "6e7cd93f75fc81eb6b1396f435b4c7d7f471bdb773481a8d83f99149668e427c"
+      "sha256": "ad65a630f9395ae3149324cbdce54af663a49901773afa7d31ffa89079238e4e",
+      "fileSha256": "1b967958f089146e9137d086cbe8fe9194205f2e21ee2e97017724a5ccaec9f4"
     },
     {
       "method": "dsagent.wizard.recording.edit",
@@ -797,26 +803,26 @@
     {
       "method": "dsagent.wizard.run",
       "version": 1,
-      "sha256": "278535f3686db79243ac9b2ffd8058c475f495b4da37f74563ca290985cf93d0",
-      "fileSha256": "6f88eaafd290b5a76af3be4bec400209058f99e6c928f5697b4dffd74b0246d5"
+      "sha256": "611ae26995f8e33b10030e5de7bf866c387407e1aaec33c57f4ad1045df6912c",
+      "fileSha256": "b404e382be624ed04059d98ecbb164ab34e7ef91b21ed52e4cf6353b2211d01b"
     },
     {
       "method": "dsagent.wizard.save",
       "version": 1,
-      "sha256": "b4c53f00df6686f95bde1dde4b0701ec8cb3406de5d197db3ee1e5fd81caa51e",
-      "fileSha256": "b0a4dadc791544e01d9f64f628bc0f0badd0886ab965bcc67cfb09c07ee05199"
+      "sha256": "88137d2f2530785faf77c093a7f17fbff351d452dc6862c932de0c8f0f8e59c3",
+      "fileSha256": "c8acc2b5fde04b79ff5d07bd0fcf949b3a17fe48b3633d94d8d7b89a59900288"
     },
     {
       "method": "dsagent.wizard.start",
       "version": 1,
-      "sha256": "52cac2b5c6d3f45ca96a962215b5b6f20094a136a154632a157b78cfb509dafc",
-      "fileSha256": "f3e59dde02828f7137dc18d6a589ac8967c02595f450126ab8aba657c7e88452"
+      "sha256": "b4d1b3398d72c9a3705fafc119a80ff21f1094bf8553e1a88e65f5f916136558",
+      "fileSha256": "b08d76673547c684985c0fc2a74d72a975fbf821699137b67f3fd7a515c29f9f"
     },
     {
       "method": "dsagent.wizard.state",
       "version": 1,
-      "sha256": "0d48565b65a688d79e471e83b097d02c5b445fe53d25530595aafac802b6c0eb",
-      "fileSha256": "f6c4856aab1125086f0a9ce636549f47b17842fdb46c9f019c2ac4b9c0325322"
+      "sha256": "0845b19258cf4bfcfda99ac52d7500b80cffe6e6658915790f7943f0c7ad05cb",
+      "fileSha256": "f7a054adf7169fb84e867811dc36d5996e33cc61a71d84623b5207d0ddb40769"
     },
     {
       "method": "dsagent.workflow.definition.get",

@@ -54,7 +54,7 @@ Execution state after the bounded wait; a terminal run with a local dataset carr
 | `stopSource` | enum (7 values, listed under Constraints) |  | A stopped run: who… |
 | `handoffEnding` | enum: aborted, timed-out, budget-exhausted, handoff-disabled, handoff-occupied, superseded-by-schedule |  | How a run that took… |
 | `recovery` | object {decline} |  | The in-run recovery… |
-| `coverage` | object {rowsSaved, rowsUnsaved, rowsRecovered, recordCheck, shortfallKind, unsavedRecordReason, …} |  | What the run collec… |
+| `coverage` | object {rowsSaved, rowsUnsaved, rowsRecovered, readsMerged, recordCheck, shortfallKind, …} |  | What the run collec… |
 | `siteResponsiveness` | object {verdict, reason, host, medianWaitMs, stalledRequests, failedRequests, …} |  | Present only while… |
 | `toleratedFailures` | object {count, firstError} |  | Failures the polici… |
 | `hasResult` | boolean |  | Whether at least on… |

@@ -118,7 +118,7 @@
           },
           "fingerprints": {
             "type": "array",
-            "description": "Permitted fingerprint fields for at most two browser kernels.",
+            "description": "Permitted fingerprint fields for at most three browser kernels.",
             "items": {
               "type": "object",
               "description": "One browser kernel fingerprint.",
@@ -397,7 +397,7 @@
               ],
               "additionalProperties": false
             },
-            "maxItems": 2
+            "maxItems": 3
           }
         },
         "required": [],

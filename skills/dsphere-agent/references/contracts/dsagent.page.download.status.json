@@ -1,0 +1,102 @@
+{
+  "method": "dsagent.page.download.status",
+  "requiredAgentCapabilities": [
+    "browser.control.hello-capabilities-256.v1"
+  ],
+  "version": 1,
+  "title": "Read a downloaded file's status",
+  "description": "Read again the file an address answered with when dsagent.page.open opened it (downloadStarted), by the downloadHandle that open returned: whether it is saved yet and, once complete, its confirmed local path (tell the person where the file is).",
+  "guidance": "Use it when the open answered downloadState in_progress; waitMs waits up to 30 s for the file to finish. Only the agent connection whose open returned the handle can read it, for 30 minutes. Never open the address again to get the file.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "downloadHandle": {
+        "type": "string",
+        "pattern": "^dl_[0-9a-f]{32}$",
+        "maxLength": 35,
+        "description": "Opaque handle of the file for dsagent.page.download.status, where your catalog lists that method: only the agent connection that opened the address reads it, for 30 minutes."
+      },
+      "waitMs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 30000,
+        "default": 0,
+        "description": "How long to wait for a file still arriving to finish (within the call's time); 0 answers at once."
+      }
+    },
+    "required": [
+      "downloadHandle"
+    ],
+    "additionalProperties": false,
+    "description": "The handle of the file to read."
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "downloadHandle": {
+        "type": "string",
+        "pattern": "^dl_[0-9a-f]{32}$",
+        "maxLength": 35,
+        "description": "Opaque handle of the file for dsagent.page.download.status, where your catalog lists that method: only the agent connection that opened the address reads it, for 30 minutes."
+      },
+      "downloadState": {
+        "type": "string",
+        "enum": [
+          "complete",
+          "in_progress",
+          "interrupted"
+        ],
+        "description": "complete (saved; downloadFilePath says where), in_progress (still arriving: not saved yet, never report a path; when your catalog lists dsagent.page.download.status, read it again there with its downloadHandle, otherwise tell the person it is still downloading in the browser) or interrupted (the browser stopped it: no file was saved)."
+      },
+      "downloadFileName": {
+        "type": "string",
+        "maxLength": 200,
+        "description": "With downloadStarted: the name the browser saved the file under in the Downloads folder, with its numbering of duplicates (report.csv, report (2).csv); never a folder. Absent while the browser has not chosen it."
+      },
+      "downloadFilePath": {
+        "type": "string",
+        "maxLength": 4096,
+        "description": "With a completed download: its confirmed absolute local path. Explicitly tell the person where this file resides; never infer a path for a pending or failed download."
+      },
+      "downloadSizeBytes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "With downloadStarted: the file size in bytes (the bytes announced while it is still running)."
+      },
+      "downloadMimeType": {
+        "type": "string",
+        "maxLength": 100,
+        "description": "With downloadStarted: the type the server sent the file as (text/csv, application/pdf)."
+      },
+      "downloadInterruptReason": {
+        "type": "string",
+        "maxLength": 64,
+        "description": "With downloadState interrupted: the browser's reason for stopping it (a server error, a refused or cancelled download): no file was saved."
+      },
+      "downloadWaitedMs": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "How long this read waited for the file to finish."
+      }
+    },
+    "required": [
+      "downloadHandle",
+      "downloadState",
+      "downloadWaitedMs"
+    ],
+    "additionalProperties": false,
+    "description": "The file as the browser holds it now."
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "page.read"
+  ],
+  "timeoutMs": 40000,
+  "maxInlineResultBytes": 8192,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

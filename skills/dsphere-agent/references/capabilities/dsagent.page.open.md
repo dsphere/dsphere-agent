@@ -23,7 +23,7 @@ The page to open and where.
 |---|---|---|---|
 | `url` | string (8–2048 chars, pattern under Constraints) | yes | Only the exact HTTP(S) URL supplied by the user… |
 | `pageContextId` | string (2–128 chars) |  | Optional page from dsagent.pages.list whose win… |
-| `sessionGroup` | enum: default, new, previous |  | Which browser session the page opens in. defaul… |
+| `sessionGroup` | enum: default, new, previous |  | Which browser session group the page opens in.… |
 | `sessionName` | string (0–40 chars, pattern under Constraints) |  | The session's name: lowercase letters, digits a… |
 | `windowPlacement` | enum: shared-window, new-window |  | Where a named session's tab group opens with it… |
 | `accountId` | string (0–128 chars, pattern under Constraints) |  | Account id from dsagent.app.accounts.list or ds… |
@@ -33,7 +33,7 @@ The page to open and where.
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Na… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one result only, no workflow kept. C… |
-| `waitUntil` | enum: settled |  | Optional: settled waits up to 10 s, as dsagent.… |
+| `waitUntil` | enum: settled |  | Optional: settled waits up to 10 s, like dsagen… |
 
 ## Input constraints
 
@@ -51,7 +51,16 @@ The opened page and its first compact view (absent when the page could not be re
 |---|---|---|---|
 | `pageContextId` | string (0–128 chars) |  | Opaque context of the opened page, accepted by… |
 | `url` | string (0–2048 chars) |  | Sanitized URL the page loaded (after redirects)… |
-| `title` | string (0–300 chars) |  | Bounded page title. |
+| `title` | string (0–300 chars) |  | Bounded page title; absent with downloadStarted. |
+| `downloadStarted` | enum: true |  | Present when the address answered with a file:… |
+| `downloadHandle` | string (0–35 chars, pattern under Constraints) |  | Opaque handle of the file for dsagent.page.down… |
+| `downloadState` | enum: complete, in_progress, interrupted |  | complete (saved; downloadFilePath says where),… |
+| `downloadFileName` | string (0–200 chars) |  | With downloadStarted: the name the browser save… |
+| `downloadFilePath` | string (0–4096 chars) |  | With a completed download: its confirmed absolu… |
+| `downloadSizeBytes` | integer (0…∞) |  | With downloadStarted: the file size in bytes (t… |
+| `downloadMimeType` | string (0–100 chars) |  | With downloadStarted: the type the server sent… |
+| `downloadInterruptReason` | string (0–64 chars) |  | With downloadState interrupted: the browser's r… |
+| `downloadWaitedMs` | integer (0…∞) |  | With downloadStarted: how long the open waited… |
 | `sessionName` | string (0–40 chars) |  | The named session the page opened in (sessionGr… |
 | `accountId` | string (0–128 chars) |  | The application account whose session the page… |
 | `accountSite` | enum: own, other |  | With accountId: own (the account's site; also w… |
@@ -72,23 +81,17 @@ The opened page and its first compact view (absent when the page could not be re
 | `pageMessages` | array of string (0–160 chars) (≤ 4) |  | What the page says in its alert, status and liv… |
 | `documentStatus` | integer (100…599) |  | HTTP status of the loaded document (404, 429, 5… |
 | `pageMetrics` | object {viewportWidth, viewportHeight, scrollX, scrollY, pixelsAbove, pixelsBelow} |  | Viewport and scroll metrics used for bounded na… |
-| `targets` | object {mode, added, changed, removedTargetIds, commonCapabilities, groups} |  | Opaque semantic targets of the page. |
-| `omittedTargets` | integer (1…∞) |  | Present when the page has more targets than are… |
-| `warnings` | array of object {code, message, nextActions} (≤ 1) |  | Typed advice from DSphere, never page text. STE… |
-| `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription st… |
-| `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and… |
-| `authentication` | object {status, type, confidence, retryAfterMs, waitingOn, attemptsLeft, …} |  | The sign-in monitor's verdict on the page: stat… |
-| `liveScript` | enum: allowed, not-allowed |  | Fast-mode tasks only: whether page.evaluate() i… |
-| `liveScriptReason` | enum (8 values, listed under Constraints) |  | With liveScript not-allowed: why. switch-off: t… |
-| `siteResponsiveness` | object {verdict, reason, host, medianWaitMs, stalledRequests, failedRequests, …} |  | Present only while something is wrong with how… |
+| … | 9 more fields in the contract | | |
 
 ## Result constraints
 
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
+- `downloadHandle`: matches `^dl_[0-9a-f]{32}$`
 - `siteKnowledge.pitfalls[].type`: one of `consent-wall`, `sign-in-wall`, `challenge-handoff`, `popup-overlay`, `search-needs-enter`, `hover-menu`, `opens-new-tab`, `lazy-load`, `infinite-scroll`, `slow-load`, `rate-limit`, `region-block`, `iframe`, `shadow-dom`, `date-picker`, `other`
 - `targets.added[].capabilities[]`: one of `click`, `detect-form-fields`, `handle-dialog`, `dismiss`, `drag`, `drag-move`, `drag-press`, `drag-release`, `edit-text`, `fill-form`, `history-back`, `history-forward`, `hover`, `input`, `paste`, `press-key`, `scroll`, `select`, `set-checkbox`, `set-radio`, `reload`, `upload-file`, `load-options`, `detect-marquees`, `detect-videos`, `pause-marquees`, `pause-videos`, `play-videos`, `resume-marquees`, `detect-ads`, `remove-ads`
 - `targets.changed[].capabilities[]`: same values as `targets.added[].capabilities[]`
+- `liveScript`: one of `allowed`, `not-allowed`
 - `liveScriptReason`: one of `not-fast-mode`, `switch-off`, `product-page`, `not-task-page`, `wall`, `dialog`, `browser`, `page-policy`
 
 ## Guidance

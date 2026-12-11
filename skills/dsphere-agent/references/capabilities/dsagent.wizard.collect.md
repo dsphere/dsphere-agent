@@ -31,7 +31,7 @@ What to read, from where, and how long to wait for the run.
 | `region` | object {pageContextId, targetId, targetRevision} |  | Optional: a target from dsagent.page.observe or page.find around the records (or one record); only sources inside or ar… |
 | `pageContextId` | string (0–128 chars, pattern under Constraints) |  | Optional page; default the region's page, else the active tab. |
 | `maxRecords` | integer (1…500) |  | Records to read, following the list's pagination; default 50. |
-| `waitMs` | integer (0…100000) |  | How long this call waits for the run after it starts; default 45000. The call itself ends 120 s after it started, so a… |
+| `waitMs` | integer (0…100000) |  | How long this call waits for the run after it starts. Omitted: up to 45000, ending 55 s after the call started. Pass it… |
 | `taskDescription` | string (1–2000 chars) |  | The person's request in detail, as you would tell them; DSphere shows it as the task in the SidePanel. When you follow… |
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan of several steps; auto (the default) for a request of one step. With cont… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checkli… |
@@ -72,7 +72,7 @@ The rows read, or why the read stopped or is still running.
 | `wizardId` | string (0–36 chars) |  | stopped: the wizard, now yours to continue or cancel. |
 | `wizardToken` | string (0–128 chars) |  | stopped: its ownership token; pass it with every dsagent.wizard.* call. |
 | `wizard` | object |  | stopped: the wizard state as dsagent.wizard.state returns it (pendingChoice, lastEndpoint, authentication, nextActions). |
-| `hint` | string (0–800 chars) |  | stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsage… |
+| `hint` | string (0–1200 chars) |  | stopped at fields because no AI model maps your fields (wizard.lastEndpoint field-mapping-model-unavailable): the dsage… |
 | `taskNotice` | object {code, previousTaskId, hint} |  | Present when this call's new taskDescription started a separate task on a page your other running task holds. |
 | `task` | object {speed, speedSetBy, warnings} |  | Present on the call that starts your task, and when a taskSpeed you passed did not apply: the speed the task runs at. |
 
