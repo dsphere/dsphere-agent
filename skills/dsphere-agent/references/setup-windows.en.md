@@ -1,6 +1,6 @@
 # Windows setup and troubleshooting
 
-Use this page only on Windows. The complete Skill supplies the executable; first use needs no browser-provided manifest. First use, updates and offline recovery must execute steps 1–4. Skip initialization only for confirmed-online routine tasks without an update.
+Use this page only on Windows. The complete Skill supplies the executable; first use needs no browser-provided manifest. First use, legacy migration and offline recovery must execute steps 1–4. Skip initialization only for confirmed-online routine tasks without an update.
 
 ## Execution order
 
@@ -9,7 +9,7 @@ Execute detection, registration and readback now, then configure MCP. These are 
 Known packaged/sandboxed/different-user contexts go directly to external completion before browser detection. Otherwise use only the verified bundled installer: it checks the process and its bounded ancestor chain for package identity, restricted token and the process SID against the shell owner's SID on the current desktop, before manifest/registry access, for both install and `--check`. An unpackaged helper beneath a packaged desktop app is not proof that its registration is browser-visible; it also requires external completion. Missing/inaccessible desktop identity fails closed (including headless sessions). Environment usernames and Full Access are not identity evidence. Never substitute `reg add`, registry APIs, `configure`, another shell launched by the agent, HKLM/HKEY_USERS writes, impersonation or disabled security controls. This also applies to older packages lacking the checks.
 
 - First use or a missing manifest: execute steps 1–4.
-- Skill update or relocation: execute steps 1–4 even with the same path or matching manifest, then request restart to replace old processes.
+- For a compatible managed update go directly to [current-session activation](client-setup.en.md). Relocation requires detection and registration readback.
 - `EXTENSION_OFFLINE` or an empty instance list: execute steps 1–4 before requesting restart or login. An empty list does not establish Native Host health. When the browser is open and you still cannot connect, the browser may be running another agent's DSphere Agent (it runs one at a time): ask the person to open the DSphere side panel → More → Install MCP and click Activate beside your agent, or Connect when you are not installed there, then call `dsagent_list_instances` once more.
 - Failure at any step: report the actual error and step. A permission/security failure follows the guarded manual completion below; other failures stop. Do not claim configured or prescribe restart as a substitute.
 
@@ -105,13 +105,13 @@ The following instructions remain only for a browser without Finish Connecting t
 3. Ask the user to open a normal PowerShell window from Windows Start under the same Windows account that runs the selected browser, paste that exact command, and return only its final one-line JSON or the final error. Do not launch this window from the agent. Do not ask them to use Registry Editor, construct values manually, disable security controls or run as Administrator; HKCU normally needs no elevation. Do not accept “done” as verification.
 4. Accept the receipt only when `verification=passed`, `status=registered`, `challenge` equals the fresh challenge, and `registrations` contains exactly the installed brands from its `detectedTargets` external scan—one entry per root, each with `status=registered`. Validate each brand/root pair against the table above. `manifestPath` must match the external scan's `expectedManifestPath`, never the sandbox's path; `nativeAgentPath`, manifest `path` evidence and `descriptor.command` must equal the verified Skill executable, with descriptor args exactly `mcp`, `serve`, `--stdio`. A missing/extra brand, duplicate root, mismatch, missing field or helper error remains blocked. Older helpers without external-scan evidence require the user to return the normal PowerShell detector output as well. Only a valid receipt permits step 4; browser/runtime verification remains mandatory.
 
-## 4. Configure the client, then request restart and verify
+## 4. Configure and verify the current session
 
 Use the installed target from the fresh scan; it needs its own verified registration. Do not create keys for other browsers, and do not remove their existing registrations or an existing Chromium registration during repair.
 
-Use the returned descriptor: MCP command equals `nativeAgentPath`, with args `mcp serve --stdio`. Continue to [shared MCP setup, restart prompt and verification](client-setup.en.md). Use the client’s native MCP settings; do not add a second service name or substitute another browser tool.
+Verify the returned registration descriptor against the selected Skill. Use [managed MCP setup](client-setup.en.md) for the stable client command.
 
-The browser launches the runtime through Native Messaging. Never start a bare executable as a second runtime or impersonate its handshake. After installation, update or rebinding, explicitly request a full restart of the selected browser using the shared guide, and wait for confirmation before verification. If the read-only instance query is empty, confirm they are logged in and the Extension is loaded; do not assume login is missing.
+The browser launches the runtime through Native Messaging. Never start a bare executable as a second runtime or impersonate its handshake. Verify both running builds in the original session. If the read-only instance query is empty, confirm they are logged in and the Extension is loaded; do not assume login is missing.
 
 ## Updates and relocation
 

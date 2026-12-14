@@ -2,7 +2,7 @@
 
 **Get a run's repair handoff** · risk `read-sensitive` · timeout 45000 ms · inline result ≤ 49152 bytes · concurrency `shared-read`
 
-Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop…
+Read your open repair handoff (pause.kind agent-repair) before answering. Check handoff.inputGuidance, handoff.timeoutGuidance, handoff.unknownGuidance, handoff.effectGuidance, handoff.selectorGuidance or handoff.readinessGuidance when present. Only the run starter may answer.
 
 ## Invocation
 
@@ -42,7 +42,7 @@ The open handoff and the page to repair it on.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `executionId` | string (0–128 chars) |  | The paused run. |
-| `handoff` | object {handoffId, endpoint, stepPoint, endpointDetails, nodeId, blockType, …} |  | The open handoff. |
+| `handoff` | object {handoffId, endpoint, stepPoint, canAnswer, timeoutGuidance, unknownGuidance, …} |  | The open handoff. |
 | `pageContextId` | string (0–128 chars) |  | The run page the block failed on, issued to you: observe it (dsagent.page.observe / find) and act on it while the run w… |
 | `recordedTarget` | object {tag, role, label, group, intent, targetMode} |  | What the block was recorded on; a retarget must name an element the Extension verifies against it. |
 | `candidates` | object {revision, query, matches, evidenceOnly} |  | Present when candidates were asked for and the run page and the recorded element have something to search by. |

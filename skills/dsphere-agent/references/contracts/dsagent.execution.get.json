@@ -2,8 +2,8 @@
   "method": "dsagent.execution.get",
   "version": 1,
   "title": "Get execution",
-  "description": "Read current workflow execution status.",
-  "guidance": "A run in this browser reports its pause (a sign-in wall with who must act and until when, host pressure with its way out, your repair handoff, or a confirmation only the person gives), its progress and its pages; a terminal run reports how it ended (endpoint, node, coverage, stop source), read back from the DSphere backend for a run in another browser.",
+  "description": "Read workflow status, local progress and pages, or the terminal outcome and coverage. Check pause and nextActions first. For your repair pause read dsagent.execution.handoff.get before answering.",
+  "guidance": "Respect canAnswer, timeoutGuidance, unknownGuidance, effectGuidance, selectorGuidance and readinessGuidance when present. Respect sign-in, host pressure and human confirmations.",
   "inputSchema": {
     "type": "object",
     "properties": {
@@ -161,6 +161,15 @@
             "maxLength": 60,
             "description": "plan: the plan limit the server named (AUTOMATION_DAILY_LIMIT, AUTOMATION_CONCURRENCY, PLAN_EXPIRED, ...)."
           },
+          "authReason": {
+            "type": "string",
+            "enum": [
+              "wait-expired",
+              "interruption-limit",
+              "effect-uncertain"
+            ],
+            "description": "The verified reason sign-in interrupted the step, when known locally."
+          },
           "wallType": {
             "type": "string",
             "maxLength": 40,
@@ -245,6 +254,76 @@
             "maxLength": 20,
             "description": "effect: click, upload or navigation."
           },
+          "startEndpoint": {
+            "type": "string",
+            "enum": [
+              "target-not-found",
+              "target-ambiguous",
+              "target-stale",
+              "target-out-of-range",
+              "target-covered",
+              "recorded-target-unreached",
+              "list-unbound",
+              "click-not-dispatched",
+              "loop-no-elements",
+              "wait-timeout",
+              "readiness-deadline",
+              "readiness-target-missing",
+              "readiness-wrong-document",
+              "readiness-unresolved",
+              "block-timeout",
+              "navigation-failed",
+              "navigation-not-observed",
+              "new-tab-not-opened",
+              "new-tab-url-rejected",
+              "new-tab-open-failed",
+              "tab-unavailable",
+              "effect-unverified",
+              "detail-visit-unverified",
+              "media-state-unverified",
+              "nested-identity-conflict",
+              "continuation-source-changed",
+              "traversal-budget-exhausted",
+              "record-limit-not-reached",
+              "list-load-incomplete",
+              "records-not-saved",
+              "config-invalid",
+              "input-data-unavailable",
+              "execution-state-invalid",
+              "api-request-failed",
+              "browser-operation-failed",
+              "local-save-failed",
+              "script-error",
+              "permission-denied",
+              "person-declined",
+              "auth-required",
+              "execution-stopped",
+              "parallel-group-timeout",
+              "workflow-invalid",
+              "engine-error",
+              "dataset-save-unconfirmed",
+              "plan-restricted",
+              "plan-check-unavailable",
+              "browser-upgrade-required",
+              "run-ownership-conflict",
+              "recovery-replay-forbidden",
+              "run-tab-group-closed",
+              "recovery-reopen-unavailable",
+              "recovery-attempts-exhausted",
+              "recovery-snapshot-missing",
+              "unclassified",
+              "confirmation-declined",
+              "confirmation-expired",
+              "upload-not-placed",
+              "account-not-available"
+            ],
+            "description": "detail-visit: how opening the detail page failed."
+          },
+          "startReason": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "detail-visit: the known reason the opening step failed."
+          },
           "fields": {
             "type": "integer",
             "minimum": 0,
@@ -271,10 +350,99 @@
         ],
         "description": "How the endpoint was known: typed by its owner, a stable code, or read from an untyped message."
       },
+      "collectionRecovery": {
+        "type": "object",
+        "properties": {
+          "shortfallKind": {
+            "type": "string",
+            "enum": [
+              "list-stopped-short",
+              "records-not-saved",
+              "parents-not-visited",
+              "visits-unresolved",
+              "visits-failed",
+              "visits-short",
+              "records-skipped",
+              "field-blank",
+              "replies-unresolved"
+            ],
+            "description": "First confirmed shortfall, absent if unknown."
+          },
+          "blankFieldCause": {
+            "type": "string",
+            "enum": [
+              "sampled-value",
+              "no-sampled-value",
+              "read-blanked"
+            ],
+            "description": "For field-blank, how the field came out blank, when known."
+          },
+          "unsavedRecordReason": {
+            "type": "string",
+            "enum": [
+              "cap-rejected",
+              "merged-duplicate",
+              "collapsed",
+              "blank-record",
+              "beyond-aligned-length",
+              "row-without-id"
+            ],
+            "description": "For records-not-saved, why records were lost, when known."
+          },
+          "rowsSaved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Confirmed saved rows. Missing means unknown."
+          },
+          "guidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What to verify before considering a user-requested continuation. Never restart or wait on the terminal run."
+          }
+        },
+        "required": [
+          "guidance"
+        ],
+        "additionalProperties": false,
+        "description": "COLLECTION_PARTIAL only. Report the shortfall even if the row count is complete. Keep existing rows. Check the local checkpoint before considering continuation."
+      },
+      "fileRequest": {
+        "type": "string",
+        "enum": [
+          "missing",
+          "unreadable"
+        ],
+        "description": "Why the file was unavailable. The run has ended."
+      },
+      "inputGuidance": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Read-only checks for an input refusal or missing file. Keep existing rows and report missing details."
+      },
+      "authGuidance": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Read-only checks after a run ended at a sign-in or verification wall."
+      },
+      "timeoutGuidance": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Read-only checks for a run that ended with a node timeout."
+      },
+      "unknownGuidance": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Read-only guidance for an ended run with an unresolved node failure."
+      },
+      "effectGuidance": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Read-only checks for an ended run whose effect was not verified."
+      },
       "errorCode": {
         "type": "string",
         "maxLength": 100,
-        "description": "The terminal error code of the endpoint (NODE_* for a node, ENGINE_ERROR, SQLITE_SCHEMA_WRITE_UNCONFIRMED, PLAN_RESTRICTED)."
+        "description": "The terminal error code, including COLLECTION_PARTIAL without a node failure, or the code of the endpoint (NODE_* for a node, ENGINE_ERROR, SQLITE_SCHEMA_WRITE_UNCONFIRMED, PLAN_RESTRICTED)."
       },
       "errorNodeId": {
         "type": "string",
@@ -1261,6 +1429,94 @@
             "minimum": 1,
             "description": "How many failures the run passed over, such as detail visits whose page did not open; each such record is kept with empty detail fields."
           },
+          "inputFailure": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "enum": [
+                  "config-invalid",
+                  "input-data-unavailable",
+                  "detail-visit-unverified"
+                ],
+                "description": "The input failure or the interrupted detail visit."
+              },
+              "endpointDetails": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind"
+                ],
+                "description": "Value-free evidence of the input refusal.",
+                "properties": {
+                  "kind": {
+                    "description": "Whether the refusal concerns an address or a detail visit.",
+                    "type": "string",
+                    "enum": [
+                      "run-address",
+                      "detail-visit"
+                    ]
+                  },
+                  "reason": {
+                    "description": "Why the address rule rejected the original address.",
+                    "type": "string",
+                    "enum": [
+                      "empty",
+                      "too-long",
+                      "template",
+                      "scheme",
+                      "credentials",
+                      "malformed"
+                    ]
+                  },
+                  "fields": {
+                    "description": "Number of fields required for the detail visit.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "read": {
+                    "description": "No detail fields were read before the input refusal.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 0
+                  },
+                  "startEndpoint": {
+                    "description": "The reason the detail page could not be opened.",
+                    "type": "string",
+                    "enum": [
+                      "config-invalid",
+                      "input-data-unavailable"
+                    ]
+                  },
+                  "startReason": {
+                    "description": "The address problem reported at the start of this visit.",
+                    "type": "string",
+                    "enum": [
+                      "empty",
+                      "too-long",
+                      "template",
+                      "scheme",
+                      "credentials",
+                      "malformed"
+                    ]
+                  }
+                }
+              },
+              "fileRequest": {
+                "type": "string",
+                "enum": [
+                  "missing",
+                  "unreadable"
+                ],
+                "description": "Why the file was unavailable. The run has ended."
+              }
+            },
+            "required": [
+              "endpoint"
+            ],
+            "additionalProperties": false,
+            "description": "First typed input refusal among the failures this run tolerated."
+          },
           "firstError": {
             "type": "string",
             "maxLength": 500,
@@ -1356,7 +1612,7 @@
               "person",
               "host"
             ],
-            "description": "Who the run waits on. auth: person (manual help is needed); agent = handle the sign-in or verification wall on your run page with authorized page interactions; manual help is optional and attemptsLeft is advisory; once it is gone the run resumes by itself. resource: host (the pressure must ease, or the person adjusts the resource-pressure settings). agent-repair: agent = you (the person may also answer in the SidePanel; the first answer wins); person = your control session ended and did not come back within 30 s, so the person answers in the SidePanel until deadline (moved earlier, at most 5 minutes); you may still answer while it is open. A run you did not start (openedFor person) waits on the person from the start. confirmation: person."
+            "description": "Who the run waits on. auth: person (manual help is needed); agent = handle the sign-in or verification wall on your run page with authorized page interactions; manual help is optional and attemptsLeft is advisory; once it is gone the run resumes by itself. resource: host (the pressure must ease, or the person adjusts the resource-pressure settings). agent-repair: agent means the starting agent, subject to canAnswer. The person may also answer in the SidePanel. First answer wins. person means leave the repair to them. A run you did not start (openedFor person) waits on the person from the start. confirmation: person."
           },
           "decision": {
             "type": "string",
@@ -1387,6 +1643,11 @@
             "type": "string",
             "maxLength": 40,
             "description": "ISO time. auth: the run ends failed on auth-required if the person has not passed the wall by then (60 minutes; a restart keeps it). resource: the pause is escalated to the person then (escalated true); the run stays paused. agent-repair: the run ends failed on the block's endpoint if you have not answered; it stands still while a sign-in wall outranks the handoff, and it is absent while the handoff waits on the person who has not seen it yet (the run stays paused until they do). confirmation: the run ends stopped, having opened nothing, if the person has not answered by then."
+          },
+          "authGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "How to wait for verification or handle the paused page within your current authority."
           },
           "wall": {
             "type": "object",
@@ -1421,7 +1682,7 @@
           },
           "handoff": {
             "type": "object",
-            "description": "auth: the repair handoff the wall outranks, still open and still yours to answer (the same fields as an agent-repair pause: handoffId, endpoint, nodeId, blockType, attempt, deadline, answers, retargetable, pageContextId). Its deadline stands still while the wall stands; answer it once the person passed the wall, or now."
+            "description": "auth: an open handoff behind the wall (the same fields as an agent-repair pause: handoffId, endpoint, nodeId, blockType, attempt, deadline, answers, retargetable, pageContextId). Its deadline stands still while the wall stands; for any repair handle the wall first, then read the current pause."
           },
           "trigger": {
             "type": "string",
@@ -1480,6 +1741,105 @@
             ],
             "additionalProperties": false,
             "description": "resource: what ends the pause other than the pressure easing."
+          },
+          "canAnswer": {
+            "type": "boolean",
+            "description": "Guided repair only. True when this caller holds the current repair pause. Otherwise leave it to its holder."
+          },
+          "parked": {
+            "type": "boolean",
+            "description": "A parked parallel item uses its own recovery protocol."
+          },
+          "inputGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check the refused detail input before answering the current handoff."
+          },
+          "endpointDetails": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind"
+            ],
+            "description": "Value-free evidence of the input refusal.",
+            "properties": {
+              "kind": {
+                "description": "Whether the refusal concerns an address or a detail visit.",
+                "type": "string",
+                "enum": [
+                  "run-address",
+                  "detail-visit"
+                ]
+              },
+              "reason": {
+                "description": "Why the address rule rejected the original address.",
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "too-long",
+                  "template",
+                  "scheme",
+                  "credentials",
+                  "malformed"
+                ]
+              },
+              "fields": {
+                "description": "Number of fields required for the detail visit.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "read": {
+                "description": "No detail fields were read before the input refusal.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 0
+              },
+              "startEndpoint": {
+                "description": "The reason the detail page could not be opened.",
+                "type": "string",
+                "enum": [
+                  "config-invalid",
+                  "input-data-unavailable"
+                ]
+              },
+              "startReason": {
+                "description": "The address problem reported at the start of this visit.",
+                "type": "string",
+                "enum": [
+                  "empty",
+                  "too-long",
+                  "template",
+                  "scheme",
+                  "credentials",
+                  "malformed"
+                ]
+              }
+            }
+          },
+          "timeoutGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check the original page and elapsed wait before answering the current timeout."
+          },
+          "unknownGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check the original failure and local progress before choosing an offered answer."
+          },
+          "effectGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Effect verification and the next read for the caller holding this pause."
+          },
+          "selectorGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Target lookup failure and the next read for the caller holding this pause."
+          },
+          "readinessGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Readiness failure and the next read for the caller holding this pause."
           },
           "handoffId": {
             "type": "string",
@@ -1604,7 +1964,7 @@
       },
       "terminal": {
         "type": "boolean",
-        "description": "true: the run has ended (completed, partial, failed, restricted or stopped) and its artifacts are final; false: wait again or read progress. A failed or partial run names its endpoint, errorNodeId, recovery and coverage."
+        "description": "true: the run has ended (completed, partial, failed, restricted or stopped) and its artifacts are final; false: check pause and nextActions before waiting. COLLECTION_PARTIAL names collectionRecovery. A failed node names its endpoint, errorNodeId, recovery and coverage."
       },
       "resultDelivery": {
         "type": "string",
@@ -1706,7 +2066,7 @@
       "nextActions": {
         "type": "array",
         "maxItems": 3,
-        "description": "What to call next, in order, each a full call with this run's ids filled. Terminal: read the result (dsagent.artifact.read, dsagent.execution.data.export, dsagent.artifacts.list; empty when the run left no result); never wait again. An open repair handoff that is yours to answer: dsagent.execution.handoff.get, then resume or abort. A sign-in pause of your run: wait, or dsagent.execution.auth.resume once the person says they signed in; a challenge yours to try (pause.waitingOn agent): read pause.pageContextId, pass it, wait. Otherwise (running, pending, a wall or a handoff the person answers): dsagent.execution.wait.",
+        "description": "What to call next, in order, each a full call with this run's ids filled. COLLECTION_PARTIAL: follow collectionRecovery and check dsagent.execution.checkpoint.get. Other terminal runs: read the result (dsagent.artifact.read, dsagent.execution.data.export, dsagent.artifacts.list; empty when the run left no result); never wait again. An open repair handoff that is yours to answer: dsagent.execution.handoff.get, then resume or abort. A sign-in pause of your run: wait, or dsagent.execution.auth.resume once the person says they signed in; a challenge yours to try (pause.waitingOn agent): read pause.pageContextId, pass it, wait. Otherwise (running, pending, a wall or a handoff the person answers): dsagent.execution.wait.",
         "items": {
           "type": "object",
           "additionalProperties": false,
@@ -1741,6 +2101,7 @@
           "type": "string",
           "enum": [
             "dsagent.execution.wait",
+            "dsagent.execution.checkpoint.get",
             "dsagent.execution.handoff.get",
             "dsagent.execution.handoff.resume",
             "dsagent.execution.handoff.abort",

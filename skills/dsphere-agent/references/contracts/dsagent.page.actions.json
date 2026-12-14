@@ -1465,7 +1465,7 @@
           "hint": {
             "type": "string",
             "maxLength": 120,
-            "description": "For failed: the owner's way on, as the single action's details.hint says it (a target that does not take the action names the action it takes)."
+            "description": "For failed: the owner's way on, as the single action's details.hint says it (a target that does not take the action names the action it takes). For wait-timed-out on target-present by words: set when the words appear on the page as plain text rather than a control, suggesting until: 'text-present'."
           },
           "availableOptions": {
             "type": "string",
@@ -3654,11 +3654,11 @@
               "entered": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "Elements the hover newly entered; 0 means the pointer was already inside the target and no enter event was sent."
+                "description": "Elements the hover newly entered; 0 means no enter event was sent."
               },
               "pointerAlreadyInside": {
                 "type": "boolean",
-                "description": "The pointer path already held the target before the move: hover away (another target or the page), then hover again, to re-enter it."
+                "description": "The pointer path already held the target before the move; non-page controls move off and re-enter within the same call (entered > 0)."
               },
               "cssHoverRulesApplied": {
                 "type": "integer",

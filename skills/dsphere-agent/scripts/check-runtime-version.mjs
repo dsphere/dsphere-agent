@@ -44,7 +44,7 @@ export function checkRuntimeVersion(manifest, response, instanceId) {
     return result('status-unavailable', 'Refresh the current MCP connection and query dsagent_get_runtime_status again.')
   }
   const matches = build => build?.version === expected.version && sameCommit(build?.commit, expected.commit) && sameInstant(build?.buildDate, expected.buildDate)
-  if (!matches(data.connector)) return result('connector-update-required', 'Reconnect MCP; restart the AI client if its current server stays old.')
+  if (!matches(data.connector)) return result('connector-update-required', 'Keep the current session. Check the managed launcher and wait for in-flight calls to finish before verifying again.')
   if (data.discoveryStatus !== 'complete') return result('discovery-incomplete', 'Resolve incomplete runtime discovery before declaring the upgrade complete.')
   if (typeof instanceId !== 'string' || !instanceId || instanceId.length > 128) {
     return result('browser-not-confirmed', 'Select the intended online DSphere browser instance using dsagent_list_instances.')
@@ -53,13 +53,13 @@ export function checkRuntimeVersion(manifest, response, instanceId) {
   if (selected.length > 1) return result('runtime-ambiguous', 'Resolve multiple runtime claims for the selected browser.')
   if (!selected.length) {
     if (data.runtimes.some(r => r?.status === 'unsupported' || r?.status === 'unavailable')) {
-      return result('runtime-version-unavailable', 'Check the browser binding and restart the selected browser; runtime version is not confirmed.')
+      return result('runtime-version-unavailable', 'Check the selected browser binding. Verification is pending.')
     }
     return result('browser-offline', 'Check the selected browser and extension connection; preserve the pending task.')
   }
   const runtime = selected[0]
   if (runtime.status !== 'available') return result('runtime-version-unavailable', 'Check the browser runtime and re-query after reconnection.')
-  if (!matches(runtime.build)) return result('runtime-update-required', 'Verify the selected browser binding, then fully quit and reopen that browser.')
+  if (!matches(runtime.build)) return result('runtime-update-required', 'Check the selected browser binding and managed update status. Preserve the current task.')
   if (runtime.extension?.status !== 'online' || runtime.extension?.browserProduct !== 'dsphere') {
     return result('browser-not-confirmed', 'Verify that the selected DSphere browser extension is online.')
   }

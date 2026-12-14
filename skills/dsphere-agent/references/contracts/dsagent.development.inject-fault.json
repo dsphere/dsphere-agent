@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Inject a fault into the running development Extension",
   "description": "Development only: reproduce on demand a fault the release gate must see handled (failure-endpoint fallback X10). Advertised only by development builds.",
-  "guidance": "kind=sqlite-lost-ack makes the next `times` dataset commits of this browser succeed on disk but lose their acknowledgment, so the workflow run retries them from its durable outbox (L8): the flush gives the lost acknowledgment one attempt, then the outbox retry gives it three rounds: times 1 to 3 recover the rows on the retry (coverage.rowsRecovered), times 4 or more exhaust it and the run reports rowsUnsaved. kind=sqlite-clear disarms it. kind=run-tab-group-closed closes every tab of the running execution's tab group as a person closing the group would, so the run reopens its page and resumes at its loop (L7), with its interrupted parallel items handed to you after the group. Faults stay armed until spent or cleared and affect every run of this browser: arm one right before the run that must meet it and clear it afterwards. Requires an idempotency key.",
+  "guidance": "kind=sqlite-lost-ack makes the next `times` dataset commits of this browser succeed on disk but lose their acknowledgment, so the workflow run retries them from its durable outbox (L8): the flush gives the lost acknowledgment one attempt, then the outbox retry gives it three rounds: times 1 to 3 recover the rows on the retry (coverage.rowsRecovered), times 4 or more exhaust it and the run reports rowsUnsaved. kind=sqlite-clear disarms it. kind=run-tab-group-closed closes every tab of the running execution's tab group as a person closing the group would, so the run reopens its page and resumes at its loop (L7), with its interrupted parallel items handed to you after the group. Only SQLite faults affect every run. kind=read-unavailable simulates a content failure and kind=read-timeout simulates an unresponsive document during get-text on the named running execution for up to 20 attempts or 60 seconds. Use kind=read-clear with the same executionId when the repair pause appears, before checking and retrying the read. Requires an idempotency key.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -14,9 +14,12 @@
         "enum": [
           "sqlite-lost-ack",
           "sqlite-clear",
-          "run-tab-group-closed"
+          "run-tab-group-closed",
+          "read-unavailable",
+          "read-timeout",
+          "read-clear"
         ],
-        "description": "sqlite-lost-ack: the next dataset commits lose their acknowledgment; sqlite-clear: disarm it; run-tab-group-closed: close the execution's tab group."
+        "description": "Choose a lost write acknowledgment, a closed run tab group or a temporary read fault. Clear a read fault on the same execution."
       },
       "times": {
         "type": "integer",
@@ -27,7 +30,7 @@
       "executionId": {
         "type": "string",
         "maxLength": 64,
-        "description": "run-tab-group-closed only: the running execution whose tab group to close."
+        "description": "The running execution for run-tab-group-closed, read-timeout or read-unavailable. Use the same execution ID to clear a read fault even after the run ends."
       }
     },
     "required": [
@@ -44,7 +47,10 @@
         "enum": [
           "sqlite-lost-ack",
           "sqlite-clear",
-          "run-tab-group-closed"
+          "run-tab-group-closed",
+          "read-unavailable",
+          "read-timeout",
+          "read-clear"
         ],
         "description": "The fault that was injected or cleared."
       },
@@ -72,6 +78,32 @@
           }
         },
         "required": [
+          "remaining",
+          "fired"
+        ]
+      },
+      "read": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The read fault state for the named execution.",
+        "properties": {
+          "executionId": {
+            "type": "string",
+            "description": "The running execution."
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Remaining read failures."
+          },
+          "fired": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Read failures injected since arming."
+          }
+        },
+        "required": [
+          "executionId",
           "remaining",
           "fired"
         ]

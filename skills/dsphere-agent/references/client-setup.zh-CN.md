@@ -1,6 +1,8 @@
 # 客户端中立的 MCP 配置
 
-先按当前平台安装说明完成检测、程序注册和回读。把配置命令返回的 `descriptor` 作为 `mcpDescriptor`，command 必须等于浏览器 manifest 回读得到的 Skill 程序绝对路径。不存在浏览器随包程序或未构建源码的回退路径。MCP 注册同一程序：
+已接入托管入口的兼容更新沿用原来授权的 Skill 位置。用户批准更新并校验新包后，在该 Skill 目录执行 `node scripts/managed-upgrade.mjs --confirmed`。保留当前会话和已匹配的配置，无需再次注册、重启或新建对话。浏览器核实已注册的来源，等任务空闲后自动切换构建。浏览器离线时报告待验证。
+
+首次安装或从旧直连路径迁移时，先按平台说明完成注册和回读。在用户确认后运行相同命令。命令返回待验证的 descriptor，等浏览器准备好启动程序后，用该 descriptor 配置客户端。浏览器运行经过校验的版本副本。启动程序缺失或身份不符时报告待验证，禁止猜路径。保留信任限制和固定版本。仅在旧宿主确实无法原地加载初始配置时，说明具体原因并请求一次性必要操作。
 
 ```json
 {
@@ -12,7 +14,7 @@
 }
 ```
 
-使用当前 AI 客户端原生的 MCP 配置 API、设置页面或 CLI。不得把 descriptor 改写成 HTTP 配置。已有配置完全一致时保留并重连，不删除有效服务。
+使用当前 AI 客户端原生的 MCP 配置 API、设置页面或 CLI。不得把 descriptor 改写成 HTTP 配置。已有配置完全一致时保留当前连接，不删除有效服务。
 
 ## Codex CLI
 
@@ -28,14 +30,7 @@ codex mcp get dsphere-agent
 codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
 ```
 
-已有配置与 descriptor 不一致时，只移除客户端配置再重新添加：
-
-```sh
-codex mcp remove dsphere-agent
-codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
-```
-
-随后新建任务或重新连接 MCP，使工具列表刷新。
+保留已匹配的入口。只迁移可唯一识别的旧 DSphere 条目，保留其他选项和用户设置。多个候选或版本锁定时停止。
 
 ## OpenCode 与其他客户端
 
@@ -48,17 +43,9 @@ codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
 
 替换前必须先检查。只有一个旧名称配置明确指向 `dsphere-native-agent` 时，才迁移为稳定名称 `dsphere-agent`；存在多个候选时，删除前必须让用户选择。如果客户端不支持本地 stdio MCP，应说明限制，不得虚构其他 transport。
 
-## 安装或更新后：提示重启并等待
+## 生效
 
-前置条件：本轮已执行平台检测、配置命令，`--check` 返回 `registered`，已回读 manifest，且 MCP 配置已核对。未满足时返回平台说明完成配置，不能跳到重启。
-
-首次安装、更新 Skill 或重新绑定 Native Host 满足以上条件后，必须主动告诉用户：
-
-> 配置已完成。请先保存浏览器中的工作，完全退出并重新打开【所选浏览器名称】，仅关闭标签页不算退出。重启后告诉我，我再检查连接并继续原任务。
-
-等待用户确认已重启，期间不重试浏览器任务，不循环查询离线状态，也不自动关闭浏览器。即使程序路径相同或配置返回 `unchanged`，更新后的旧进程仍需重启；此时只能报告“配置完成，待重启验连”，不能说“已可用”。
-
-确认重启后重连客户端 MCP，再执行下面的只读验连；选定浏览器在线且通过下方“升级完成判定”后才继续任务。工具仍未加载时，提示重启 AI 客户端。仍离线则报告“配置已核验，但浏览器扩展尚未连通”，检查实际浏览器/扩展状态和启动错误；不要重复要求重启、重复下发任务或断言用户未登录。
+保留当前任务及之前已验证的包。工具缺失时，报告受影响的客户端及入口加载状态。验证期间不重放业务操作。
 
 ## 验连
 
@@ -68,7 +55,7 @@ codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
 
 - `dsagent_get_runtime_status`（安装/更新后的运行版本验收）
 - `dsagent_list_instances`
-- 仅需具体契约时，对选定在线实例用精确 `method` 和 `limit:1` 调用 `dsagent_list_capabilities`；日常验连不读取完整目录
+- 对选定实例调用 `dsagent_list_capabilities`，使用 `detail=index`。目录有效且非空才可报告成功。
 
 连接配置验证期间不得调用 `dsagent_invoke` 或 `dsagent_read`。
 
@@ -76,7 +63,7 @@ codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
 
 安装和升级完成还要求[完整阅读文档并重建记忆缓存](documentation-memory.md)。学习覆盖率及缓存是否持久化须与下方运行版本检查分别报告，两者不能互相替代。
 
-安装、更新或重新绑定后，从**当前客户端实际连接的 MCP 服务**调用 `dsagent_get_runtime_status`，保存完整结构化返回。不要另启动新 Connector 自检来代替当前连接。工具缺失表示 Connector 过旧或工具列表未刷新，先重连 MCP，必要时重启客户端。
+安装、更新或重新绑定后，从**当前客户端实际连接的 MCP 服务**调用 `dsagent_get_runtime_status`，保存完整结构化返回。不要另启动新 Connector 自检来代替当前连接。工具缺失时报告待验证。
 
 从 `dsagent_list_instances` 确认所选浏览器的在线 instanceId，然后运行：
 
@@ -84,4 +71,4 @@ codex mcp add dsphere-agent -- "<descriptor.command>" mcp serve --stdio
 node "<Skill目录>/scripts/check-runtime-version.mjs" --status "<保存的MCP返回.json>" --instance-id "<所选instanceId>"
 ```
 
-脚本按已校验随包清单的 `nativeVersion/sourceCommit/builtAt` 比较 Connector 与该浏览器 runtime 的 `version/commit/buildDate`；Skill 版本不是 Native 版本。只有 `verified=true`、配置回读已通过，才报告升级完成。Connector 不匹配引导重连 MCP；runtime 不匹配先核查绑定再重启浏览器；unsupported、unavailable、离线、多候选或字段缺失均不算通过。Node 不可用时按相同字段精确比对，不跳过任何一侧。保留旧包及原任务，不自动终止进程、不重放任务。普通已验连任务无需重复版本检查。
+脚本按已校验随包清单的 `nativeVersion/sourceCommit/builtAt` 比较 Connector 与该浏览器 runtime 的 `version/commit/buildDate`；Skill 版本不是 Native 版本。只有 `verified=true`、配置回读已通过，才报告升级完成。任一构建不符时核查所选入口和绑定。unsupported、unavailable、离线、多候选或字段缺失均不算通过。Node 不可用时按相同字段精确比对，不跳过任何一侧。保留旧包及原任务，不自动终止进程、不重放任务。普通已验连任务无需重复版本检查。

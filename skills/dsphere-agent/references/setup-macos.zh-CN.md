@@ -7,7 +7,7 @@
 现在就执行检测、注册与回读，再配置 MCP；这些都是初始化的一部分，不推迟到用户重启之后。不把步骤交给用户手动完成，也不因工具存在就跳过。读取本文件不代表配置已经完成。
 
 - 首次使用或 manifest 缺失：执行 1–4 步完成初始化。
-- 更新或移动 Skill：即使路径相同、manifest 已匹配，也执行 1–4 步，再提示重启以替换旧进程。
+- 已托管的兼容更新直接按[当前会话升级](client-setup.zh-CN.md)执行。迁移位置时重新检测注册并回读。
 - `EXTENSION_OFFLINE` 或实例为空：先执行 1–4 步，不能仅让用户重启或登录。空实例只证明没有在线扩展，不证明 Native Host 已配置正常。
 - 任一步失败：报告实际错误和失败步骤；不要宣称配置完成，也不要把重启当作修复。
 
@@ -71,11 +71,11 @@ mkdir -p "$HOST_DIR" && /usr/bin/osascript -l JavaScript -e 'ObjC.import("Founda
 2. 如果你自己的 shell 也被拒绝，按客户端正常流程申请在沙箱外执行同一条命令的授权。不得使用 `sudo`、关闭安全控制、移除 quarantine 或写到其他位置。客户端无法授权时，把这条命令作为一个可直接复制的代码块交给用户（`SKILL_EXE` 替换为真实绝对路径并用单引号包裹），请用户粘贴到“终端”执行，再执行 `cat "$HOME/Library/Application Support/Dsphere/NativeMessagingHosts/com.dsworkspace.agent.json"` 并把输出发回。不接受“已完成”作为验证。
 3. 验证：`"$SKILL_EXE" integrations native-host install --check` 必须返回 `registered`。若该检查本身也被阻止，改为读取文件（你的 shell 或用户发回的 `cat` 输出），要求 `name` 为 `com.dsworkspace.agent`、`type` 为 `stdio`、`allowed_origins` 包含 `chrome-extension://dkpedeeoceglnpignjhiblgfgofpmmik/`，且 `path` 等于 `SKILL_EXE` 的物理路径。然后从 `"$SKILL_EXE" integrations descriptor --json` 取得 descriptor（其 command 必须等于 `SKILL_EXE`），进入第 4 步。
 
-## 4. 配置客户端，然后提示重启并验连
+## 4. 配置并验证当前会话
 
-使用返回的 descriptor，MCP command 必须等于 `nativeAgentPath`，args 为 `mcp serve --stdio`。接着读[通用 MCP 配置、重启提示与验连](client-setup.zh-CN.md)。仅使用当前客户端原生 MCP 设置，不注册第二个服务名，不替换为其他浏览器工具。
+按所选 Skill 核对注册回执中的 descriptor，再按[托管 MCP 配置](client-setup.zh-CN.md)取得稳定客户端入口。
 
-浏览器自行通过 Native Messaging 启动 runtime；不无参数启动第二个 runtime，不伪造握手。安装、更新或绑定完成后，必须按通用指引主动提示用户完全退出并重开所选浏览器，等待确认后再验连。只读查询实例为空时，先确认已经登录和 Extension 已加载，不直接断言登录缺失。
+浏览器自行通过 Native Messaging 启动 runtime；不无参数启动第二个 runtime，不伪造握手。在原会话核对两端运行构建。只读查询实例为空时，先确认已经登录和 Extension 已加载，不直接断言登录缺失。
 
 ## 更新或迁移
 

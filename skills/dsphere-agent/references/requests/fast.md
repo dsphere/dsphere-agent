@@ -108,8 +108,14 @@ const prices = await page.evaluate(sel => [...document.querySelectorAll(sel)].ma
 - In a fast task `dsagent_page_open` answers `liveScript: "allowed"` or `"not-allowed"` with `liveScriptReason`.
   `allowed` says the gate admits it; a page's own policy shows only when a call meets it. After a `page-policy`
   refusal the answer for that page is `not-allowed`, and a further call there is refused without being sent.
-- `EVALUATE_TIMEOUT`, `EVALUATE_RESULT_TOO_LARGE` (return less) and `EVALUATE_FAILED` (the function threw) end
-  that call only.
+- After a reload, check the new document again even when its address did not change.
+- A script may catch `EVALUATE_TIMEOUT` and finish with `status: "completed"` while code is still running in the page.
+  Always inspect `outcomeUnknown`. When true, do not replay the operation. Verify the effect with a read or ask the person
+  before continuing. Later writes and evaluations in that script are blocked. A timeout step's `pageResponsive`
+  reports only whether the page answered a probe. It cannot confirm the effect.
+- For `EVALUATE_RESULT_TOO_LARGE`, return less. For `EVALUATE_FAILED`, check the function. A step with
+  `failureCode: "not-json"` needs plain JSON. Convert big integers or non-finite numbers explicitly and omit
+  undefined fields. Never rerun a write to retrieve its return value.
 
 ## Finish
 

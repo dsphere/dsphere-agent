@@ -3,8 +3,8 @@
   "pageEvidence": true,
   "version": 1,
   "title": "Get a run's repair handoff",
-  "description": "Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop…",
-  "guidance": "Read the bounded, redacted context of a run paused for your repair (pause.kind agent-repair of dsagent.execution.get / wait; failure-endpoint fallback tier E3): the typed endpoint the block failed on, the block, the element it was recorded on (tag, role, label, intent; never a selector), the loop item, the in-run recovery's decline, the answers accepted and the deadline. With candidates (default true) it also lists the page targets that read like the recorded element, best first, from the page observation owner (opaque targetId and revision as dsagent.page.find issues them): evidence for your own choice, never the Extension's; a retry retarget is still verified against the recorded identity (for a control renamed on purpose, say identityChangeIntended in dsagent.execution.handoff.resume). With vision true (only when you read images) it adds one redacted screenshot of the run page's viewport. Only the agent that started the run may read or answer it (after a restart of your Connector, pass runToken once and the run follows your new connection); the person may answer the same handoff in the SidePanel, and the first answer wins. While the run waits, its pages (pause.pageContextId) are yours to observe and act on with dsagent.page.* (dismiss an overlay, scroll, bring the target into view; never pass a sign-in or verification wall: that is the person's). Then answer with dsagent.execution.handoff.resume or end it with dsagent.execution.handoff.abort. At most 5 handoffs per run and one per block and loop item; an unanswered handoff ends the run failed after 10 minutes. A pause you asked for with agentSteps of dsagent.execution.run (pause.kind agent-step, handoff.stepPoint before or after) is read the same way: nothing failed, recordedTarget is the element of the recorded step the run paused at, the run page is yours for your own steps, and the only answer is continue. Read-only.",
+  "description": "Read your open repair handoff (pause.kind agent-repair) before answering. Check handoff.inputGuidance, handoff.timeoutGuidance, handoff.unknownGuidance, handoff.effectGuidance, handoff.selectorGuidance or handoff.readinessGuidance when present. Only the run starter may answer.",
+  "guidance": "After reconnecting, pass runToken once to reclaim the run. A person may answer first. The redacted context names the endpoint, block, recorded target (no selector), loop item, recovery decline, allowed answers and deadline. Candidates (default true) are ranked evidence from dsagent.page.find with targetId and revision. A retarget must verify identity. With vision true (image readers only) get one redacted viewport screenshot. Inspect the run page via pageContextId and dsagent.page.*. Respect sign-in, verification and human control. Decide whether to use dsagent.execution.handoff.resume or dsagent.execution.handoff.abort. At most 5 handoffs per run, one per block and loop item, up to 10 minutes per agent handoff. An agent-step boundary requested via agentSteps is different. Nothing failed. Perform your own steps on the run page, then answer continue.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -128,6 +128,40 @@
             ],
             "description": "Present for a pause you asked for with agentSteps of dsagent.execution.run (pause.kind agent-step): no block failed. before: the run paused before the block nodeId runs; after: once it completed. Do your own steps on the run page, then resume with continue."
           },
+          "canAnswer": {
+            "type": "boolean",
+            "description": "True for an effect, timeout or unknown repair still held by the caller."
+          },
+          "timeoutGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check deadline evidence, the original page and prior effects before deciding."
+          },
+          "unknownGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check the reported failure, original target and local state before answering."
+          },
+          "inputGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "A detail input was refused. Check explicit authority to retain missing details or skip the item."
+          },
+          "effectGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Check the expected effect on the original page before choosing an offered answer."
+          },
+          "selectorGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "For a target lookup failure, check the original target and previous effects before deciding how to answer."
+          },
+          "readinessGuidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "For unresolved readiness, check the same run before deciding. Do not wait for your own answer or replay an uncertain effect."
+          },
           "endpointDetails": {
             "type": "object",
             "description": "Value-free scalars about the endpoint (navigation failureClass, readiness phase and reason, timeout, lookalikes, effect), as terminal runs report them. For block-timeout they say why the block took that long: timeoutMs, attempts and waitingOn (the page command it still waited on). For traversal-budget-exhausted: the dimension, and resumeCursor when a retry continues the read from where it paused. For unclassified: errorName, the class name of what was thrown (Error, TypeError, ...; other when it was no error object). For local-save-failed (kind checkpoint): the progress of the loop item could not be saved on this machine (reason store-unavailable, size-limit, not-serializable or write-failed), so the item stays where it was. For config-invalid of kind run-address: a URL parameter filled from run data in a run an agent started is no http(s) address (reason empty, scheme, malformed, credentials, template or too-long). For detail-visit-unverified (kind detail-visit): fields and read, and when the visit never reached its detail page, startEndpoint (how its opening step failed, config-invalid when the run refused its address) and startReason when that failure named one. For target-covered of kind covered, surface: covered (endpoint target-covered of a list read: the list is on the page behind an open surface, so the step read none of its rows): what stood over the list, one word. native-modal: the browser's own modal dialog, the rest of the page inert; semantic-dialog: a dialog the page marks as one. Both are real page dialogs: close it on the run page with its own close or cancel control, then retry. unmarked-overlay: a layer the page does not mark as a dialog that the run took as covering the list; observe the run page before closing anything, it may be a banner or panel rather than a dialog. Never the surface's text or a selector."
@@ -195,7 +229,7 @@
               "agent",
               "person"
             ],
-            "description": "agent: you (the person may answer in the SidePanel too; the first answer wins). person: your control session ended and stayed away past the grace, so the person answers in the SidePanel until the earlier deadline; you may still answer while it is open."
+            "description": "agent: you (the person may answer in the SidePanel too; the first answer wins). person: leave the handoff to the person in the SidePanel."
           },
           "openedFor": {
             "type": "string",

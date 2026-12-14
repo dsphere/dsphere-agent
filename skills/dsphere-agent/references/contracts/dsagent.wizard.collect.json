@@ -285,6 +285,69 @@
         "description": "ended: the run's end status (failed, stopped, partial, …).",
         "maxLength": 32
       },
+      "errorCode": {
+        "type": "string",
+        "enum": [
+          "COLLECTION_PARTIAL"
+        ],
+        "description": "COLLECTION_PARTIAL when the run fell short of its collection."
+      },
+      "collectionRecovery": {
+        "type": "object",
+        "properties": {
+          "shortfallKind": {
+            "type": "string",
+            "enum": [
+              "list-stopped-short",
+              "records-not-saved",
+              "parents-not-visited",
+              "visits-unresolved",
+              "visits-failed",
+              "visits-short",
+              "records-skipped",
+              "field-blank",
+              "replies-unresolved"
+            ],
+            "description": "First confirmed shortfall, absent if unknown."
+          },
+          "blankFieldCause": {
+            "type": "string",
+            "enum": [
+              "sampled-value",
+              "no-sampled-value",
+              "read-blanked"
+            ],
+            "description": "For field-blank, how the field came out blank, when known."
+          },
+          "unsavedRecordReason": {
+            "type": "string",
+            "enum": [
+              "cap-rejected",
+              "merged-duplicate",
+              "collapsed",
+              "blank-record",
+              "beyond-aligned-length",
+              "row-without-id"
+            ],
+            "description": "For records-not-saved, why records were lost, when known."
+          },
+          "rowsSaved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Confirmed saved rows. Missing means unknown."
+          },
+          "guidance": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What to verify before considering a user-requested continuation. Never restart or wait on the terminal run."
+          }
+        },
+        "required": [
+          "guidance"
+        ],
+        "additionalProperties": false,
+        "description": "COLLECTION_PARTIAL only. Report the shortfall even if the row count is complete. Keep existing rows. Check the local checkpoint before considering continuation."
+      },
       "paused": {
         "type": "boolean",
         "description": "running: the run paused for a repair or a sign-in wall; dsagent.execution.wait says what it needs."

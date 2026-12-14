@@ -63,6 +63,8 @@ The rows read, or why the read stopped or is still running.
 | `artifactId` | string (0–256 chars) |  | The local dataset: dsagent.artifact.read reads every record. |
 | `executionId` | string (0–128 chars) |  | The one-time run. |
 | `status` | string (0–32 chars) |  | ended: the run's end status (failed, stopped, partial, …). |
+| `errorCode` | enum: COLLECTION_PARTIAL |  | COLLECTION_PARTIAL when the run fell short of its collection. |
+| `collectionRecovery` | object {shortfallKind, blankFieldCause, unsavedRecordReason, rowsSaved, guidance} |  | COLLECTION_PARTIAL only. Report the shortfall even if the row count is complete. Keep existing rows. Check the local ch… |
 | `paused` | boolean |  | running: the run paused for a repair or a sign-in wall; dsagent.execution.wait says what it needs. |
 | `waitedMs` | integer (0…∞) |  | How long this call waited for the run. |
 | `reason` | enum (21 values, listed under Constraints) |  | stopped: why (the wizard auto stop reasons; fields-not-found, fields-ambiguous, region-mismatch and choose-source are t… |
@@ -80,6 +82,7 @@ The rows read, or why the read stopped or is still running.
 
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
+- `collectionRecovery.shortfallKind`: one of `list-stopped-short`, `records-not-saved`, `parents-not-visited`, `visits-unresolved`, `visits-failed`, `visits-short`, `records-skipped`, `field-blank`, `replies-unresolved`
 - `reason`: one of `wall`, `awaiting-page`, `taken-over`, `step-failed`, `detection-endpoint`, `no-data`, `no-recommendation`, `ambiguous-source`, `no-fields`, `fields-truncated`, `detail-pages-requested`, `name-required`, `not-auto-choice`, `changed`, `no-progress`, `time-budget`, `link-by-click`, `fields-not-found`, `fields-ambiguous`, `region-mismatch`, `choose-source`
 
 ## Guidance

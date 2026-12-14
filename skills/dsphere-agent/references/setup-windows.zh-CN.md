@@ -9,7 +9,7 @@
 现在就执行检测、注册与回读，再配置 MCP；这些都是初始化的一部分，不推迟到用户重启之后。先自动执行，只有客户端安全边界阻止注册表写入或回读时才进入下述人工完成流程；不因工具存在就跳过。读取本文件不代表配置已经完成。
 
 - 首次使用或 manifest 缺失：执行 1–4 步完成初始化。
-- 更新或移动 Skill：即使路径相同、manifest 已匹配，也执行 1–4 步，再提示重启以替换旧进程。
+- 已托管的兼容更新直接按[当前会话升级](client-setup.zh-CN.md)执行。迁移位置时重新检测注册并回读。
 - `EXTENSION_OFFLINE` 或实例为空：先执行 1–4 步，不能仅让用户重启或登录。空实例只证明没有在线扩展，不证明 Native Host 已配置正常。浏览器已打开却仍无法连接时，浏览器可能正在运行另一个智能体的 DSphere Agent（同一时间只运行一个）：请用户打开 DSphere 扩展侧边栏 → 更多 → 安装 MCP，点击你这个智能体旁的“激活”；若你未在其中显示为已安装，则点击“连接”安装，之后再调用一次 `dsagent_list_instances`。
 - 任一步失败：报告实际错误和失败步骤；权限或安全边界失败进入下述受控人工流程，其他错误停止。不要宣称配置完成，也不要把重启当作修复。
 
@@ -105,13 +105,13 @@ DSphere 浏览器自行注册 Native Host；Skill 不再附带 connector.exe。W
 3. 引导用户在运行所选浏览器的同一 Windows 账号下，从 Windows 开始菜单打开普通 PowerShell，原样粘贴命令，只返回最后一行 JSON 或最终错误。不得由 Agent 启动此窗口。不要让用户用注册表编辑器手工构造值、关闭安全设置或以管理员身份运行；HKCU 通常无需提权。用户只回复“完成”不能作为验证。
 4. 仅当回执满足以下条件才接受：`verification=passed`、`status=registered`、`challenge` 与本次值相同，且 `registrations` 与回执 `detectedTargets` 外部扫描中的已安装品牌完全一致——每个 root 恰好一项且 `status=registered`，品牌/root 必须符合上表。`manifestPath` 必须等于外部扫描的 `expectedManifestPath`，不能与沙箱路径比较；`nativeAgentPath`、manifest `path` 证据和 `descriptor.command` 都必须等于已验证 Skill 程序，descriptor args 严格为 `mcp`、`serve`、`--stdio`。品牌缺失/多余、root 重复、字段缺失、值不符或 helper 报错仍视为阻塞。旧 helper 缺少外部扫描证据时，要求用户同时返回普通 PowerShell 的 detector 输出。只有有效回执才进入第 4 步，仍须验证实际浏览器/runtime 连接。
 
-## 4. 配置客户端，然后提示重启并验连
+## 4. 配置并验证当前会话
 
 使用本次扫描得到的已安装目标，它必须有已验证的注册项。不得为其他浏览器创建注册项，修复时也不要删除它们已有的注册或现有 Chromium 注册。新建 manifest 时只省略 `--manifest`，仍必须为每个目标传入 `--registry-root`。
 
-使用返回的 descriptor，MCP command 必须等于 `nativeAgentPath`，args 为 `mcp serve --stdio`。接着读[通用 MCP 配置、重启提示与验连](client-setup.zh-CN.md)。仅使用当前客户端原生 MCP 设置，不注册第二个服务名，不替换为其他浏览器工具。
+按所选 Skill 核对注册回执中的 descriptor，再按[托管 MCP 配置](client-setup.zh-CN.md)取得稳定客户端入口。
 
-浏览器自行通过 Native Messaging 启动 runtime；不无参数启动第二个 runtime，不伪造握手。安装、更新或绑定完成后，必须按通用指引主动提示用户完全退出并重开所选浏览器，等待确认后再验连。只读查询实例为空时，先确认已经登录和 Extension 已加载，不直接断言登录缺失。
+浏览器自行通过 Native Messaging 启动 runtime；不无参数启动第二个 runtime，不伪造握手。在原会话核对两端运行构建。只读查询实例为空时，先确认已经登录和 Extension 已加载，不直接断言登录缺失。
 
 ## 更新或迁移
 

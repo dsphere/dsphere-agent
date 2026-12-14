@@ -1,13 +1,13 @@
 # macOS setup and troubleshooting
 
-Use this page only on macOS. The complete Skill supplies the executable and creates the Native Host manifest itself; first use needs no browser-provided manifest. First use, updates and offline recovery must execute steps 1–4. Skip initialization only for confirmed-online routine tasks without an update.
+Use this page only on macOS. The complete Skill supplies the executable and creates the Native Host manifest itself; first use needs no browser-provided manifest. First use, legacy migration and offline recovery must execute steps 1–4. Skip initialization only for confirmed-online routine tasks without an update.
 
 ## Execution order
 
 Execute detection, registration and readback now, then configure MCP. These are initialization work, not steps to defer until after restart or hand to the user. Tool availability and reading this file do not prove configuration is complete.
 
 - First use or a missing manifest: execute steps 1–4.
-- Skill update or relocation: execute steps 1–4 even with the same path or matching manifest, then request restart to replace old processes.
+- For a compatible managed update go directly to [current-session activation](client-setup.en.md). Relocation requires detection and registration readback.
 - `EXTENSION_OFFLINE` or an empty instance list: execute steps 1–4 before requesting restart or login. An empty list does not establish Native Host health.
 - Failure at any step: report the actual error and step. Do not claim configured or prescribe restart as a substitute.
 
@@ -71,11 +71,11 @@ mkdir -p "$HOST_DIR" && /usr/bin/osascript -l JavaScript -e 'ObjC.import("Founda
 2. If your own shell is also refused, ask for the client's normal approval to run that same command outside its sandbox. Never use `sudo`, disable security controls, remove quarantine or write anywhere else. If the client cannot grant it, give the user that command as one copy-ready block with the real absolute `SKILL_EXE` path in single quotes, ask them to paste it into Terminal, and to run `cat "$HOME/Library/Application Support/Dsphere/NativeMessagingHosts/com.dsworkspace.agent.json"` and send you the output. Do not accept “done” as verification.
 3. Verify: `"$SKILL_EXE" integrations native-host install --check` must return `registered`. If that check is itself blocked, read the file instead (your shell or the user's `cat` output) and require `name` `com.dsworkspace.agent`, `type` `stdio`, `allowed_origins` containing `chrome-extension://dkpedeeoceglnpignjhiblgfgofpmmik/`, and `path` equal to the physical `SKILL_EXE`. Then take the descriptor from `"$SKILL_EXE" integrations descriptor --json` (its command must equal `SKILL_EXE`) and continue to step 4.
 
-## 4. Configure the client, then request restart and verify
+## 4. Configure and verify the current session
 
-Use the returned descriptor: MCP command equals `nativeAgentPath`, with args `mcp serve --stdio`. Continue to [shared MCP setup, restart prompt and verification](client-setup.en.md). Use the client’s native MCP settings; do not add a second service name or substitute another browser tool.
+Verify the returned registration descriptor against the selected Skill. Use [managed MCP setup](client-setup.en.md) for the stable client command.
 
-The browser launches the runtime through Native Messaging. Never start a bare executable as a second runtime or impersonate its handshake. After installation, update or rebinding, explicitly request a full restart of the selected browser using the shared guide, and wait for confirmation before verification. If the read-only instance query is empty, confirm they are logged in and the Extension is loaded; do not assume login is missing.
+The browser launches the runtime through Native Messaging. Never start a bare executable as a second runtime or impersonate its handshake. Verify both running builds in the original session. If the read-only instance query is empty, confirm they are logged in and the Extension is loaded; do not assume login is missing.
 
 ## Updates and relocation
 

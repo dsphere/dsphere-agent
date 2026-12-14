@@ -42,6 +42,7 @@ How the script ended, its value, logs, step receipts and the ended page.
 |---|---|---|---|
 | `status` | enum (7 values, listed under Constraints) |  | completed: it returned; failed: a page call failed and the script did not catch it; script-error: the code itself faile… |
 | `pageContextId` | string (0–128 chars) |  | The page the script ran on. |
+| `outcomeUnknown` | boolean |  | An earlier operation may still take effect, even when completed. Never repeat it. Verify with a read or ask the person… |
 | `value` | any |  | On completed: the returned JSON value (at most 32768 bytes). |
 | `logs` | array of string (≤ 100) |  | log() lines in order (at most 100 lines and 8192 bytes; a last line says when more were cut). |
 | `steps` | array of object {index, call, action, targetId, outcome, code, …} (≤ 200) |  | One receipt per page call, in order. |

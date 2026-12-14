@@ -24,9 +24,9 @@ The fault to inject.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `kind` | enum: sqlite-lost-ack, sqlite-clear, run-tab-group-closed | yes | sqlite-lost-ack: the next dataset commits lose their acknowledgment; sqlite-clear: disarm it; run-tab-group-closed: clo… |
+| `kind` | enum: sqlite-lost-ack, sqlite-clear, run-tab-group-closed, read-unavailable, read-timeout, read-clear | yes | Choose a lost write acknowledgment, a closed run tab group or a temporary read fault. Clear a read fault on the same ex… |
 | `times` | integer (1…20) |  | sqlite-lost-ack only: how many commits lose their acknowledgment (the flush attempt and each outbox retry round count o… |
-| `executionId` | string (0–64 chars) |  | run-tab-group-closed only: the running execution whose tab group to close. |
+| `executionId` | string (0–64 chars) |  | The running execution for run-tab-group-closed, read-timeout or read-unavailable. Use the same execution ID to clear a… |
 
 ## Result fields (data.data)
 
@@ -34,8 +34,9 @@ What the fault injector did.
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `kind` | enum: sqlite-lost-ack, sqlite-clear, run-tab-group-closed |  | The fault that was injected or cleared. |
+| `kind` | enum: sqlite-lost-ack, sqlite-clear, run-tab-group-closed, read-unavailable, read-timeout, read-clear |  | The fault that was injected or cleared. |
 | `sqlite` | object {kind, remaining, fired} |  | The SQLite fault state after the call. |
+| `read` | object {executionId, remaining, fired} |  | The read fault state for the named execution. |
 | `tabGroup` | object {executionId, tabGroupId, closedTabIds} |  | run-tab-group-closed: the tabs that were closed. |
 
 ## Guidance
