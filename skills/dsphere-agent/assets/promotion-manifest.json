@@ -7,8 +7,8 @@
   },
   "files": {
     "SKILL.md": {
-      "canonical": "710a2c0bd2e2250f7f0cc08edf415704cb297d538d18aae2419a137db239b718",
-      "shipped": "710a2c0bd2e2250f7f0cc08edf415704cb297d538d18aae2419a137db239b718"
+      "canonical": "6cae0ed94ece22f3c28837c09608ca929e863e4fc2539b9a4064d2ebe9ea4dfb",
+      "shipped": "6cae0ed94ece22f3c28837c09608ca929e863e4fc2539b9a4064d2ebe9ea4dfb"
     },
     "agents/openai.yaml": {
       "canonical": "f6fff9c7b537d15e1ee2a39ce3f50e8a4925539f814637bf26d82b532c189cbf",
@@ -19,28 +19,28 @@
       "shipped": "68a9054abad79bff8fd7109c6736c6448591f878005da9a1ef5ad62ced305e7a"
     },
     "assets/native/macos-arm64/dsphere-native-agent": {
-      "canonical": "c7f8b8689a44ca9b534375e1c0d068d8dbacea3ce1dec301749658bf15234efd",
-      "shipped": "c7f8b8689a44ca9b534375e1c0d068d8dbacea3ce1dec301749658bf15234efd"
+      "canonical": "71de5d9907e9c7f2d5bb7062916d7dfccac19d436526e07685e292480c6e49e9",
+      "shipped": "71de5d9907e9c7f2d5bb7062916d7dfccac19d436526e07685e292480c6e49e9"
     },
     "assets/native/macos-x64/dsphere-native-agent": {
-      "canonical": "af3813986300ea1287158f95b89528f9cb3d908548b3f3725aceb261cd12ac5c",
-      "shipped": "af3813986300ea1287158f95b89528f9cb3d908548b3f3725aceb261cd12ac5c"
+      "canonical": "4ec105d9a31d2f2c7be768a22e1f60fc65d88e8d36ba09cf5162b1ca9eba3a75",
+      "shipped": "4ec105d9a31d2f2c7be768a22e1f60fc65d88e8d36ba09cf5162b1ca9eba3a75"
     },
     "assets/native/manifest.json": {
-      "canonical": "82049248f2e5408af40f93b3f82cbff0acb1dc3bd1442321c46ff8c811b93003",
-      "shipped": "82049248f2e5408af40f93b3f82cbff0acb1dc3bd1442321c46ff8c811b93003"
+      "canonical": "c796901af4a98cffb722f6e076877edd93116cd2caf9e6a0426eb8995858067d",
+      "shipped": "c796901af4a98cffb722f6e076877edd93116cd2caf9e6a0426eb8995858067d"
     },
     "assets/native/windows-arm64/dsphere-native-agent.exe": {
-      "canonical": "9422e7bc4a537057c6343d0e451a8ec0916193d1384ed713270cc1bf0bd003fd",
-      "shipped": "9422e7bc4a537057c6343d0e451a8ec0916193d1384ed713270cc1bf0bd003fd"
+      "canonical": "7561dfd8c8531f4d57cdf134642b76cd96bd0f368a81f344122ecdd1ad05b8fd",
+      "shipped": "7561dfd8c8531f4d57cdf134642b76cd96bd0f368a81f344122ecdd1ad05b8fd"
     },
     "assets/native/windows-x64/dsphere-native-agent.exe": {
-      "canonical": "682bd79be383c4ec086eb0ef29b8ffdc53a1b4e05a8b9c742e3a8832aac92aa6",
-      "shipped": "682bd79be383c4ec086eb0ef29b8ffdc53a1b4e05a8b9c742e3a8832aac92aa6"
+      "canonical": "0a9e7f10cea72547f0e43819e70dcc86c582794183743ea59f7725c7f4ad0cd0",
+      "shipped": "0a9e7f10cea72547f0e43819e70dcc86c582794183743ea59f7725c7f4ad0cd0"
     },
     "assets/native/windows-x86/dsphere-native-agent.exe": {
-      "canonical": "085f466f9361383b141368ee292f5aedefb7fac6f6f3aae1049f73578a35d350",
-      "shipped": "085f466f9361383b141368ee292f5aedefb7fac6f6f3aae1049f73578a35d350"
+      "canonical": "e10ccd9400e5640f64e369e3dbdbe1bc7827712354a4b2f6074f7f51827a73af",
+      "shipped": "e10ccd9400e5640f64e369e3dbdbe1bc7827712354a4b2f6074f7f51827a73af"
     },
     "references/account-management.md": {
       "canonical": "f6afa074fc3c7d2d02e2fd98a0cc762ae50d315897e96557dfc008e3fff7895b",
