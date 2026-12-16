@@ -23,7 +23,7 @@ Opaque target binding, optional revision, and bounded parameters for one externa
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `taskDescription` | string (1–2000 chars) |  | The person’s reques… |
+| `taskDescription` | string (1–2000 chars) |  | The person’s full r… |
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one resu… |

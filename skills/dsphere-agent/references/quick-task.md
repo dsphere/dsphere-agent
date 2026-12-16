@@ -66,6 +66,8 @@ dsagent_page_find {"pageContextId":"<id>","query":"<a record's words>","includeT
 dsagent_wizard_collect {"region":{"pageContextId":"<id>","targetId":"<match target.id>","targetRevision":"<find revision>"},"records":"<which records, as the person said it>","fields":[{"name":"<field>"},{"name":"<field>"}],"maxRecords":50,"idempotencyKey":"collect-<uuid>"}
 ```
 
+Use [field rules](wizard-mode.en.md#field-rules-for-a-one-time-read) to skip records or linked pages.
+
 - `stopped`, `reason: choose-source` (no region, or it held several): nothing ran. Pick a source with
   `dsagent_wizard_choose` and `auto: {"once": true}`, then `dsagent_execution_wait`; none fits: cancel or wizard_start.
 - `completed`: `rows` keyed by your names, in the order of `columns`. `ended`: the run failed (`status`). `running`:

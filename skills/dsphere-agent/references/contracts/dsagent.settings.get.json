@@ -1989,7 +1989,7 @@
                         "null"
                       ],
                       "maxLength": 512,
-                      "description": "Id of the selected model, or null when none is selected. It can name a model that is no longer offered (switched off or removed); the picker then selects the first option when the chat opens."
+                      "description": "Id of the selected model, or null when none is selected. It can name a model that is no longer offered (switched off or removed); an unavailable local agent requires a deliberate change."
                     },
                     "options": {
                       "type": "array",
@@ -2028,10 +2028,11 @@
                           "source": {
                             "type": "string",
                             "enum": [
+                              "local",
                               "platform",
                               "custom"
                             ],
-                            "description": "platform for a model the person's plan includes (billed in platform points), custom for one the person configured with their own API key."
+                            "description": "local for an installed agent, platform for a model the person's plan includes (billed in platform points), custom for one the person configured with their own API key."
                           }
                         },
                         "required": [
@@ -2042,7 +2043,7 @@
                         ]
                       },
                       "maxItems": 100,
-                      "description": "Models the picker offers, platform models first."
+                      "description": "Models the picker offers, installed agents first."
                     }
                   },
                   "required": [

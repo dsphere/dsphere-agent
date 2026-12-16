@@ -39,6 +39,21 @@ Keep `wizardId` and `wizardToken`, and pass both with every `dsagent.wizard.*` c
 
 **Sign-in and verification walls.** The wizard reads the browser's sign-in monitor itself: when the page a step detects on is a wall, its state carries `authentication` (the same shape as page reads), `awaitingPerson` is `pass-page-check`, `nextActions` includes `wait` and the pending choice offers only `detect-again`; nothing was detected on the wall. Also before `scrape-here` or `detect-again`, and whenever detection offers no data block on a page that should hold the list, read the page with `dsagent.page.find` or `dsagent.page.observe`. If the result carries `authentication`, keep the wizard open and follow [sign-in and verification walls](browser-automation.en.md#sign-in-and-verification-walls): a sign-in or challenge wall with `waitingOn: agent` you may handle with page actions on the wall (that is not bypassing the picker); a wall with `waitingOn: person` is handed to the person. After a fresh read confirms `authentication.status: no-wall`, answer `detect-again` and continue. Never pick a record on the wall's panel, and never cancel the wizard or end the task because of a wall.
 
+## Field rules for a one-time read
+
+In `dsagent.wizard.collect`, add `rules` to the requested field. A rule such as
+`{"match":"contains","value":"Sponsored"}` skips a matching record. Use `not-contains` to keep only
+records containing that text. Each field takes up to ten case-sensitive literal tests of 1–200 characters.
+Any matching test skips the record. Include the main link field and put `"scope":"detail"` on fields of
+the linked page. A main rule skips the visit. A single value on a detail page excludes the whole page
+from saved results. A repeating detail field filters rows within that page.
+If mapping stops, bind the ruled options with `values.fieldLabels` using the requested names.
+This example skips sponsored titles before the visit and saves only available items.
+
+```json
+{"records":"items","fields":[{"name":"Title","rules":[{"match":"contains","value":"Sponsored"}]},{"name":"Link"},{"name":"Availability","scope":"detail","rules":[{"match":"not-contains","value":"In stock"}]}]}
+```
+
 ## Scrape wizard choices
 
 | choiceId | task-grounded decision |

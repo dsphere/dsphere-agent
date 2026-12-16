@@ -2,7 +2,7 @@
 
 **Run a short script of page actions** · risk `external-effect` · timeout 290000 ms · inline result ≤ 131072 bytes · concurrency `exclusive-target`
 
-Runs a short JavaScript program in a sandbox in the extension on one page you opened; it has no network, cookies, storage or timers: only page.* functions (each with the single call's checks), input, log and sleep. Returns status, value, logs, step receipts and the ended page.
+Runs a short JavaScript program in a sandbox in the extension on one page you have read. It provides page.* functions (each with the single call's checks), input, log and sleep. It has no network, cookies, storage or timers. Returns status, value, logs, step receipts and the ended page.
 
 ## Invocation
 
@@ -23,13 +23,13 @@ The page, what the script does in words, its source and optional input and limit
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `taskDescription` | string (1–2000 chars) |  | The person’s request in detail, as you would tell them: what to do, where, with which data. DSphere shows it as the tas… |
+| `taskDescription` | string (1–2000 chars) |  | The person’s full request is required when starting work on a task. Describe what to do, where and with which data. DSp… |
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan of several steps; auto (the default) for a request of one step. With cont… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode continue: your steps in order. Name them as your skill lists them; DSphere shows them as the task checkli… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one result only, no workflow kept. Choose it when the person wants the result quickly; the task is not asked… |
 | `pageContextId` | string (2–128 chars) | yes | Opaque page context from dsagent.pages.list or dsagent.page.open. The script works on this page only; it cannot open pa… |
-| `description` | string (1–120 chars) | yes | What the script does, in words the person reads in the activity card and on the page ("Search for the keyword, then tur… |
-| `source` | string (1–16384 chars) | yes | An async function body: t = (await page.find(words, {role})).matches[0], then await page.click(t), page.input(t, value)… |
+| `description` | string (1–120 chars) | yes | Describe this script for the activity card and page, and also pass taskDescription if this starts a task. For example,… |
+| `source` | string (1–16384 chars) | yes | An async function body: ≤16384 UTF-8 bytes, t=(await page.find(words, {role})).matches[0], await page.click(t), page.in… |
 | `input` | object |  | Optional JSON object (at most 8192 bytes), available read-only as the global input. |
 | `maxSteps` | integer (1…200) |  | Most page calls: default 30, at most 60, or 200 in a fast-mode task. One more ends it with step-limit; a standard task… |
 | `timeoutMs` | integer (1000…280000) |  | Script time: default 60000, at most 120000, or 280000 in a fast-mode task. A page call already sent finishes first; a s… |

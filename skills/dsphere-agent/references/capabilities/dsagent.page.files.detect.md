@@ -2,7 +2,7 @@
 
 **Detect page files and images** · risk `read-sensitive` · timeout 20000 ms · inline result ≤ 98304 bytes · concurrency `shared-read`
 
-Scan a page, its embedded frames included, for the files it links (pdf, excel, csv, zip, video) and the images it shows, as the SidePanel Files panel does. group images or files narrows the list; kind narrows it to one type.
+Scan a page and its frames for images and linked files. Omit region for the whole page. For one area, set region.targetId to an element id and region.targetRevision to the top-level revision from the same dsagent.page.find or dsagent.page.observe result.
 
 ## Invocation
 
@@ -12,7 +12,12 @@ Call `dsagent_read` with this shape (a read: no idempotencyKey, may run beside o
 {
   "method": "dsagent.page.files.detect",
   "args": {
-    "pageContextId": "<pageContextId: supply a value matching the schema>"
+    "pageContextId": "<pageContextId>",
+    "region": {
+      "targetId": "<targetId>",
+      "targetRevision": "<revision>",
+      "widen": 0
+    }
   }
 }
 ```
@@ -28,7 +33,7 @@ The page to scan and how much of the list to return.
 | `kind` | enum: pdf, excel, csv, zip, video, image |  | Only this file type. |
 | `offset` | integer (0…∞) |  | Entries to skip, for the next page of a long list. |
 | `limit` | integer (1…200) |  | Entries to return; 100 by default. |
-| `region` | object {targetId, targetRevision, widen} |  | Optional: only the files of the page area around this target. |
+| `region` | object {targetId, targetRevision, widen} |  | Omit for the whole page. An area requires targetId and targetRevision from the same result. widen is optional. |
 
 ## Input constraints
 

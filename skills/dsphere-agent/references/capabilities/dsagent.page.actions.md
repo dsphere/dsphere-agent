@@ -27,7 +27,7 @@ One page context, the optional revision the sequence starts from, and the ordere
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `taskDescription` | string (1–2000 chars) |  | The person’s reques… |
+| `taskDescription` | string (1–2000 chars) |  | The person’s full r… |
 | `taskMode` | enum: auto, continue |  | continue for your o… |
 | `taskSteps` | array of string (1–160 chars) (≤ 30) |  | With taskMode conti… |
 | `taskSpeed` | enum: fast, standard |  | fast: this one resu… |

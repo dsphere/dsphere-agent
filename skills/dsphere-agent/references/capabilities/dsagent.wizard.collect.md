@@ -2,7 +2,7 @@
 
 **Read records by fields once** · risk `external-effect` · timeout 125000 ms · inline result ≤ 65536 bytes · concurrency `exclusive-target`
 
-Read the records of one list, table or one-record page once with the fields you name; no workflow is kept (the dataset stays in Data). Use it when you know the fields; otherwise, or for a reusable workflow, dsagent.wizard.start.
+Read the records of one list, table or one-record page once with the fields you name; no workflow is kept (the dataset stays in Data). Each field can have rules. Any matching rule skips a record. A main field skips its detail visit too.
 
 ## Invocation
 
@@ -27,7 +27,7 @@ What to read, from where, and how long to wait for the run.
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `records` | string (1–300 chars) | yes | Which records, as the person said it ("every book in the list", "this product"). |
-| `fields` | array of object {name, description, required} (≤ 20) | yes | The fields to read, at most 20, in the order the rows should carry them. |
+| `fields` | array of object {name, description, scope, rules, required} (≤ 20) | yes | The fields to read, at most 20, in the order the rows should carry them. |
 | `region` | object {pageContextId, targetId, targetRevision} |  | Optional: a target from dsagent.page.observe or page.find around the records (or one record); only sources inside or ar… |
 | `pageContextId` | string (0–128 chars, pattern under Constraints) |  | Optional page; default the region's page, else the active tab. |
 | `maxRecords` | integer (1…500) |  | Records to read, following the list's pagination; default 50. |
@@ -41,6 +41,8 @@ What to read, from where, and how long to wait for the run.
 
 Complete value lists and id patterns for the fields above (the contract file is authoritative).
 
+- `fields[].scope`: one of `main`, `detail`
+- `fields[].rules[].match`: one of `contains`, `not-contains`
 - `region.pageContextId`: matches `^[A-Za-z0-9_.:-]{2,128}$`
 - `region.targetId`: matches `^[A-Za-z0-9_.:-]{1,128}$`
 - `region.targetRevision`: matches `^[A-Za-z0-9_.:-]{1,128}$`

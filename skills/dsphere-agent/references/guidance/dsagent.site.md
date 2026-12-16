@@ -10,4 +10,4 @@ Owner rules for planning with these methods, each paragraph once with the method
 
 - (dsagent.site.knowledge.record) Requires an idempotency key.
 
-- (dsagent.site.knowledge.record) Before answering, record once what this task learned: key controls (targetId, purpose), the reading method and its fields, pitfalls and page states. Write how the site works, never data: no record values, names, numbers, accounts or task wording; those, and controls inside a data record, are refused. entries: a plain list, at most 10; text over maxLength is cut (shortened).
+- (dsagent.site.knowledge.record) Before answering, record site usage once per site with pageContextId. Give kind and flat fields for control(targetId,purpose), reading(method,fields), pitfall(type,note), state(name). Omit record values, names, numbers, accounts, task wording and controls inside data records. entries: a plain list, at most 10. Text over maxLength is cut (shortened).

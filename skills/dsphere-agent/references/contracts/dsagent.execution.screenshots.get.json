@@ -1,0 +1,118 @@
+{
+  "method": "dsagent.execution.screenshots.get",
+  "requiredAgentCapabilities": [
+    "browser.control.hello-capabilities-256.v1"
+  ],
+  "version": 1,
+  "title": "Read screenshots policy in a running workflow",
+  "description": "Read effective screenshot settings and revision for an existing save-page-screenshot node in your active run. Use the nodeId from the workflow definition or execution progress. Only the recorded starting agent (or its runToken holder) may read the run.",
+  "guidance": "No page, screenshot or data content is returned.",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "An owned execution and its existing screenshot checkpoint.",
+    "required": [
+      "executionId",
+      "nodeId"
+    ],
+    "properties": {
+      "executionId": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+        "description": "Execution returned by execution.run or wizard.run."
+      },
+      "nodeId": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+        "description": "Existing save-page-screenshot node ID from this workflow or execution progress."
+      },
+      "runToken": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_-]{16,128}$",
+        "description": "The run's ownership token, as dsagent.execution.run or dsagent.wizard.run returned it (shown once). Pass it when your browser connection was renewed (a restarted Connector): the run, its open repair handoff and its pages follow you to the new connection."
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "Effective settings at one capture checkpoint in the active execution.",
+    "required": [
+      "executionId",
+      "nodeId",
+      "revision",
+      "detail",
+      "policy"
+    ],
+    "properties": {
+      "executionId": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+        "description": "The active execution."
+      },
+      "nodeId": {
+        "type": "string",
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
+        "description": "The existing screenshot checkpoint."
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Use this revision for the next update."
+      },
+      "detail": {
+        "type": "boolean",
+        "description": "Whether once-per-detail-visit is supported here."
+      },
+      "policy": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether future checkpoints capture a screenshot."
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "full-page",
+              "viewport"
+            ],
+            "description": "Full document or current viewport of the run tab."
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "every-pagination",
+              "once-per-detail-visit"
+            ],
+            "description": "Every pagination pass or once in each detail visit. Once is allowed only on detail capture nodes."
+          }
+        },
+        "required": [
+          "enabled",
+          "area",
+          "frequency"
+        ],
+        "description": "Effective policy for future captures."
+      }
+    }
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "workflow"
+  ],
+  "requiredPermissions": [
+    "workflow.execute"
+  ],
+  "timeoutMs": 10000,
+  "maxInlineResultBytes": 2048,
+  "concurrency": "shared-read",
+  "retry": "never",
+  "exposure": "exposed"
+}

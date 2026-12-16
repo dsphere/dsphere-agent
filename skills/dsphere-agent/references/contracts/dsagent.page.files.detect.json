@@ -2,8 +2,8 @@
   "method": "dsagent.page.files.detect",
   "version": 1,
   "title": "Detect page files and images",
-  "description": "Scan a page, its embedded frames included, for the files it links (pdf, excel, csv, zip, video) and the images it shows, as the SidePanel Files panel does. group images or files narrows the list; kind narrows it to one type.",
-  "guidance": "For the images of one area of the page, pass region with a target from dsagent.page.find or dsagent.page.observe (includeText or includeImages find a heading, caption or picture there): the list keeps what lies inside it, or in its nearest container that holds any; no wizard or workflow is needed to save images or files. If region.canWiden and the area is larger, call again with region.widen one higher. Each entry has a fileId for dsagent.page.files.locate and dsagent.page.files.download, valid until the next detect of the page. Lazy pictures appear once the page loaded them: scroll the page (dsagent.page.action scroll) and detect again. Tiny icons and tracking pixels are left out. Read-only: nothing on the page changes.",
+  "description": "Scan a page and its frames for images and linked files. Omit region for the whole page. For one area, set region.targetId to an element id and region.targetRevision to the top-level revision from the same dsagent.page.find or dsagent.page.observe result.",
+  "guidance": "Use matches[i].target.id from dsagent.page.find (includeText with a query for a heading or caption, or includeImages for pictures) or targets.added[i].id from a full dsagent.page.observe. Copy only the element id into region.targetId. If the revision is missing or stale, read the page again and use both values from that new result. The region covers the element or its nearest container with files. If region.canWiden is true and you need more, keep the same pair and increase region.widen by 1, starting from 0. Filter by group (images or files) or kind (pdf, excel, csv, zip, video, image). Each fileId works with dsagent.page.files.locate and dsagent.page.files.download until the next scan. Scroll with dsagent.page.action and scan again for lazy images. Tiny icons and tracking pixels are excluded. Scanning is read-only. Saving files needs no wizard or workflow.",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -11,6 +11,19 @@
       "pageContextId"
     ],
     "description": "The page to scan and how much of the list to return.",
+    "examples": [
+      {
+        "pageContextId": "<pageContextId>",
+        "region": {
+          "targetId": "<targetId>",
+          "targetRevision": "<revision>",
+          "widen": 0
+        }
+      },
+      {
+        "pageContextId": "<pageContextId>"
+      }
+    ],
     "properties": {
       "pageContextId": {
         "type": "string",
@@ -57,25 +70,25 @@
           "targetId",
           "targetRevision"
         ],
-        "description": "Optional: only the files of the page area around this target.",
+        "description": "Omit for the whole page. An area requires targetId and targetRevision from the same result. widen is optional.",
         "properties": {
           "targetId": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
             "maxLength": 128,
-            "description": "A target id a reply gave you, in or around the area (a heading, caption, card, list or picture)."
+            "description": "Use the id of an element in the area, such as a heading, caption, card or picture."
           },
           "targetRevision": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
             "maxLength": 128,
-            "description": "The revision of the observe or find result the target came from."
+            "description": "Copy the top-level revision from the same find or observe result as targetId, or read again for a fresh pair."
           },
           "widen": {
             "type": "integer",
             "minimum": 0,
             "maximum": 6,
-            "description": "How many times to widen to the next enclosing container that holds more files; 0 by default."
+            "description": "Optional integer, default 0. Each step selects the next enclosing container with more files."
           }
         }
       }

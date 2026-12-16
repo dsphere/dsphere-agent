@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Record site knowledge",
   "description": "Record what this task learned about how the page's site works, for the next run: up to 10 entries of kind control, reading, pitfall or state. Controls are named by targetId; DSphere takes their label and role from its own view. Text that looks like the person's data is refused.",
-  "guidance": "Requires an idempotency key.\n\nBefore answering, record once what this task learned: key controls (targetId, purpose), the reading method and its fields, pitfalls and page states. Write how the site works, never data: no record values, names, numbers, accounts or task wording; those, and controls inside a data record, are refused. entries: a plain list, at most 10; text over maxLength is cut (shortened).",
+  "guidance": "Requires an idempotency key.\n\nBefore answering, record site usage once per site with pageContextId. Give kind and flat fields for control(targetId,purpose), reading(method,fields), pitfall(type,note), state(name). Omit record values, names, numbers, accounts, task wording and controls inside data records. entries: a plain list, at most 10. Text over maxLength is cut (shortened).",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -60,7 +60,7 @@
                 "pitfall",
                 "state"
               ],
-              "description": "What the entry describes."
+              "description": "Use required fields for control(targetId,purpose), reading(method,fields), pitfall(type,note), state(name) (note only on pitfall/reading)."
             },
             "targetId": {
               "type": "string",
@@ -149,7 +149,7 @@
                 "date-picker",
                 "other"
               ],
-              "description": "pitfall: the kind of pitfall."
+              "description": "For pitfall, choose a type (iframe, shadow-dom and date-picker are also valid) or use other when none applies."
             },
             "note": {
               "type": "string",

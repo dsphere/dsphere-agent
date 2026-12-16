@@ -83,6 +83,8 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.execution.handoff.resume` | Answer a run's repair handoff and resume it. | external-effect | yes |
 | `dsagent.execution.resume` | Resume an incomplete execution from its local checkpoint in its original accoun… | external-effect | yes |
 | `dsagent.execution.run` | Create and dispatch one workflow execution. | external-effect | yes |
+| `dsagent.execution.screenshots.get` | Read effective screenshot settings and revision for an existing save-page-scree… | read-sensitive |  |
+| `dsagent.execution.screenshots.set` | Change future screenshots at an existing save-page-screenshot node of your acti… | reversible-write | yes |
 | `dsagent.execution.stop` | Stop one workflow execution. | reversible-write | yes |
 | `dsagent.execution.wait` | Bounded wait (at most 30 s) until the run ends or pauses for you. | read-sensitive |  |
 | `dsagent.executions.list` | List bounded execution summaries visible to the current extension identity. | read-sensitive |  |
@@ -107,7 +109,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.page.download.status` | Read again the file an address answered with when dsagent.page.open opened it (… | read-sensitive |  |
 | `dsagent.page.emulation.clear` | Stop re-applying the script device preset after navigation. | reversible-write | yes |
 | `dsagent.page.emulation.set` | Install an android, iphone, ipad or desktop script device preset on an agent-ow… | reversible-write | yes |
-| `dsagent.page.files.detect` | Scan a page, its embedded frames included, for the files it links (pdf, excel,… | read-sensitive |  |
+| `dsagent.page.files.detect` | Scan a page and its frames for images and linked files. | read-sensitive |  |
 | `dsagent.page.files.download` | Save detected files or images through the DSphere file API to the user export f… | external-effect | yes |
 | `dsagent.page.files.locate` | Scroll the page (or its embedded frame) so a detected file's link or picture is… | reversible-write | yes |
 | `dsagent.page.find` | Find the current page targets that read as a short query (a visible label, a pl… | read-sensitive |  |
@@ -117,7 +119,7 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.page.observe` | Read bounded live evidence for the browser steps you plan. | read-sensitive |  |
 | `dsagent.page.open` | Use the default user session for every agent task, preserving the person's exis… | reversible-write | yes |
 | `dsagent.page.presentation.get` | Read actual window, viewport and device pixel ratio of an agent-owned page. | read-sensitive |  |
-| `dsagent.page.script` | Runs a short JavaScript program in a sandbox in the extension on one page you o… | external-effect | yes |
+| `dsagent.page.script` | Runs a short JavaScript program in a sandbox in the extension on one page you h… | external-effect | yes |
 | `dsagent.page.target.inspect` | Inspect one opaque target at a page revision. | read-sensitive |  |
 | `dsagent.page.viewport.set` | Set the viewport size of an agent-owned page using normal browser APIs. | reversible-write | yes |
 | `dsagent.page.visual.observe` | Return one bounded JPEG of the viewport or one opaque target as MCP image conte… | read-sensitive |  |

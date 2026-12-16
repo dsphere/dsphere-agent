@@ -3,7 +3,7 @@ name: dsphere-agent
 description: "Drive DSphere browser via MCP: read pages, act on controls, collect data with the wizard, and replay workflows."
 metadata:
   author: "dsphere"
-  version: "2.1.5"
+  version: "2.1.6"
   specification: "https://agentskills.io/specification"
 ---
 
@@ -37,9 +37,9 @@ dsagent_invoke {method: "dsagent.agent.work.finish", args: {pageContextId, statu
 
 - A list whose fields the task names: find a record by its words (`includeText: true`, not field names), then wizard_collect with it as `region`; never wizard_start.
 - Every task asks the person whether to keep a workflow; unanswered, none after 10 s. Keep one: `recording`/`auto.keepWorkflow` up front; on opt-in, save the recording without replay ([task recording](references/task-recording.md)). Collections: `taskKind: "collection"` on page.open; `keepWorkflow` true → `wizard.save`, then `wizard.run`; false → `dsagent.wizard.run` `{wizardId, wizardToken, expectedRevision, once: true}`.
-- Page actions: `expectedRevision` is optional: your newest read is used; changed ones are refused (`STALE_OBSERVATION`).
-- Name a control by words: `{"target":{"name":"Search"}}`.
-- Hover menu (hover first): hover the opener, `{"waitFor":{"until":"target-present","target":{"name":"<option>"}}}`, click it.
+- Page actions: `expectedRevision` is optional: it defaults to your latest read. Stale targets return `STALE_OBSERVATION`.
+- Target by name with `{"target":{"name":"Search"}}`.
+- Hover menus (hover first): `{"waitFor":{"until":"target-present","target":{"name":"<option>"}}}`, then click the option.
 
 ## Fast mode
 
@@ -54,6 +54,8 @@ Read `structuredContent`: replies are `{ok:true,data:{operationId,status,data}}`
 Handles: `instanceId` only with several browsers (`INSTANCE_REQUIRED` error.instances); `pageContextId` from `dsagent.page.open` / `dsagent.pages.list`; `revision` → optional `expectedRevision`; `targets[].id` from `targets.added`/`changed` or find's `matches[].target.id` → `targetId`. `page` takes page-wide actions; `capabilities`: only `scroll`.
 
 **Route.** Questions and ordinary interactions → page loop below. Saving images/files of a page or area → `dsagent.page.files.detect` (`region`), then `.download`; no wizard. Repeated records with the same fields per item → **always** the scrape wizard, whether 5 or 5,000, even to count, sum, compare or find one: comments, replies, cards, posts, rows and search results. (A fast task may read them with a script instead: Fast mode above.) Values on each record's detail page too: `auto.detailPages: true`; never open items one by one. Named fields → `dsagent_wizard_collect` with `region` ([shape 4](references/quick-task.md)), not wizard.start; a count → `maxRecords`, never prose. Never an observe → scroll → read collection loop with `page.action` / `page.markdown`, including after `detect-again`, `pick-sample-record` or `detect-with-ai`. `warnings[].code=REPEATED_RECORDS_USE_WIZARD` means switch now. The only exception, `dsagent.dataset.save-agent-read`, requires the wizard's typed detection failure; it is not an alternative first attempt. Reusable workflow recording → `kind=record`; accounts/fingerprints → [account tools](references/account-management.md), never settings pages or passwords in chat; an unnamed application or several matching accounts → ask the person which one (no task page yet: in your own conversation), never pick.
+
+For filtered reads with `dsagent_wizard_collect`, put skip tests in `fields[].rules` and use `scope: "detail"` for fields on linked pages. See the [field rules example](references/wizard-mode.en.md#field-rules-for-a-one-time-read).
 
 **Screenshot watermarks.** Screenshots have no watermark by default. Only when the task explicitly requests a watermark, call `dsagent_read` with `method: "dsagent.page.visual.observe"` and select exactly `args.watermark.fields`, for example `["timestamp"]` or `["logo", "time", "ip"]`. Logo is optional too; never add unrequested fields or carry the selection to the next call. See [watermark examples and field names](references/screenshot-watermarks.md).
 

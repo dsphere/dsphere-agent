@@ -3,46 +3,46 @@
   "channelSchemaVersion": 1,
   "connectorProtocol": 1,
   "desktopInstallProtocol": 1,
-  "skillVersion": "2.1.5",
-  "nativeVersion": "2.1.5",
-  "sourceCommit": "3c148abe7b16f841023894969495f010ae161487",
+  "skillVersion": "2.1.6",
+  "nativeVersion": "2.1.6",
+  "sourceCommit": "0d69f4f4b07d12ec4ba445804b8f7dbe733b9bc8",
   "sourceDirty": false,
-  "builtAt": "2026-12-14T09:54:59.018Z",
+  "builtAt": "2026-12-16T11:25:05.790Z",
   "artifacts": [
     {
       "path": "windows-x64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "amd64",
-      "size": 30161896,
-      "sha256": "75fd1ee736c2fb9ed3bd1895eceea8d306515740fa561e1e25fd6cf3dbb01f0a"
+      "size": 30262248,
+      "sha256": "682bd79be383c4ec086eb0ef29b8ffdc53a1b4e05a8b9c742e3a8832aac92aa6"
     },
     {
       "path": "windows-x86/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "386",
-      "size": 29144552,
-      "sha256": "6b5a9534bad76f3205786d14a2983e00c6b110f8fcabdeb843774b36fcc561b2"
+      "size": 29241320,
+      "sha256": "085f466f9361383b141368ee292f5aedefb7fac6f6f3aae1049f73578a35d350"
     },
     {
       "path": "windows-arm64/dsphere-native-agent.exe",
       "goos": "windows",
       "goarch": "arm64",
-      "size": 27669992,
-      "sha256": "cce1675a7675143a81873de8aca89e0f556e1e08d8061d41a5f371fd64e4dbd0"
+      "size": 27761640,
+      "sha256": "9422e7bc4a537057c6343d0e451a8ec0916193d1384ed713270cc1bf0bd003fd"
     },
     {
       "path": "macos-x64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "amd64",
-      "size": 30000960,
-      "sha256": "07800948e66767dc0e0af7c30acb1ba6fcd1a16f35b2f53423c01e0a1a9c3990"
+      "size": 30090048,
+      "sha256": "af3813986300ea1287158f95b89528f9cb3d908548b3f3725aceb261cd12ac5c"
     },
     {
       "path": "macos-arm64/dsphere-native-agent",
       "goos": "darwin",
       "goarch": "arm64",
-      "size": 27648176,
-      "sha256": "fcb69c080b93e90887203cae0b4ad65098c7a2fce7903e88c22537bd462e3e2b"
+      "size": 27732848,
+      "sha256": "c7f8b8689a44ca9b534375e1c0d068d8dbacea3ce1dec301749658bf15234efd"
     }
   ]
 }

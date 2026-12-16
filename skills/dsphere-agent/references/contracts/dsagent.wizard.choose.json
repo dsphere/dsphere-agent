@@ -188,7 +188,7 @@
           "fieldRules": {
             "type": "array",
             "maxItems": 200,
-            "description": "fields / detail-fields of a detected list/table: replace rules on selected field options. A matching rule skips the whole record in all fields and detail visits. Omitted fields keep existing rules; rules: [] explicitly clears them. Not available for singleton manual fields.",
+            "description": "fields / detail-fields: replace rules on selected list fields or columns. A match skips that row and its detail visit. On a single detail value (form, picked field or page URL) a match excludes the whole page from the dataset. Omit to keep, rules: [] to clear.",
             "items": {
               "type": "object",
               "additionalProperties": false,

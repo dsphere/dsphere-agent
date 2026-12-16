@@ -18,4 +18,8 @@ Owner rules for planning with these methods, each paragraph once with the method
 
 - (dsagent.execution.resume) Use execution.get, wait and stop with the returned executionId and runToken.
 
+- (dsagent.execution.screenshots.get) No page, screenshot or data content is returned.
+
+- (dsagent.execution.screenshots.set) Applies at the next visit to this checkpoint, never cancels an in-progress capture, changes the saved workflow, or creates missing capture nodes. Disabling skips future captures. Once-per-detail-visit skips a visit that already saved a screenshot; switching back to every-pagination resumes at the next checkpoint. Only the recorded starting agent (or its runToken holder) may change the run.
+
 - (dsagent.execution.wait) For NODE_TIMEOUT check timeoutGuidance and verify the failed condition. A wall takes priority over any nested repair. On agent-step do your planned steps on pause.pageContextId and resume with continue. For confirmation tell the person and wait, never bypass their decision. Follow a running task with bounded waits. Local runs report progress with movedDuringWait without backend polling.

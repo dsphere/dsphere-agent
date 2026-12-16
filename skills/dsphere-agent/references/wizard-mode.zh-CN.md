@@ -39,6 +39,18 @@
 
 **登录墙与人机验证。** 向导自身会读取浏览器的登录监测：某一步要检测的页面是登录墙或人机验证时，状态带有 `authentication`（与页面读取结果同一结构），`awaitingPerson` 为 `pass-page-check`，`nextActions` 包含 `wait`，待答选择只提供 `detect-again`，且没有在验证面板上检测任何内容。另外，在选择 `scrape-here` 或 `detect-again` 之前，以及本应有列表的页面上检测不到数据块时，先用 `dsagent.page.find` 或 `dsagent.page.observe` 读取页面。结果带有 `authentication` 时保持向导打开，按[登录墙与人机验证](browser-automation.zh-CN.md#登录墙与人机验证)处理：`waitingOn: agent` 的登录墙或人机验证可由你通过授权的页面动作处理，人工协助始终可选，通知不会锁定你（这不算绕过拾取器）；`waitingOn: person` 的墙交给用户。再次读取确认 `authentication.status: no-wall` 后，回答 `detect-again` 继续。不要在验证面板上点选记录，也不要因为登录墙取消向导或结束任务。
 
+## 按字段一次性读取时过滤记录
+
+在 `dsagent.wizard.collect` 的目标字段中传入 `rules`。例如 `{"match":"contains","value":"广告"}` 会跳过含有“广告”的记录。
+用 `not-contains` 只保留含有指定文字的记录。每个字段最多 10 条规则，每条匹配 1–200 个字符的原文，区分大小写。任一规则满足就跳过。
+采集详情页时，在主列表中选择链接字段，详情字段加 `"scope":"detail"`。主列表规则命中时不访问该记录的详情页。
+详情页的单值字段命中时，整页及其子记录都不保存。详情列表字段或表格列命中时，只跳过该行。
+字段对应不确定时，用 `values.fieldLabels` 把选项绑定到带规则字段的原请求名称。下例在访问前排除有赞助标记的标题，访问后只保存有货的记录。
+
+```json
+{"records":"items","fields":[{"name":"Title","rules":[{"match":"contains","value":"Sponsored"}]},{"name":"Link"},{"name":"Availability","scope":"detail","rules":[{"match":"not-contains","value":"In stock"}]}]}
+```
+
 ## 采集向导的选择
 
 | choiceId | 根据任务选择什么 |

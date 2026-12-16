@@ -24,7 +24,7 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 160,
-        "description": "What to look for, in the words the page shows (\"关注\", \"Next page\", \"Search\"). Optional with role: without it, the role’s targets are listed in page order (an unlabeled comment editor is found as role textbox)."
+        "description": "Use a short visible label, or omit query when filtering by role or listing pictures with includeImages set to true. A role alone lists matching targets in page order."
       },
       "limit": {
         "type": "integer",

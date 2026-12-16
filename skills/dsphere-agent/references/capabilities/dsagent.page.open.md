@@ -27,7 +27,7 @@ The page to open and where.
 | `sessionName` | string (0–40 chars, pattern under Constraints) |  | The session's name: lowercase letters, digits a… |
 | `windowPlacement` | enum: shared-window, new-window |  | Where a named session's tab group opens with it… |
 | `accountId` | string (0–128 chars, pattern under Constraints) |  | Account id from dsagent.app.accounts.list or ds… |
-| `taskDescription` | string (1–2000 chars) |  | The person’s request in detail, as you would te… |
+| `taskDescription` | string (1–2000 chars) |  | The person’s full request is required when star… |
 | `taskKind` | enum: browser, collection |  | browser (default) or collection; both ask wheth… |
 | `recording` | enum: create-workflow, continue-without-recording |  | Your own answer to the keep-a-workflow question… |
 | `taskMode` | enum: auto, continue |  | continue for your own skill, workflow or plan o… |
