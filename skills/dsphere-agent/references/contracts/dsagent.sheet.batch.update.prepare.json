@@ -1,0 +1,331 @@
+{
+  "method": "dsagent.sheet.batch.update.prepare",
+  "version": 1,
+  "title": "Preview local sheet batch update",
+  "description": "Preview a batch update for all search matches or selected row IDs. Review counts and samples. Confirm with the same arguments plus impactToken only after authorization. Up to 100000 scanned rows, 8 MiB of rewritten rows and 4000 characters per replacement result.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "search": {
+        "type": "object",
+        "description": "All rows matching these sheet.search conditions, across pages. No pagination or label mode.",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text or RE2 pattern without delimiters. Required unless filtering rows.",
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "contains",
+              "exact",
+              "startsWith",
+              "endsWith",
+              "regex"
+            ],
+            "description": "Text query mode, default contains. Patterns use RE2 syntax without lookaround or backreferences."
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "description": "Match case for text and regex predicates. Default false."
+          },
+          "logic": {
+            "type": "string",
+            "enum": [
+              "and",
+              "or"
+            ],
+            "description": "Combine filters with and (default) or or. A supplied query must also match."
+          },
+          "filters": {
+            "type": "array",
+            "description": "Row predicates. Supply query, filters or both.",
+            "items": {
+              "type": "object",
+              "description": "One condition on a selected column or any selected column.",
+              "additionalProperties": false,
+              "properties": {
+                "columnId": {
+                  "type": "string",
+                  "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+                  "maxLength": 128,
+                  "minLength": 1,
+                  "pattern": "^[a-zA-Z0-9_.:-]+$"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    "contains",
+                    "exact",
+                    "startsWith",
+                    "endsWith",
+                    "regex",
+                    "eq",
+                    "ne",
+                    "gt",
+                    "gte",
+                    "lt",
+                    "lte",
+                    "dateBetween",
+                    "empty",
+                    "notEmpty"
+                  ],
+                  "description": "Text mode, numeric eq/ne/lt/lte/gt/gte, inclusive UTC dateBetween, or empty/notEmpty. Blank and missing cells are empty."
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number"
+                  ],
+                  "minLength": 1,
+                  "maxLength": 256,
+                  "description": "Nonempty text, number for numeric comparisons, or YYYY-MM-DD start. Omit for empty/notEmpty."
+                },
+                "to": {
+                  "type": "string",
+                  "description": "YYYY-MM-DD inclusive end, required only for dateBetween.",
+                  "maxLength": 10,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "operator"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "columnIds": {
+            "type": "array",
+            "description": "Restrict search and returned values to these distinct column IDs. Omit for all columns.",
+            "items": {
+              "type": "string",
+              "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "minItems": 1,
+            "maxItems": 200
+          }
+        },
+        "required": []
+      },
+      "rowIds": {
+        "type": "array",
+        "description": "Limit to these distinct current row IDs. If search is supplied every ID must match it. Supply search, rowIds or both.",
+        "items": {
+          "type": "string",
+          "description": "Row ID from dsagent.sheet.read or row.add.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "minItems": 1,
+        "maxItems": 1000
+      },
+      "changes": {
+        "type": "array",
+        "description": "Set, clear or transform up to twenty distinct columns in each selected row.",
+        "items": {
+          "type": "object",
+          "description": "One edit per column. Choose set with value, clear alone, or replace/regex with pattern and replacement.",
+          "additionalProperties": false,
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "set",
+                "clear",
+                "replace",
+                "regex"
+              ],
+              "description": "Replace all occurrences in text cells only. Set and clear apply to existing cells of any scalar type."
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "maxLength": 4000,
+              "description": "Nonempty plain scalar for set only. Use clear for the empty string.",
+              "minLength": 1
+            },
+            "pattern": {
+              "type": "string",
+              "description": "Nonempty literal for replace or RE2 pattern for regex. No delimiters.",
+              "maxLength": 256,
+              "minLength": 1
+            },
+            "replacement": {
+              "type": "string",
+              "maxLength": 4000,
+              "description": "May be empty. Literal in replace mode. In regex mode use $1 to $99 for captures, $& for the whole match and $$ for a dollar."
+            },
+            "caseSensitive": {
+              "type": "boolean",
+              "description": "For replacement only. Defaults to true independently of search case sensitivity."
+            }
+          },
+          "required": [
+            "columnId",
+            "op"
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 20
+      }
+    },
+    "required": [
+      "sheetId",
+      "changes"
+    ],
+    "examples": [
+      {
+        "sheetId": "<sheetId>",
+        "search": {
+          "query": "pending",
+          "match": "exact"
+        },
+        "changes": [
+          {
+            "columnId": "<columnId>",
+            "op": "set",
+            "value": "Reviewed"
+          }
+        ]
+      }
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Review counts and samples with the user before confirming. No data was changed.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "matchedRows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Distinct rows in the requested selection before any cascade."
+      },
+      "affectedRows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Distinct changed or deleted rows, including descendants. Unchanged rows are excluded."
+      },
+      "affectedCells": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Cells changed or cleared. Zero for whole-row deletion."
+      },
+      "descendantRows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Extra descendants removed beyond directly selected rows."
+      },
+      "impactToken": {
+        "type": "string",
+        "description": "Token binding this exact batch to the caller and current sheet contents. Refresh the preview after a change.",
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "samples": {
+        "type": "array",
+        "description": "Up to five changed cells or selected row IDs for a row deletion.",
+        "items": {
+          "type": "object",
+          "description": "Example effect.",
+          "additionalProperties": false,
+          "properties": {
+            "rowId": {
+              "type": "string",
+              "description": "Row ID from dsagent.sheet.read or row.add.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "columnId": {
+              "type": "string",
+              "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "before": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ],
+              "maxLength": 160,
+              "description": "Visible cell sample, abbreviated with an ellipsis when long."
+            },
+            "after": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ],
+              "maxLength": 160,
+              "description": "Visible cell sample, abbreviated with an ellipsis when long."
+            }
+          },
+          "required": [
+            "rowId"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 5
+      }
+    },
+    "required": [
+      "sheetId",
+      "matchedRows",
+      "affectedRows",
+      "affectedCells",
+      "descendantRows",
+      "impactToken",
+      "samples"
+    ]
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.read"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

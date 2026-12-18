@@ -1,0 +1,59 @@
+{
+  "method": "dsagent.sheet.rename",
+  "version": 1,
+  "title": "Rename a local sheet",
+  "description": "Change a data source display name while keeping its ID and bindings. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "name": {
+        "type": "string",
+        "description": "Nonblank display name without credentials, URLs or file paths.",
+        "maxLength": 128,
+        "minLength": 1
+      }
+    },
+    "required": [
+      "sheetId",
+      "name"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "The affected sheet. Read it again to see current values and IDs.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

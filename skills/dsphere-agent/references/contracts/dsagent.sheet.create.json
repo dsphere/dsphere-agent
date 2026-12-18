@@ -1,0 +1,85 @@
+{
+  "method": "dsagent.sheet.create",
+  "version": 1,
+  "title": "Create a local sheet",
+  "description": "Create a manual data source with optional rows. Never save page collections here. Use the collection wizard for page records. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Nonblank display name without credentials, URLs or file paths.",
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "columns": {
+        "type": "array",
+        "description": "Distinct column names in display order.",
+        "items": {
+          "type": "string",
+          "description": "Nonblank display name without credentials, URLs or file paths.",
+          "maxLength": 128,
+          "minLength": 1
+        },
+        "minItems": 1,
+        "maxItems": 200
+      },
+      "rows": {
+        "type": "array",
+        "description": "Initial rows of equal width, omitted for an empty sheet.",
+        "items": {
+          "type": "array",
+          "description": "One value per column in display order. Use empty strings for blank cells.",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ],
+            "maxLength": 4000,
+            "description": "Plain cell value. No paths, URLs or credentials. Use delete.prepare for clearing."
+          },
+          "minItems": 1,
+          "maxItems": 200
+        },
+        "minItems": 0,
+        "maxItems": 500
+      }
+    },
+    "required": [
+      "name",
+      "columns"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "The affected sheet. Read it again to see current values and IDs.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

@@ -1,0 +1,107 @@
+{
+  "method": "dsagent.sheet.import",
+  "version": 1,
+  "title": "Import local sheets",
+  "description": "Import a workbook as normalized worksheets in one transaction, up to 500 total rows. Supply data directly, never a filesystem path or page collection. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheets": {
+        "type": "array",
+        "description": "Worksheets in order.",
+        "items": {
+          "type": "object",
+          "description": "Normalized worksheet.",
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Nonblank display name without credentials, URLs or file paths.",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "columns": {
+              "type": "array",
+              "description": "Distinct column names in display order.",
+              "items": {
+                "type": "string",
+                "description": "Nonblank display name without credentials, URLs or file paths.",
+                "maxLength": 128,
+                "minLength": 1
+              },
+              "minItems": 1,
+              "maxItems": 200
+            },
+            "rows": {
+              "type": "array",
+              "description": "Initial rows of equal width, omitted for an empty sheet.",
+              "items": {
+                "type": "array",
+                "description": "One value per column in display order. Use empty strings for blank cells.",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ],
+                  "maxLength": 4000,
+                  "description": "Plain cell value. No paths, URLs or credentials. Use delete.prepare for clearing."
+                },
+                "minItems": 1,
+                "maxItems": 200
+              },
+              "minItems": 0,
+              "maxItems": 500
+            }
+          },
+          "required": [
+            "name",
+            "columns"
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 10
+      }
+    },
+    "required": [
+      "sheets"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Created data sources.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetIds": {
+        "type": "array",
+        "description": "IDs in input order.",
+        "items": {
+          "type": "string",
+          "description": "Local table ID from dsagent.sheet.list or create.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "minItems": 0,
+        "maxItems": 10
+      }
+    },
+    "required": [
+      "sheetIds"
+    ]
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

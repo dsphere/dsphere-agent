@@ -1,0 +1,95 @@
+{
+  "method": "dsagent.sheet.export",
+  "version": 1,
+  "title": "Export a local sheet",
+  "description": "Export up to 10000 rows and 8 MiB of local records. Report the actual saved file locations to the user. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "csv",
+          "jsonl",
+          "xlsx"
+        ],
+        "description": "CSV or JSONL per logical table, or a single XLSX workbook. Default csv."
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Verified local exports.",
+    "additionalProperties": false,
+    "properties": {
+      "files": {
+        "type": "array",
+        "description": "Written files.",
+        "items": {
+          "type": "object",
+          "description": "File receipt.",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Actual saved local path.",
+              "maxLength": 4096,
+              "minLength": 1
+            },
+            "mediaType": {
+              "type": "string",
+              "description": "File media type.",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "File size in bytes."
+            },
+            "rowCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Exported rows."
+            }
+          },
+          "required": [
+            "path",
+            "mediaType",
+            "sizeBytes",
+            "rowCount"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 50
+      }
+    },
+    "required": [
+      "files"
+    ]
+  },
+  "risk": "external-effect",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

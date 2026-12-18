@@ -1,0 +1,257 @@
+{
+  "method": "dsagent.sheet.read",
+  "version": 1,
+  "title": "Read a local sheet",
+  "description": "Read local sheet columns and a page of rows. Sensitive values are masked. Omit executionId for current editable values. Use matching rowId and columnId to update or clear cells.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Zero-based start, default 0. Use nextOffset to continue.",
+        "maximum": 100000000
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum entries, default 25. A byte limit can shorten a page.",
+        "maximum": 100
+      },
+      "tableKey": {
+        "type": "string",
+        "description": "Logical table to read within a hierarchical output.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "parentRowId": {
+        "type": "string",
+        "description": "Row ID from dsagent.sheet.read or row.add.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "executionId": {
+        "type": "string",
+        "description": "Optional execution snapshot to read.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Sheet metadata and a bounded row page.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "name": {
+        "type": "string",
+        "description": "Display name, possibly masked.",
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "data-output",
+          "data-source"
+        ],
+        "description": "Only data sources support schema changes and appending."
+      },
+      "rowCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Total rows in the sheet before filtering."
+      },
+      "bindingCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of local workflow bindings."
+      },
+      "schemaRevision": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Current column revision."
+      },
+      "dataRevision": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Current data revision."
+      },
+      "source": {
+        "type": "string",
+        "description": "Present for agent-read and script-read captures.",
+        "maxLength": 128,
+        "minLength": 1
+      },
+      "replayable": {
+        "type": "boolean",
+        "description": "False for non-workflow captures."
+      },
+      "coverage": {
+        "type": "object",
+        "description": "Coverage reported by the capture.",
+        "additionalProperties": false,
+        "properties": {
+          "recordsSaved": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Records saved."
+          },
+          "pagesVisited": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Pages visited if known."
+          },
+          "expectedRecords": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Expected rows if known."
+          },
+          "stoppedBecause": {
+            "type": "string",
+            "description": "Reported stop reason.",
+            "maxLength": 128,
+            "minLength": 1
+          }
+        },
+        "required": [
+          "recordsSaved",
+          "stoppedBecause"
+        ]
+      },
+      "nextOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Start of the next page. Absent when complete."
+      },
+      "columns": {
+        "type": "array",
+        "description": "Columns in display order.",
+        "items": {
+          "type": "object",
+          "description": "Column identity.",
+          "additionalProperties": false,
+          "properties": {
+            "columnId": {
+              "type": "string",
+              "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Label, possibly masked.",
+              "maxLength": 256,
+              "minLength": 1
+            }
+          },
+          "required": [
+            "columnId",
+            "name"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 1000
+      },
+      "rows": {
+        "type": "array",
+        "description": "Rows matching the requested filters.",
+        "items": {
+          "type": "object",
+          "description": "Current or historical row.",
+          "additionalProperties": false,
+          "properties": {
+            "rowId": {
+              "type": "string",
+              "description": "Row ID from dsagent.sheet.read or row.add.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "tableKey": {
+              "type": "string",
+              "description": "Logical table.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "parentRowId": {
+              "type": "string",
+              "description": "Row ID from dsagent.sheet.read or row.add.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "values": {
+              "type": "array",
+              "description": "Values aligned with columns. Null denotes missing data, [redacted] denotes protected content.",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ],
+                "description": "Scalar value."
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "rowId",
+            "values"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 100
+      }
+    },
+    "required": [
+      "sheetId",
+      "name",
+      "kind",
+      "rowCount",
+      "bindingCount",
+      "schemaRevision",
+      "dataRevision",
+      "columns",
+      "rows"
+    ]
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.read"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

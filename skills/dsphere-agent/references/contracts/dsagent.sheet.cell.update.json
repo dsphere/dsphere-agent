@@ -1,0 +1,79 @@
+{
+  "method": "dsagent.sheet.cell.update",
+  "version": 1,
+  "title": "Update a cell",
+  "description": "Set one nonempty value. Use dsagent.sheet.delete.prepare with target cell to clear it. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "rowId": {
+        "type": "string",
+        "description": "Row ID from dsagent.sheet.read or row.add.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "columnId": {
+        "type": "string",
+        "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "value": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ],
+        "maxLength": 4000,
+        "description": "Plain cell value. No paths, URLs or credentials. Use delete.prepare for clearing.",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "sheetId",
+      "rowId",
+      "columnId",
+      "value"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "The affected sheet. Read it again to see current values and IDs.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

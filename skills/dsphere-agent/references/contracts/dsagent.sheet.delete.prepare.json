@@ -1,0 +1,114 @@
+{
+  "method": "dsagent.sheet.delete.prepare",
+  "version": 1,
+  "title": "Preview local sheet deletion",
+  "description": "Preview without changing data. Supply both IDs for a cell, only rowId for a row, only columnId for a column and neither for a table. Review impact with the user before confirming.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "target": {
+        "type": "string",
+        "enum": [
+          "cell",
+          "row",
+          "column",
+          "table"
+        ],
+        "description": "Cell clears a value, row includes descendants, column removes a source column, table removes the whole local sheet."
+      },
+      "rowId": {
+        "type": "string",
+        "description": "Row ID from dsagent.sheet.read or row.add.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "columnId": {
+        "type": "string",
+        "description": "Column ID from dsagent.sheet.read, independent of its display name.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId",
+      "target"
+    ],
+    "examples": [
+      {
+        "target": "cell",
+        "sheetId": "<sheetId>",
+        "rowId": "<rowId>",
+        "columnId": "<columnId>"
+      }
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Deletion impact and confirmation token.",
+    "additionalProperties": false,
+    "properties": {
+      "affectedRows": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Rows affected, including any descendants."
+      },
+      "impactedWorkflowCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Workflows losing mappings or bindings."
+      },
+      "impactedFieldMappingCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Mappings lost with a column."
+      },
+      "serverFallbackCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Workflows reverting to a server source."
+      },
+      "unboundCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Workflows losing their source."
+      },
+      "impactToken": {
+        "type": "string",
+        "description": "Opaque confirmation for this exact target and current impact from dsagent.sheet.delete.prepare.",
+        "maxLength": 128,
+        "minLength": 1
+      }
+    },
+    "required": [
+      "affectedRows",
+      "impactedWorkflowCount",
+      "impactedFieldMappingCount",
+      "serverFallbackCount",
+      "unboundCount",
+      "impactToken"
+    ]
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.read"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

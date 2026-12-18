@@ -1,0 +1,75 @@
+{
+  "method": "dsagent.sheet.row.add",
+  "version": 1,
+  "title": "Append a row",
+  "description": "Append to a local data source. Omit values for a blank row. Requires an idempotency key. Repeat the same key only for identical arguments.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "values": {
+        "type": "array",
+        "description": "One value per column in display order. Use empty strings for blank cells.",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 4000,
+          "description": "Plain cell value. No paths, URLs or credentials. Use delete.prepare for clearing."
+        },
+        "minItems": 1,
+        "maxItems": 200
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "New row.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "rowId": {
+        "type": "string",
+        "description": "Row ID from dsagent.sheet.read or row.add.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      }
+    },
+    "required": [
+      "sheetId",
+      "rowId"
+    ]
+  },
+  "risk": "reversible-write",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.write"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "exclusive-browser",
+  "retry": "never",
+  "exposure": "exposed"
+}

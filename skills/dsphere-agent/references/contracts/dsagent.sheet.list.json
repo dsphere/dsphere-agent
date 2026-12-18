@@ -1,0 +1,158 @@
+{
+  "method": "dsagent.sheet.list",
+  "version": 1,
+  "title": "List local sheets",
+  "description": "Discover local data sources and outputs without an execution ID. Pass sheetId to dsagent.sheet.read.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Zero-based start, default 0. Use nextOffset to continue.",
+        "maximum": 100000000
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum entries, default 25. A byte limit can shorten a page.",
+        "maximum": 100
+      }
+    },
+    "required": []
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Current member’s local sheets.",
+    "additionalProperties": false,
+    "properties": {
+      "sheets": {
+        "type": "array",
+        "description": "Most recently updated first.",
+        "items": {
+          "type": "object",
+          "description": "Sheet summary.",
+          "additionalProperties": false,
+          "properties": {
+            "sheetId": {
+              "type": "string",
+              "description": "Local table ID from dsagent.sheet.list or create.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Display name, possibly masked.",
+              "maxLength": 256,
+              "minLength": 1
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "data-output",
+                "data-source"
+              ],
+              "description": "Only data sources support schema changes and appending."
+            },
+            "rowCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Total rows in the sheet before filtering."
+            },
+            "bindingCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of local workflow bindings."
+            },
+            "schemaRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current column revision."
+            },
+            "dataRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current data revision."
+            },
+            "source": {
+              "type": "string",
+              "description": "Present for agent-read and script-read captures.",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "replayable": {
+              "type": "boolean",
+              "description": "False for non-workflow captures."
+            },
+            "coverage": {
+              "type": "object",
+              "description": "Coverage reported by the capture.",
+              "additionalProperties": false,
+              "properties": {
+                "recordsSaved": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Records saved."
+                },
+                "pagesVisited": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Pages visited if known."
+                },
+                "expectedRecords": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Expected rows if known."
+                },
+                "stoppedBecause": {
+                  "type": "string",
+                  "description": "Reported stop reason.",
+                  "maxLength": 128,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "recordsSaved",
+                "stoppedBecause"
+              ]
+            }
+          },
+          "required": [
+            "sheetId",
+            "name",
+            "kind",
+            "rowCount",
+            "bindingCount",
+            "schemaRevision",
+            "dataRevision"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "nextOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Start of the next page. Absent when complete."
+      }
+    },
+    "required": [
+      "sheets"
+    ]
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.read"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

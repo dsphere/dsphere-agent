@@ -1,0 +1,104 @@
+{
+  "method": "dsagent.sheet.bindings",
+  "version": 1,
+  "title": "List bound workflows",
+  "description": "Inspect local workflow bindings. Use dsagent.settings.get or update with workflow-sheet-binding to manage mappings. File mappings remain person-only.",
+  "inputSchema": {
+    "type": "object",
+    "description": "Local sheet arguments for the signed-in member.",
+    "additionalProperties": false,
+    "properties": {
+      "sheetId": {
+        "type": "string",
+        "description": "Local table ID from dsagent.sheet.list or create.",
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[a-zA-Z0-9_.:-]+$"
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Zero-based start, default 0. Use nextOffset to continue.",
+        "maximum": 100000000
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Maximum entries, default 25. A byte limit can shorten a page.",
+        "maximum": 100
+      }
+    },
+    "required": [
+      "sheetId"
+    ]
+  },
+  "outputSchema": {
+    "type": "object",
+    "description": "Local binding page.",
+    "additionalProperties": false,
+    "properties": {
+      "workflows": {
+        "type": "array",
+        "description": "Bound workflows.",
+        "items": {
+          "type": "object",
+          "description": "Binding summary.",
+          "additionalProperties": false,
+          "properties": {
+            "workflowId": {
+              "type": "string",
+              "description": "Workflow identifier.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9_.:-]+$"
+            },
+            "status": {
+              "type": "string",
+              "description": "Local binding status.",
+              "maxLength": 128,
+              "minLength": 1
+            },
+            "mappedFieldCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mapped fields."
+            },
+            "invalidMappingCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Broken mappings."
+            }
+          },
+          "required": [
+            "workflowId",
+            "status",
+            "mappedFieldCount",
+            "invalidMappingCount"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "nextOffset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Start of the next page. Absent when complete."
+      }
+    },
+    "required": [
+      "workflows"
+    ]
+  },
+  "risk": "read-sensitive",
+  "targetKinds": [
+    "browser"
+  ],
+  "requiredPermissions": [
+    "sheet.read"
+  ],
+  "timeoutMs": 60000,
+  "maxInlineResultBytes": 65536,
+  "concurrency": "shared-read",
+  "retry": "pre-dispatch-read-only",
+  "exposure": "exposed"
+}

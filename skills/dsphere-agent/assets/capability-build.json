@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "sourceExtensionVersion": "1.1.20.40",
-  "catalogSha256": "36e8eb05d14ced640fccfc866a14ece19d5247a378240ed3a0c0a90389b0ae76",
+  "sourceExtensionVersion": "1.1.20.20",
+  "catalogSha256": "89fc1356240b5817dce7a109380ea36783a5f99db721d5f0784dbf113cfd11b5",
   "hashing": {
     "sha256": "SHA-256 of JSON.stringify(descriptor) with no whitespace, where descriptor is references/contracts/<method>.json parsed as JSON (key order as in the file).",
     "fileSha256": "SHA-256 of the bytes of references/contracts/<method>.json after replacing every CRLF with LF.",
@@ -727,6 +727,120 @@
       "version": 1,
       "sha256": "f8fc7db93088c3b40290ad3a8f0ba88ce81d54abb57d32597681b78300031a3f",
       "fileSha256": "8e5746127f646a60b5d895422a66a313eac7c81215e7bfe05120199925fa254c"
+    },
+    {
+      "method": "dsagent.sheet.batch.delete.confirm",
+      "version": 1,
+      "sha256": "8a2de1221af711928c36c47b3e0e4d558ad10ed55f1326ea4d3687ebca8f52dd",
+      "fileSha256": "399a51d66bbd27eb900f5d15c693a3a367d4c2d350e28bd623acc44481fb26c7"
+    },
+    {
+      "method": "dsagent.sheet.batch.delete.prepare",
+      "version": 1,
+      "sha256": "e2e015a180a5a40b116f1b82913534f1287398196565a464e7de988958f7e747",
+      "fileSha256": "e5cea4ca18b0011d4de4648eb38b093a5d1c45fb1c724b36eaf2dd4c3fb603be"
+    },
+    {
+      "method": "dsagent.sheet.batch.update.confirm",
+      "version": 1,
+      "sha256": "4e051f4fa6c6e8852965b7fe688221bcc2934029f4e77245dc5fec5e0e46f97c",
+      "fileSha256": "31c4765050d9a23f91712b50f598161a07b674452262a15e3992d8a5ed6a88ef"
+    },
+    {
+      "method": "dsagent.sheet.batch.update.prepare",
+      "version": 1,
+      "sha256": "ffdaba64ff2c1b6a2b4ed124143fed4773935068f4fe8f3bce72ca274e3c0883",
+      "fileSha256": "2eb869445cbf14c0d8f92c58d49fcd1b1fcbb3a300275d0225831bfd39480852"
+    },
+    {
+      "method": "dsagent.sheet.bindings",
+      "version": 1,
+      "sha256": "3114d2e4f168297c5d3efda864f70d1dc275421b83b9e36b7b373f97ed4e9bb9",
+      "fileSha256": "81712b3fc91ca555fe28c4e1d1ec8260efa5f664e7a71d5bc0bc7b65e46b7bd2"
+    },
+    {
+      "method": "dsagent.sheet.cell.update",
+      "version": 1,
+      "sha256": "1fac379427170bbcadef364f98e1e2f3b44b3a7f99fee414f3ae5df76a3e7e9d",
+      "fileSha256": "913a28ab7dd7fe04654317813199663337bedf53a17131792788ddd2ada34513"
+    },
+    {
+      "method": "dsagent.sheet.column.add",
+      "version": 1,
+      "sha256": "560dc43685ef68780aeaa47ee60c5c68b23e8d667da52997d5e679a96938c85b",
+      "fileSha256": "041f7d148438e86217bf07583274c79a4a53d9fc973f541d8f57f4e70819d8cc"
+    },
+    {
+      "method": "dsagent.sheet.column.rename",
+      "version": 1,
+      "sha256": "85139c5a249dfbda22c3e89bc38cf164614a0f00d4f1692982c953715c28f006",
+      "fileSha256": "ccde15ce67e8e17e298b734a7bcf099f69ad8823a5703c2ee7c403e573ff9832"
+    },
+    {
+      "method": "dsagent.sheet.create",
+      "version": 1,
+      "sha256": "758be4c2451b26b7cb175f9b5817505a96a5bb05cb8621a298e8252e8aa10fd3",
+      "fileSha256": "dcea04122ab6afad2f39eba38a4594853767bf6d0005ea38b29624d5409e0f97"
+    },
+    {
+      "method": "dsagent.sheet.delete.confirm",
+      "version": 1,
+      "sha256": "11f4d288919e56393a69e921560f83ca4230c0c28386da94e2364137df4835e0",
+      "fileSha256": "b525f5627fe7a8a29a8823ba01f8de1bd1bf9bca855e19424858700c0733f131"
+    },
+    {
+      "method": "dsagent.sheet.delete.prepare",
+      "version": 1,
+      "sha256": "5a24c70464f7cf894e23428cbd0775bf1ba6842d8584fafe1bdb7744809113f5",
+      "fileSha256": "af248f42cbc7a7765a3b8064a9964a9ce2163f0f424a15667e93f8b0f058df73"
+    },
+    {
+      "method": "dsagent.sheet.export",
+      "version": 1,
+      "sha256": "c251d1e202639f38c6a3537b0a4b318b88947e70461d0f1bf79a0d210cbedd9f",
+      "fileSha256": "d5ff05159427b5eaf5ebf7e7f0171c35f40787bb306255fec82b818685fbf210"
+    },
+    {
+      "method": "dsagent.sheet.import",
+      "version": 1,
+      "sha256": "96c30f68eb013964d559a6e281899b2a8c2e5b5916327c675c85c71c69e1dacd",
+      "fileSha256": "7c9dba05de1b2968a29e447456fadf4c3435bc81c1a7cfe16a71d6f9efe3bce7"
+    },
+    {
+      "method": "dsagent.sheet.list",
+      "version": 1,
+      "sha256": "30158bb23b3b16e21b79c45dfb514e3bc94e90130ba48d795f1b076ec79ab2c1",
+      "fileSha256": "192fe0f7bc7b312950e40b8e9490a82a5f741f8b30323c70dd0616fb8c839775"
+    },
+    {
+      "method": "dsagent.sheet.open",
+      "version": 1,
+      "sha256": "0a8b8caf0628957524a0b90d2441a29f70669a7374656e2f30ab6ed0e2a11c2d",
+      "fileSha256": "b5ddeb4af3e5ec024f707f373d28be108e667dc805a1f1b6ad431403c1e0a0b4"
+    },
+    {
+      "method": "dsagent.sheet.read",
+      "version": 1,
+      "sha256": "80395c1659315ef5ed45072ab72074b62de3a1cb6a9b55ef2a236c5311ae20ff",
+      "fileSha256": "e87b5b29e6d670732b1f5913385f6c37120c41d5ca2f8c51bc64373c2f7b73ed"
+    },
+    {
+      "method": "dsagent.sheet.rename",
+      "version": 1,
+      "sha256": "8685590bbd27a9774c85ce5fa53cbf0ae99a9978a5bc8d56cda57ad5256417d5",
+      "fileSha256": "8259db9c51060ed6192b6d492188a183d2cc04af8602581a282736acf971cab2"
+    },
+    {
+      "method": "dsagent.sheet.row.add",
+      "version": 1,
+      "sha256": "c29c0f409501cafb73808194b0a4a49e43fd7a2b7e89e4d0a053950487ab6344",
+      "fileSha256": "670517640870a1945ff6d59bd229938409b49150302782a2d617eee1d97f8497"
+    },
+    {
+      "method": "dsagent.sheet.search",
+      "version": 1,
+      "sha256": "120c99c706ddd85c98ad368fad0651a9b5cf83abbaae2a41009434e52c5f4c35",
+      "fileSha256": "bca2b46dee0b6f4b64db85c8fc3c68dbcf680483fae7d1999d6d0d0c2adcb41c"
     },
     {
       "method": "dsagent.sign-in.check",

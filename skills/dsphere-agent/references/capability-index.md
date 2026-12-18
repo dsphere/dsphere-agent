@@ -128,6 +128,25 @@ Known methods are invoked directly. Look a contract up with `dsagent_list_capabi
 | `dsagent.pages.list` | List bounded, automatable browser pages using opaque page context IDs. | read-sensitive |  |
 | `dsagent.settings.get` | Read the settings a person can change in the SidePanel and Options page, with t… | read-sensitive |  |
 | `dsagent.settings.update` | Change one setting section exactly as the person would in the SidePanel or Opti… | reversible-write | yes |
+| `dsagent.sheet.batch.delete.confirm` | Commit a reviewed batch delete in one transaction. | external-effect | yes |
+| `dsagent.sheet.batch.delete.prepare` | Preview a batch delete for all search matches or selected row IDs. | read-sensitive |  |
+| `dsagent.sheet.batch.update.confirm` | Commit a reviewed batch update in one transaction. | external-effect | yes |
+| `dsagent.sheet.batch.update.prepare` | Preview a batch update for all search matches or selected row IDs. | read-sensitive |  |
+| `dsagent.sheet.bindings` | Inspect local workflow bindings. | read-sensitive |  |
+| `dsagent.sheet.cell.update` | Set one nonempty value. | reversible-write | yes |
+| `dsagent.sheet.column.add` | Append an empty column to a data source. | reversible-write | yes |
+| `dsagent.sheet.column.rename` | Rename a data source column and keep its existing workflow mappings. | reversible-write | yes |
+| `dsagent.sheet.create` | Create a manual data source with optional rows. | reversible-write | yes |
+| `dsagent.sheet.delete.confirm` | Only after explicit user authorization, repeat the exact preview target and imp… | external-effect | yes |
+| `dsagent.sheet.delete.prepare` | Preview without changing data. | read-sensitive |  |
+| `dsagent.sheet.export` | Export up to 10000 rows and 8 MiB of local records. | external-effect | yes |
+| `dsagent.sheet.import` | Import a workbook as normalized worksheets in one transaction, up to 500 total… | reversible-write | yes |
+| `dsagent.sheet.list` | Discover local data sources and outputs without an execution ID. | read-sensitive |  |
+| `dsagent.sheet.open` | Open the owned sheet in the extension’s existing data sheet page. | reversible-write | yes |
+| `dsagent.sheet.read` | Read local sheet columns and a page of rows. | read-sensitive |  |
+| `dsagent.sheet.rename` | Change a data source display name while keeping its ID and bindings. | reversible-write | yes |
+| `dsagent.sheet.row.add` | Append to a local data source. | reversible-write | yes |
+| `dsagent.sheet.search` | Find column names or current rows by text, regex or filters. | read-sensitive |  |
 | `dsagent.sign-in.check` | Open a sign-in or application entry address in a new tab and report, once the p… | reversible-write | yes |
 | `dsagent.site.knowledge.feedback` | Say whether an entry of the page's site held: confirmed or contradicted. | reversible-write | yes |
 | `dsagent.site.knowledge.get` | Read every entry earlier runs left about a site: the site of pageContextId, or… | read-sensitive |  |
